@@ -246,6 +246,59 @@
       .help-item{display:block}.help-item code{display:block;margin-bottom:2px}
       .editor-foot{flex-wrap:wrap}.editor-foot .status{flex-basis:100%}
     }
+
+    /* ===== Final Terrapin parity pass ===== */
+    body[data-view="all"] .workspace,body[data-view="standard"] .workspace{grid-template-columns:minmax(0,20fr) minmax(0,50fr) minmax(0,30fr);grid-template-rows:minmax(0,65fr) minmax(0,35fr)}
+    body[data-view="all"] #graphicsPanel,body[data-view="standard"] #graphicsPanel{grid-column:1;grid-row:1}
+    body[data-view="all"] #editorPanel,body[data-view="standard"] #editorPanel{grid-column:2/4;grid-row:1}
+    body[data-view="all"] #listenerPanel,body[data-view="standard"] #listenerPanel{grid-column:1/3;grid-row:2}
+    body[data-view="all"] #helpPanel,body[data-view="standard"] #helpPanel{grid-column:3;grid-row:2}
+    body[data-view="basic"] .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,65fr) minmax(0,35fr)}
+    body[data-view="vertical"] .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,55fr) minmax(0,45fr)}
+    body[data-view="blocks"] .workspace{grid-template-columns:minmax(0,55fr) minmax(0,45fr);grid-template-rows:minmax(0,65fr) minmax(0,35fr)}
+    body[data-view="blocks"] #graphicsPanel{grid-column:1;grid-row:1}
+    body[data-view="blocks"] #blocksPanel{position:static;grid-column:2;grid-row:1;width:auto;max-height:none;box-shadow:0 1px 4px rgba(25,45,60,.16)}
+    body[data-view="blocks"] #listenerPanel{grid-column:1/3;grid-row:2}
+    .editor-foot .btn:disabled{opacity:.45;cursor:not-allowed}
+    .head-btn:disabled{opacity:.4;cursor:not-allowed}
+    .head-btn svg{width:15px;height:15px;vertical-align:-2px;fill:currentColor}
+    .listener-log .cmd{color:#0757a8;font-weight:700}
+    .listener-log{cursor:text}
+    #listenerPromptRow{display:flex;align-items:center;gap:7px;border-top:1px solid #e3ebf0;padding:4px 2px;margin-top:4px}
+    #listenerPromptRow .listener-prompt{color:#0757a8}
+    #listenerPromptRow input{flex:1;min-width:0;border:0;outline:none;font:400 1rem ui-monospace,Consolas,monospace;color:#0757a8;background:transparent;padding:4px 2px}
+    #listenerPromptRow .btn{min-height:28px;padding:3px 11px}
+    .help-tools{flex-wrap:wrap}
+    .help-search{flex:1 1 100%;order:-1}
+    .help-icon{width:32px;height:30px;display:grid;place-items:center;border:1px solid #b7c8d3;background:#eef3f6;border-radius:4px;cursor:pointer;color:#28475d;padding:4px}
+    .help-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .help-icon.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .help-icon:disabled{opacity:.4;cursor:not-allowed}
+    .help-foot{flex:0 0 auto;border-top:1px solid var(--line);background:#eef3f6;color:#405a6b;font-size:.84rem;padding:6px 10px;display:flex;justify-content:space-between;gap:10px}
+    .help-home section{border-top:1px solid #e3ebf0;padding:7px 0}
+    .help-home h4{margin:2px 0 4px;color:#0757a8}
+    .help-home code{background:#eef3f6;padding:1px 5px;border-radius:4px}
+    .layout-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:12px 0}
+    .layout-thumb{border:2px solid #b7c8d3;background:#f7fafc;border-radius:7px;padding:8px;cursor:pointer;color:var(--ink);font-weight:700}
+    .layout-thumb:hover,.layout-thumb.on{border-color:var(--blue);background:#e7f1fa}
+    .thumb-grid{display:grid;gap:3px;height:62px;margin-bottom:6px}
+    .thumb-grid i{background:#bcd7ee;border:1px solid #7fb0d8;border-radius:2px;display:block}
+    .file-list{max-height:220px;overflow:auto;border:1px solid #d5dfe6;border-radius:6px;margin:8px 0}
+    .file-list button{display:flex;width:100%;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid #e3ebf0;background:#fff;padding:9px 11px;cursor:pointer;text-align:left;color:var(--ink)}
+    .file-list button:hover{background:#e7f1fa}
+    .file-list .empty{padding:11px;color:var(--muted)}
+    .shape-editor-grid{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+    #shapePix{border:1px solid #9fb2bf;image-rendering:pixelated;touch-action:none;max-width:100%;background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0 0/20px 20px}
+    #shapePreview{border:1px solid #d5dfe6;background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0 0/14px 14px;image-rendering:pixelated}
+    .shape-palette{display:grid;grid-template-columns:repeat(8,26px);gap:4px;margin:8px 0}
+    .shape-palette button{width:26px;height:26px;border:1px solid rgba(23,50,77,.25);border-radius:4px;cursor:pointer;padding:0}
+    .shape-palette button.sel{outline:2px solid #111;outline-offset:1px}
+    .block-cat{flex:1 1 100%;font-weight:800;color:#405a6b;margin:8px 0 2px}
+    .modal-box.wide{max-width:760px}
+    .setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
+    @media(max-width:820px){.shape-editor-grid{grid-template-columns:1fr}.setting-grid{grid-template-columns:1fr}
+      .workspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important}
+      #graphicsPanel,#editorPanel,#listenerPanel,#helpPanel,#blocksPanel{grid-column:auto!important;grid-row:auto!important}}
   </style>
 </head>
 <body>
@@ -667,7 +720,7 @@
     function num(v,label='a number'){const n=Number(v);if(!Number.isFinite(n))throw new Error('I expected '+label+', but got '+display(v)+'.');if(Math.abs(n)>1e7)throw new Error('That number is too large for this canvas.');return n}
     function truth(v){if(typeof v==='boolean')return v;if(typeof v==='number')return v!==0;const s=String(v).toUpperCase();return !(s===''||s==='FALSE'||s==='0')}
     function display(v,show=false){if(v instanceof LogoList)return '['+dataFromList(v,null).map(x=>display(x,show)).join(' ')+']';if(Array.isArray(v))return '['+v.map(x=>display(x,show)).join(' ')+']';if(typeof v==='boolean')return v?'TRUE':'FALSE';return String(v)}
-    function colorOf(v){if(v instanceof LogoList)v=dataFromList(v,null);if(Array.isArray(v)){const [r=0,g=0,b=0]=v.map(Number);return `rgb(${clamp(r,0,255)},${clamp(g,0,255)},${clamp(b,0,255)})`}const key=String(v).replace(/^"/,'').toUpperCase();return COLORS[key]||COLORS[Number(key)]||String(v)}
+    function colorOf(v){if(v instanceof LogoList)v=dataFromList(v,null);if(Array.isArray(v)){const [r=0,g=0,b=0]=v.map(Number);return `rgb(${clamp(r,0,255)},${clamp(g,0,255)},${clamp(b,0,255)})`}const key=String(v).replace(/^"/,'').toUpperCase();if(/^\d+$/.test(key)&&window.__numColors&&window.__numColors[Number(key)])return window.__numColors[Number(key)];return COLORS[key]||COLORS[Number(key)]||String(v)}
     const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 
     function lex(src){
@@ -712,6 +765,7 @@
       if(t.startsWith(':'))return env.get(t.slice(1));
       const c=canon(t);if(c==='TRUE')return true;if(c==='FALSE')return false;if(c==='PI')return Math.PI;if(c==='REPCOUNT')return env.repcount||0;if(c==='REPTOTAL')return env.reptotal||0;
       if(['GETX','GETY','GETXY','HEADING','PENCOLOR','BACKGROUND','WIDTH','PEN','PENDOWN?','SHOWN?','OPACITY','SPEED','STEPSIZE','TURTLESIZE','DATE','TIME','MILLISECONDS','COLORS','BOUNDS'].includes(c))return zeroReporter(c);
+      if(typeof parityArity==='function'&&parityArity(c)!=null){const args=[];for(let i=0;i<parityArity(c);i++)args.push(await evalExpr(tokens,state,env,0,token));return parityReporter(c,args,env,token)}
       if(reporterArity[c]!=null){const args=[];for(let i=0;i<reporterArity[c];i++)args.push(await evalExpr(tokens,state,env,0,token));return evalReporter(c,args,env)}
       if(procedures.has(c)){const p=procedures.get(c),args=[];for(let i=0;i<p.inputs.length;i++)args.push(await evalExpr(tokens,state,env,0,token));return callProcedure(p,args,env,token,true)}
       if(c==='?')return env.get('?');
@@ -736,9 +790,11 @@
     function towards(v){const[x,y]=pair(v);return norm(Math.atan2(x-turtle.x,y-turtle.y)*180/Math.PI)}
 
     async function executeTokens(tokens,env,token=runToken){
-      const s={i:0};while(s.i<tokens.length){
+      const s={i:0};const __labels={};for(let li=0;li<tokens.length-1;li++){if(String(tokens[li]).toUpperCase()==='LABEL')__labels[String(tokens[li+1]).replace(/^"/,'').toUpperCase()]=li}while(s.i<tokens.length){
         check(token);if(++stepCount>20000)throw new Error('This program ran more than 20,000 steps. Check for a loop that never ends.');
         let raw=tokens[s.i++];if(raw===']'||raw===')')continue;if(raw==='('){continue}let c=canon(raw);
+        if(c==='GOTO'){const __n=String(tokens[s.i++]||'').replace(/^"/,'').toUpperCase();if(__labels[__n]===undefined)throw new Error('I can’t find LABEL "'+__n+'.');s.i=__labels[__n];continue}
+        if(c==='LABEL'){s.i++;continue}
         if(c==='REPEAT'){const total=Math.max(0,Math.trunc(num(await evalExpr(tokens,s,env,0,token)))),list=takeList(tokens,s);for(let i=1;i<=total;i++){const child=new Env(env);child.repcount=i;child.reptotal=total;try{await executeTokens(list.tokens,child,token)}catch(e){if(e instanceof StopSignal)break;throw e}}}
         else if(c==='IF'||c==='IFELSE'){const cond=truth(await evalExpr(tokens,s,env,0,token)),yes=takeList(tokens,s);let no=null;if(c==='IFELSE'||tokens[s.i]==='[')no=takeList(tokens,s);if(cond)await executeTokens(yes.tokens,new Env(env),token);else if(no)await executeTokens(no.tokens,new Env(env),token)}
         else if(c==='TEST'){env.test=truth(await evalExpr(tokens,s,env,0,token))}
@@ -764,12 +820,14 @@
         else if(c==='BYE'||c==='TOPLEVEL'||c==='HALT'){throw new StopSignal()}
         else if(procedures.has(c)){const p=procedures.get(c),args=[];for(let i=0;i<p.inputs.length;i++)args.push(await evalExpr(tokens,s,env,0,token));await callProcedure(p,args,env,token,false)}
         else if(isReporterName(c)){const val=await evalAtom([raw,...tokens.slice(s.i)],{i:0},env,token);writeOutput(display(val)) ;break}
+        else if(await parityCommand(c,raw,tokens,s,env,token))continue;
         else throw new Error('I don’t know “'+raw+'”. Check the command guide.');
       }
     }
     function isReporterName(c){return reporterArity[c]!=null||['PI','GETX','GETY','GETXY','HEADING','PENCOLOR','BACKGROUND','WIDTH','PEN','PENDOWN?','SHOWN?','OPACITY','SPEED','STEPSIZE','TURTLESIZE','DATE','TIME','MILLISECONDS','COLORS','BOUNDS'].includes(c)}
     async function callProcedure(p,args,parent,token,wantsOutput){
       if(++callDepth>150){callDepth--;throw new Error('The procedure called itself too many times. Check its STOP or IF rule.')}const env=new Env(parent);p.inputs.forEach((n,i)=>env.values.set(n,args[i]));
+      if(window.__settings&&window.__settings.trace&&typeof lPrint==='function')lPrint('TRACE '+p.name+(args.length?' '+args.map(a=>display(a)).join(' '):''),'note');
       try{await executeTokens(p.tokens,env,token)}catch(e){callDepth--;if(e instanceof OutputSignal)return e.value;if(e instanceof StopSignal)return undefined;throw e}callDepth--;if(wantsOutput)throw new Error(p.name+' did not OUTPUT a value.');
     }
     function runTokens(v){if(v instanceof LogoList)return v.tokens;if(Array.isArray(v))return v.map(String);return lex(String(v))}
@@ -801,15 +859,15 @@
     async function graphicsNoArg(c,token){
       if(c==='PENUP'){finishStroke();turtle.pen=false}else if(c==='PENDOWN'){turtle.pen=true;turtle.mode='paint'}else if(c==='PENERASE'){finishStroke();turtle.pen=true;turtle.mode='erase'}else if(c==='PENREVERSE'){finishStroke();turtle.pen=true;turtle.mode='reverse'}else if(c==='PENPAINT'||c==='PENNORMAL'){finishStroke();turtle.pen=true;turtle.mode='paint'}else if(c==='HIDETURTLE')turtle.visible=false;else if(c==='SHOWTURTLE')turtle.visible=true;
       else if(c==='HOME'){await moveTo(0,0,token);turtle.heading=0}else if(c==='CLEARSCREEN'){finishStroke();scene=[];turtle.x=0;turtle.y=0;turtle.heading=0}else if(c==='CLEAN'){finishStroke();scene=[]}else if(c==='DRAW'){resetDrawing(true)}
-      else if(c==='FILL'){finishStroke();const last=[...scene].reverse().find(x=>x.kind==='path'&&x.points.length>2);if(last)scene.push({kind:'fill',points:last.points,color:turtle.color,alpha:turtle.opacity});else scene.push({kind:'dot',x:turtle.x,y:turtle.y,size:12,color:turtle.color,alpha:turtle.opacity})}
-      else if(c==='GRIDON')gridVisible=true;else if(c==='GRIDOFF')gridVisible=false;else if(c==='WRAP')boundaryMode='wrap';else if(c==='FENCE')boundaryMode='fence';else if(c==='WINDOW')boundaryMode='window';else if(c==='SLOWTURTLE')turtle.speed=.35;else if(c==='STAMP')scene.push({kind:'turtle',x:turtle.x,y:turtle.y,heading:turtle.heading,color:turtle.color,size:turtle.size});markDirty();await paintTick();
+      else if(c==='FILL'){finishStroke();const last=[...scene].reverse().find(x=>x.kind==='path'&&x.points.length>2);if(last)scene.push({kind:'fill',points:last.points,color:window.__fillColor||turtle.color,pattern:window.__fillPattern||null,alpha:turtle.opacity});else scene.push({kind:'dot',x:turtle.x,y:turtle.y,size:12,color:window.__fillColor||turtle.color,alpha:turtle.opacity})}
+      else if(c==='GRIDON')gridVisible=true;else if(c==='GRIDOFF')gridVisible=false;else if(c==='WRAP')boundaryMode='wrap';else if(c==='FENCE')boundaryMode='fence';else if(c==='WINDOW')boundaryMode='window';else if(c==='SLOWTURTLE')turtle.speed=.35;else if(c==='STAMP')scene.push({kind:'turtle',x:turtle.x,y:turtle.y,heading:turtle.heading,color:turtle.color,size:turtle.size,glyph:turtleGlyph,img:turtleShapeImg});markDirty();await paintTick();
     }
 
     function strokePoint(x,y){if(!turtle.pen)return;if(!currentStroke)currentStroke={kind:'path',points:[{x:turtle.x,y:turtle.y}],color:turtle.mode==='erase'?background:turtle.color,width:turtle.width,alpha:turtle.opacity,reverse:turtle.mode==='reverse'};currentStroke.points.push({x,y})}
     function finishStroke(){if(currentStroke&&currentStroke.points.length>1)scene.push(currentStroke);currentStroke=null}
     async function moveBy(distance,token){const a=turtle.heading*Math.PI/180;await moveTo(turtle.x+Math.sin(a)*distance,turtle.y+Math.cos(a)*distance,token)}
     async function moveTo(x,y,token){
-      check(token);if(boundaryMode==='fence'){x=clamp(x,-width/2,width/2);y=clamp(y,-height/2,height/2)}else if(boundaryMode==='wrap'){if(x>width/2)x=-width/2;if(x<-width/2)x=width/2;if(y>height/2)y=-height/2;if(y<-height/2)y=height/2}
+      check(token);if(window.__settings&&window.__settings.snap){x=Math.round(x/20)*20;y=Math.round(y/20)*20}if(boundaryMode==='fence'){x=clamp(x,-width/2,width/2);y=clamp(y,-height/2,height/2)}else if(boundaryMode==='wrap'){if(x>width/2)x=-width/2;if(x<-width/2)x=width/2;if(y>height/2)y=-height/2;if(y<-height/2)y=height/2}
       const sx=turtle.x,sy=turtle.y,dist=Math.hypot(x-sx,y-sy);if(dist===0)return;const duration=turtle.speed<=0?0:clamp(dist*0.32/Math.max(.12,turtle.speed),8,170);
       if(duration===0){strokePoint(x,y);turtle.x=x;turtle.y=y;markDirty();return}
       await new Promise(resolve=>{tween={sx,sy,tx:x,ty:y,start:0,duration,token,resolve,lastX:sx,lastY:sy};markDirty()});
@@ -829,17 +887,17 @@
     function render(){
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle=background;ctx.fillRect(0,0,width,height);if(bgSpec&&typeof drawBackground==='function')drawBackground();
       if(gridVisible&&!hideGridFlag){ctx.strokeStyle=background==='#fffaf0'?'#e9e1cf':'rgba(100,116,139,.22)';ctx.lineWidth=1;ctx.beginPath();for(let x=(width/2)%32;x<width;x+=32){ctx.moveTo(x,0);ctx.lineTo(x,height)}for(let y=(height/2)%32;y<height;y+=32){ctx.moveTo(0,y);ctx.lineTo(width,y)}ctx.stroke()}
-      for(const item of scene)drawItem(item);if(currentStroke)drawItem(currentStroke);if(turtle.visible&&!hideTurtleFlag)drawTurtle(turtle.x,turtle.y,turtle.heading,turtle.color,turtle.size)
+      for(const item of scene)drawItem(item);if(currentStroke)drawItem(currentStroke);if(typeof parityDrawTurtles==='function')parityDrawTurtles();if(turtle.visible&&!hideTurtleFlag)drawTurtle(turtle.x,turtle.y,turtle.heading,turtle.color,turtle.size)
     }
     function sx(x){return width/2+x}function sy(y){return height/2-y}
     function drawItem(o){ctx.save();ctx.globalAlpha=o.alpha??1;ctx.strokeStyle=o.color||turtle.color;ctx.fillStyle=o.color||turtle.color;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=o.width||2;if(o.reverse)ctx.globalCompositeOperation='difference';
       if(o.kind==='path'){if(o.points.length>1){ctx.beginPath();ctx.moveTo(sx(o.points[0].x),sy(o.points[0].y));for(let i=1;i<o.points.length;i++)ctx.lineTo(sx(o.points[i].x),sy(o.points[i].y));ctx.stroke()}}
-      else if(o.kind==='fill'){ctx.beginPath();ctx.moveTo(sx(o.points[0].x),sy(o.points[0].y));for(let i=1;i<o.points.length;i++)ctx.lineTo(sx(o.points[i].x),sy(o.points[i].y));ctx.closePath();ctx.fill()}
+      else if(o.kind==='fill'){ctx.beginPath();ctx.moveTo(sx(o.points[0].x),sy(o.points[0].y));for(let i=1;i<o.points.length;i++)ctx.lineTo(sx(o.points[i].x),sy(o.points[i].y));ctx.closePath();if(o.pattern&&typeof parityPatternStyle==='function')ctx.fillStyle=parityPatternStyle(o.pattern,o.color);ctx.fill()}
       else if(o.kind==='dot'){ctx.beginPath();ctx.arc(sx(o.x),sy(o.y),o.size/2,0,Math.PI*2);ctx.fill()}
       else if(o.kind==='oval'){ctx.beginPath();ctx.ellipse(sx(o.x)+o.w/2,sy(o.y)-o.h/2,Math.abs(o.w/2),Math.abs(o.h/2),0,0,Math.PI*2);o.filled?ctx.fill():ctx.stroke()}
       else if(o.kind==='rect'){o.filled?ctx.fillRect(sx(o.x),sy(o.y)-o.h,o.w,o.h):ctx.strokeRect(sx(o.x),sy(o.y)-o.h,o.w,o.h)}
       else if(o.kind==='text'){ctx.translate(sx(o.x),sy(o.y));ctx.rotate(o.heading*Math.PI/180);ctx.font=o.font||'700 18px sans-serif';ctx.textBaseline='alphabetic';ctx.fillText(o.text,0,0)}
-      else if(o.kind==='turtle')drawTurtle(o.x,o.y,o.heading,o.color,o.size);else if(o.kind==='shape'){ctx.translate(sx(o.x),sy(o.y));drawShape(ctx,o.shape,o.size||26,o.color||'#0d9488')}else if(o.kind==='image'){if(!o._img){o._img=new Image();o._img.onload=()=>markDirty();o._img.src=o.src}if(o._img.complete&&o._img.naturalWidth)ctx.drawImage(o._img,sx(o.x),sy(o.y),o.w,o.h)}ctx.restore()}
+      else if(o.kind==='turtle'){const _g=turtleGlyph,_i=turtleShapeImg;if('glyph'in o){turtleGlyph=o.glyph;turtleShapeImg=o.img||null}drawTurtle(o.x,o.y,o.heading,o.color,o.size);turtleGlyph=_g;turtleShapeImg=_i}else if(o.kind==='shape'){ctx.translate(sx(o.x),sy(o.y));drawShape(ctx,o.shape,o.size||26,o.color||'#0d9488')}else if(o.kind==='image'){if(!o._img){o._img=new Image();o._img.onload=()=>markDirty();o._img.src=o.src}if(o._img.complete&&o._img.naturalWidth)ctx.drawImage(o._img,sx(o.x),sy(o.y),o.w,o.h)}ctx.restore()}
     function drawTurtle(x,y,heading,color,size=1){ctx.save();ctx.translate(sx(x),sy(y));ctx.rotate(heading*Math.PI/180);ctx.scale(size,size);if(turtleShapeImg){ctx.drawImage(turtleShapeImg,-24,-24,48,48);ctx.restore();return}if(turtleGlyph){drawShape(ctx,turtleGlyph,22,color||'#0d9488');ctx.restore();return}ctx.fillStyle=color||'#0c8f73';ctx.strokeStyle='#075b4b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,13,17,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,-17,7,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#ffd75a';ctx.beginPath();ctx.arc(-3,-19,1.3,0,Math.PI*2);ctx.arc(3,-19,1.3,0,Math.PI*2);ctx.fill();ctx.fillStyle=color||'#0c8f73';for(const [px,py] of [[-12,-9],[12,-9],[-12,10],[12,10]]){ctx.beginPath();ctx.arc(px,py,4,0,Math.PI*2);ctx.fill();ctx.stroke()}ctx.restore()}
 
     function resizeCanvas(){const rect=canvas.getBoundingClientRect(),nw=Math.round(rect.width),nh=Math.round(rect.height),nd=Math.min(devicePixelRatio||1,2);if(!nw||!nh||(nw===width&&nh===height&&nd===dpr))return;const oldW=width||nw,oldH=height||nh,rx=nw/oldW,ry=nh/oldH;width=nw;height=nh;dpr=nd;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);if(oldW&&oldH&&(rx!==1||ry!==1)){for(const o of scene){if(o.points)o.points.forEach(p=>{p.x*=rx;p.y*=ry});if('x'in o)o.x*=rx;if('y'in o)o.y*=ry;if(o.w&&o.kind==='image')o.w*=rx;if(o.h&&o.kind==='image')o.h*=ry}turtle.x*=rx;turtle.y*=ry;if(currentStroke)currentStroke.points.forEach(p=>{p.x*=rx;p.y*=ry})}markDirty()}
@@ -847,12 +905,12 @@
     function writeOutput(text,inline=false){if(outputEl.textContent==='PRINT and SHOW results appear here.')outputEl.textContent='';outputEl.textContent+=text+(inline?'':'\n');outputEl.scrollTop=outputEl.scrollHeight;if(typeof lPrint==='function')lPrint(text)}
     function clearOutput(){outputEl.textContent=''}
     function speak(text){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=speechSynthesis.getVoices().find(x=>x.name===selectedVoiceName);if(v)u.voice=v;speechSynthesis.speak(u)}}
-    function setStatus(msg,error=false){statusEl.textContent=msg;statusEl.classList.toggle('error',error)}
+    function setStatus(msg,error=false){if(error&&window.__settings&&window.__settings.verbose)msg+=' Tip: check the spelling in Help > Commands, and that every [ has a matching ].';if(error&&typeof parityBeep==='function')parityBeep();statusEl.textContent=msg;statusEl.classList.toggle('error',error)}
 
     async function runCode(){
-      runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();const token=runToken;callDepth=0;stepCount=0;clearOutput();
+      runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();const token=runToken;callDepth=0;stepCount=0;clearOutput();window.__running=true;
       if(typeof pushUndo==='function')pushUndo();try{const tokens=extractProcedures(code.value);if(typeof noteDefinitions==='function')noteDefinitions(code.value,true);if(!tokens.length&&procedures.size===0)throw new Error('Type a command first — try FD 100.');setStatus('Running…');if(!tokens.length&&procedures.has('MAIN'))await executeTokens(lex('MAIN'),globalEnv(),token);else await executeTokens(tokens,globalEnv(),token);finishStroke();markDirty();if(token===runToken)setStatus('Nice work! Your turtle finished the program.')}
-      catch(e){if(e instanceof StopSignal){if(token===runToken)setStatus('Stopped. You can change the program and try again.')}else{setStatus(e.message||String(e),true);if(typeof highlightErrorLine==='function')highlightErrorLine(e.message||'');console.error(e)}}if(typeof autosave==='function')autosave()
+      catch(e){if(e instanceof StopSignal){if(token===runToken)setStatus('Stopped. You can change the program and try again.')}else{setStatus(e.message||String(e),true);if(typeof highlightErrorLine==='function')highlightErrorLine(e.message||'');console.error(e)}}window.__running=false;if(typeof autosave==='function')autosave()
     }
     function showLesson(index){lessonIndex=index;const l=lessons[index];document.getElementById('stepCount').textContent='Practice '+(index+1)+' of '+lessons.length;document.getElementById('lessonTitle').textContent=l.title;document.getElementById('lessonGoal').textContent=l.goal;document.getElementById('lessonHint').innerHTML='<strong>Hint:</strong> '+l.hint;document.getElementById('dots').innerHTML=lessons.map((_,i)=>'<span class="dot '+(i===index?'on':'')+'"></span>').join('');document.getElementById('prevLesson').disabled=index===0;document.getElementById('nextLesson').textContent=index===lessons.length-1?'Start over ↻':'Next →';code.value=l.code;updateGutter();resetDrawing();clearOutput();setStatus('Ready when you are!');if(typeof autosave==='function'&&window.__t1ready)autosave()}
 
@@ -1086,16 +1144,16 @@
 
     /* Listener REPL */
     const lLog=$('listenerLog'),lInput=$('listenerInput');let lHistory=[],lHistIdx=-1;
-    function lPrint(text,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=text;lLog.appendChild(d);lLog.scrollTop=lLog.scrollHeight}
+    function lPrint(text,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=text;const _pr=document.getElementById('listenerPromptRow');if(_pr&&_pr.parentNode===lLog)lLog.insertBefore(d,_pr);else lLog.appendChild(d);lLog.scrollTop=lLog.scrollHeight}
     async function runListener(){
       const src=lInput.value.trim();if(!src)return;
       lHistory.unshift(src);lHistIdx=-1;lPrint('> '+src,'cmd');lInput.value='';
-      runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();const token=runToken;callDepth=0;stepCount=0;listenerEcho=true;
+      runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();const token=runToken;callDepth=0;stepCount=0;listenerEcho=true;window.__running=true;
       try{extractProcedures(code.value);if(typeof noteDefinitions==='function')noteDefinitions(code.value,false);const tokens=extractProcedures(src,true);if(typeof noteDefinitions==='function')noteDefinitions(src,true);
         if(tokens.length)await executeTokens(tokens,globalEnv(),token);
         finishStroke();markDirty();if(procedures.size&&/^TO\s/i.test(src))lPrint('Defined. Now try calling it!');
       }catch(e){if(!(e instanceof StopSignal))lPrint(e.message||String(e),'err')}
-      listenerEcho=false;autosave();lInput.focus();
+      listenerEcho=false;window.__running=false;autosave();lInput.focus();
     }
     $('listenerRun').onclick=runListener;
     lInput.addEventListener('keydown',e=>{
@@ -1103,11 +1161,11 @@
       else if(e.key==='ArrowUp'){e.preventDefault();if(lHistIdx<lHistory.length-1){lHistIdx++;lInput.value=lHistory[lHistIdx]}}
       else if(e.key==='ArrowDown'){e.preventDefault();if(lHistIdx>0){lHistIdx--;lInput.value=lHistory[lHistIdx]}else{lHistIdx=-1;lInput.value=''}}
     });
-    function togglePause(){paused=!paused;const label=paused?'Continue':'Pause';$('pauseBtn').title=label+' (F4)';$('pauseBtn').setAttribute('aria-label',label);$('listenerPause').textContent=label;$('listenerPause').classList.toggle('on',paused);$('pauseBtn').classList.toggle('on',paused);
+    function togglePause(){paused=!paused;const label=paused?'Continue':'Pause';$('pauseBtn').title=label+' (F4)';$('pauseBtn').setAttribute('aria-label',label);if(!$('listenerPause').dataset.icon)$('listenerPause').textContent=label;$('listenerPause').classList.toggle('on',paused);$('pauseBtn').classList.toggle('on',paused);
       
       setStatus(paused?'Paused. Press Continue to keep going.':'Continuing…');markDirty()}
     $('pauseBtn').onclick=togglePause;$('listenerPause').onclick=togglePause;
-    const stopAll=()=>{runToken++;paused=false;$('pauseBtn').title='Pause (F4)';$('pauseBtn').setAttribute('aria-label','Pause');$('pauseBtn').classList.remove('on');$('listenerPause').textContent='Pause';$('listenerPause').classList.remove('on');if(tween){const r=tween.resolve;tween=null;r()}finishStroke();markDirty();setStatus('Stopped. You can change the program and try again.')};
+    const stopAll=()=>{runToken++;paused=false;$('pauseBtn').title='Pause (F4)';$('pauseBtn').setAttribute('aria-label','Pause');$('pauseBtn').classList.remove('on');if(!$('listenerPause').dataset.icon)$('listenerPause').textContent='Pause';$('listenerPause').classList.remove('on');if(tween){const r=tween.resolve;tween=null;r()}finishStroke();markDirty();setStatus('Stopped. You can change the program and try again.')};
     $('listenerStop').onclick=stopAll;
 
     /* Help — searchable command reference */
@@ -1794,6 +1852,1013 @@
     if(typeof lPrint==='function')lPrint('Listener ready. Type a command after the > prompt.','note');
     window.__t1ready=true;
   try{if(location.hash==='#windmill'){var wi=lessons.findIndex(function(l){return /windmill/i.test(l.title)});if(wi>0)showLesson(wi);}}catch(e){}
+
+    /* ===== Final parity pass: exact menus, dialogs, Toolbox names, commands ===== */
+    const P={fileName:'untitled.lgo',savedCode:null,settings:null,mouse:{x:0,y:0,down:false},lastKey:'',extraTurtles:new Map(),activeTurtles:[0],shapeName:'TURTLE',fillColor:null,fillPattern:null,props:{}};
+    window.__fillColor=null;window.__fillPattern=null;
+    const SETTING_DEFS=[['showTurtle','Show turtle',true],['wrap','Wrap drawing',false],['confirmQuit','Confirm on quit',false],['beep','Beep on error',false],['lineNumbers','Show line numbers',true],['syntax','Syntax highlighting',true],['autoIndent','Auto-indent',true],['grid','Show grid',true],['snap','Snap to grid',false],['trace','Trace procedures',false],['verbose','Verbose errors',false]];
+    function loadSettings(){let s={};try{s=JSON.parse(localStorage.getItem('logo-settings')||'{}')}catch(e){}
+      P.settings={};SETTING_DEFS.forEach(([k,,d])=>P.settings[k]=s[k]!==undefined?s[k]:d);
+      P.settings.speed=s.speed!==undefined?s.speed:1;P.settings.penWidth=s.penWidth||4;P.settings.font=s.font||editorFontSize;
+      P.settings.autosave=s.autosave!==undefined?s.autosave:true;window.__settings=P.settings;return P.settings}
+    function persistSettings(){try{localStorage.setItem('logo-settings',JSON.stringify(P.settings))}catch(e){}}
+    function applySettings(){
+      const s=P.settings;if(!s)return;
+      turtle.visible=s.showTurtle;boundaryMode=s.wrap?'wrap':'window';gridVisible=s.grid;
+      gutter.style.display=s.lineNumbers?'':'none';
+      const hl=$('codeHighlight');if(hl)hl.style.display=s.syntax?'':'none';
+      code.style.color=s.syntax?'transparent':'#17242e';
+      turtle.speed=Number(s.speed);turtle.width=Number(s.penWidth);autosaveEnabled=s.autosave;
+      if(Number(s.font)!==editorFontSize)setEditorFont(Number(s.font));
+      const g=$('settingGrid');if(g)g.checked=s.grid;const a=$('settingAutosave');if(a)a.checked=s.autosave;
+      markDirty();persistSettings();
+    }
+    loadSettings();
+    function parityBeep(){if(P.settings&&P.settings.beep){try{const AC=window.AudioContext||window.webkitAudioContext;const ac=parityBeep.ac||(parityBeep.ac=new AC());const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=220;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}catch(e){}}}
+    window.parityBeep=parityBeep;
+
+    /* Editor filename, dirty state, button labels/states */
+    const editorTitle=document.querySelector('#editorPanel .code-head strong');
+    function refreshEditorChrome(){
+      const dirty=P.savedCode!==null&&code.value!==P.savedCode;
+      if(editorTitle)editorTitle.textContent='Editor - '+P.fileName+(dirty?'*':'');
+      const er=$('clear'),sv=$('editorSave'),rn=$('run');
+      if(er){er.textContent='Erase';er.disabled=!scene.length&&!currentStroke&&!code.value.trim();er.title='Erase the Graphics drawing'}
+      if(sv){sv.textContent='Save (⌘S)';sv.disabled=!dirty;sv.title='Save the Editor contents to a file (Command-S)'}
+      if(rn){rn.textContent='Run (⌘D)';rn.title='Define the procedures in the Editor and run MAIN (Command-D)'}
+      const running=!!window.__running;
+      [$('listenerPause'),$('listenerStop')].forEach(b=>{if(b)b.disabled=!running&&!paused});
+      const pp=$('pauseBtn'),ss=$('tbStop');if(pp)pp.disabled=!running&&!paused;if(ss)ss.disabled=!running&&!paused;
+    }
+    code.addEventListener('input',refreshEditorChrome);
+    setInterval(refreshEditorChrome,400);
+
+    /* Listener: inline transcript, blue echo, click to focus */
+    (function(){
+      const row=document.querySelector('.listener-row');if(!row)return;
+      row.id='listenerPromptRow';lLog.appendChild(row);
+      const run=$('listenerRun');if(run)run.textContent='Run';
+      lLog.title='Click here and type a command after the > prompt';
+      lLog.addEventListener('click',e=>{if(e.target!==run)lInput.focus()});
+      const lp=$('listenerPause'),ls=$('listenerStop');
+      if(lp){lp.dataset.icon='1';lp.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';lp.title='Pause the running program (F4)';lp.setAttribute('aria-label','Pause')}
+      if(ls){ls.dataset.icon='1';ls.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"/></svg>';ls.title='Stop!';ls.setAttribute('aria-label','Stop')}
+    })();
+
+    /* Panel header icons: ? ^ expand ✕ */
+    document.querySelectorAll('.pctl').forEach(b=>{
+      if(b.title.startsWith('Collapse')){b.textContent='^';b.title='Collapse or expand this panel'}
+      if(b.title.startsWith('Maximize')){b.textContent='⛶';b.title='Expand this panel to fill the window, or restore it'}
+      if(b.title==='Panel Help')b.title='Help for this panel';
+      if(b.title==='Close panel')b.title='Close this panel (Window menu brings it back)';
+    });
+
+    /* Toolbar tooltips: full sentences */
+    const TOOLTIPS={loadBtn:'Load a program, workspace, or picture from My Files, the Examples, or your computer.',saveEnvBtn:'Save the whole environment — program, drawing, layout, and settings — to a file.',loadImageBtn:'Load a picture from your computer onto the Graphics canvas.',pngBtn:'Save the Graphics drawing as a PNG picture.',printBtn:'Print the Graphics drawing, fitted to a US Letter page (Command-P).',tbUndo:'Undo the last change to the drawing (Option-Command-Z).',tbRedo:'Redo the drawing change you just undid (Shift-Option-Command-Z).',pauseBtn:'Pause the running program; press again to continue (F4).',tbStop:'Stop the running program right away (F3).',tbEditor:'Show or hide the Editor panel.',toolboxBtn:'Show or hide the Toolbox of colors, shapes, backgrounds, and controls.',btBtn:'Connect to a Bluetooth robot such as Blue-Bot or InO-Bot.',helpBtn:'Show or hide the Help panel (F1).',layoutBtn:'Choose how the panels are arranged on the screen.',quitBtn:'Quit Logo Studio. Your work is autosaved in this browser.',closeToolbarBtn:'Close the icon toolbar. The Window menu brings it back.'};
+    Object.entries(TOOLTIPS).forEach(([id,t])=>{const el=$(id);if(el)el.title=t});
+
+    /* Layouts (Basic / Vertical / Standard / Blocks / Custom + kept extras) */
+    function panelVisibleMap(){const m={};Object.entries(panelByName).forEach(([k,el])=>m[k]=!el.classList.contains('hidden-panel'));m.iconbar=!$('iconToolbar').classList.contains('hidden-bar');return m}
+    function applyLayout(v){
+      const show=(el,on)=>el&&el.classList.toggle('hidden-panel',!on);
+      document.body.dataset.view=v;const vs=$('viewSel');if(vs&&[...vs.options].some(o=>o.value===v))vs.value=v;
+      if(v==='custom'){let saved=null;try{saved=JSON.parse(localStorage.getItem('logo-layout')||'null')}catch(e){}
+        if(saved&&saved.visible){Object.entries(panelByName).forEach(([k,el])=>show(el,!!saved.visible[k]));
+          $('iconToolbar').classList.toggle('hidden-bar',saved.visible.iconbar===false)}
+        else{v='standard';document.body.dataset.view=v}
+      }
+      if(v!=='custom'){
+        show(stageCard,true);
+        show(lessonCard,v==='missions'||v==='everything');
+        show(codeCard,v==='all'||v==='standard'||v==='vertical'||v==='edit'||v==='toolbox'||v==='missions'||v==='everything');
+        show($('toolboxPanel'),v==='toolbox'||v==='everything');
+        show($('blocksPanel'),v==='blocks'||v==='everything');
+        show($('listenerPanel'),v!=='vertical'&&v!=='missions');
+        show($('helpPanel'),v==='all'||v==='standard'||v==='everything');
+        show(cheatCard,v==='missions'||v==='everything');
+        if(v==='missions'&&cheatCard)cheatCard.open=false;
+      }
+      document.querySelectorAll('.maxed').forEach(el=>el.classList.remove('maxed'));
+      updateMenuChecks();requestAnimationFrame(()=>{resizeCanvas();markDirty()});
+      if(window.__parityReady){try{localStorage.setItem('logo-layout-current',v)}catch(e){}}
+    }
+    function saveLayout(){try{localStorage.setItem('logo-layout',JSON.stringify({view:document.body.dataset.view,visible:panelVisibleMap()}))}catch(e){}
+      setStatus('Layout saved. Window > Restore Layout or the Custom layout brings it back.')}
+    function restoreLayout(){let saved=null;try{saved=JSON.parse(localStorage.getItem('logo-layout')||'null')}catch(e){}
+      if(!saved){setStatus('No saved layout yet — arrange the panels, then Window > Save Layout.',true);return}
+      applyLayout('custom');setStatus('Layout restored.')}
+    function resetLayout(){ $('iconToolbar').classList.remove('hidden-bar');
+      document.querySelectorAll('.collapsed,.maxed').forEach(el=>el.classList.remove('collapsed','maxed'));
+      applyLayout('standard');setStatus('Layout reset: Graphics, Editor, Listener, Help.')}
+
+    /* Workspace text into Editor (Edit Procedures / Names / Properties / All) */
+    function procedureText(){const m=code.value.match(/^\s*TO\s+[\s\S]*?^\s*END\s*$/gim);return m?m.join('\n\n'):'; No procedures defined yet. Tools > New Procedure creates one.'}
+    function namesText(){const e=[...globals.entries()].filter(([k])=>k!=='__env');
+      return e.length?e.map(([k,v])=>'MAKE "'+k+' '+(Array.isArray(v)||v instanceof LogoList?'['+display(v).replace(/^\[|\]$/g,'')+']':typeof v==='string'&&!/^-?\d/.test(v)?'"'+v:display(v))).join('\n'):'; No names yet. MAKE "SIZE 80 creates one.'}
+    function propertiesText(){return ['; Turtle and Graphics properties — edit and press Run (⌘D)','SETPC "'+String(turtle.color).replace('#','')+' ; pen color '+turtle.color,
+      'SETBG "'+String(background).replace('#','')+' ; background '+background,'SETW '+turtle.width+' ; pen width',
+      (turtle.pen?'PD':'PU')+' ; pen '+(turtle.pen?'down':'up'),(turtle.visible?'ST':'HT')+' ; turtle '+(turtle.visible?'shown':'hidden'),
+      'SETPOS ['+Math.round(turtle.x)+' '+Math.round(turtle.y)+']','SETH '+Math.round(turtle.heading),
+      'SETSPEED '+turtle.speed,'SETTURTLESIZE '+turtle.size,'SETSHAPE "'+P.shapeName].join('\n')}
+    function editWorkspaceText(kind){
+      const text=kind==='procedures'?procedureText():kind==='names'?namesText():kind==='properties'?propertiesText():
+        [procedureText(),'',namesText(),'',propertiesText()].join('\n');
+      showPanel('editorPanel');code.value=text;updateGutter();refreshEditor();autosave();code.focus();code.setSelectionRange(0,0);
+      setStatus('Loaded '+kind+' into the Editor — edit, then Run (⌘D) to define.');refreshEditorChrome();
+    }
+    function restartLogo(){stopAll();pushUndo();code.value='';updateGutter();refreshEditor();scene=[];widgets=[];blockProgram=[];
+      background='#fffaf0';bgSpec=null;turtle=freshTurtle();turtleGlyph=null;turtleShapeImg=null;definedProcedureNames.clear();
+      procedures.clear();globals.clear();P.extraTurtles.clear();P.activeTurtles=[0];P.fileName='untitled.lgo';P.savedCode='';
+      lLog.innerHTML='';renderWidgets();updateBlocksStatus();clearOutput();applySettings();markDirty();autosave();
+      lPrint('Logo restarted. Type a command after the > prompt.','note');setStatus('Logo restarted — a clean workspace.');refreshEditorChrome()}
+    function toggleComment(){const a=code.selectionStart,b=code.selectionEnd;
+      const start=code.value.lastIndexOf('\n',a-1)+1;let end=code.value.indexOf('\n',b);if(end<0)end=code.value.length;
+      const block=code.value.slice(start,end),lines=block.split('\n');
+      const uncomment=lines.every(l=>!l.trim()||l.trimStart().startsWith(';'));
+      const out=lines.map(l=>!l.trim()?l:uncomment?l.replace(/^(\s*); ?/,'$1'):'; '+l).join('\n');
+      code.focus();code.setRangeText(out,start,end,'select');updateGutter();refreshEditor();autosave();refreshEditorChrome()}
+    function undoEdit(redo){const el=document.activeElement;
+      if(el!==code&&el!==lInput){showPanel('editorPanel');code.focus()}
+      document.execCommand(redo?'redo':'undo');updateGutter();refreshEditor();autosave();refreshEditorChrome()}
+
+    function closeMenus(){document.querySelectorAll('.menu.open').forEach(m=>{m.classList.remove('open');
+      const b=m.querySelector('.menu-btn');if(b)b.setAttribute('aria-expanded','false')})}
+    /* Exact menus */
+    const MENU_DEF=[
+      ['File',[['Load…','Shift+⌘O','load'],['Save…','Shift+⌘S','save-dialog'],['Print…','⌘P','print'],'-',['Reset…','','reset'],['Quit','','quit']]],
+      ['Edit',[['Undo Edit','⌘Z','undo-edit'],['Redo Edit','Shift+⌘Z','redo-edit'],['Undo Drawing','⌥⌘Z','undo-drawing'],['Redo Drawing','Shift+⌥⌘Z','redo-drawing'],'-',
+        ['Cut','⌘X','cut'],['Copy','⌘C','copy'],['Paste','⌘V','paste'],['Select All','⌘A','select-all'],'-',
+        ['Recall Last Command','⌥R','recall'],['Define','⌘D','define'],['Find/Replace…','⌘F','find'],'-',
+        ['Go to Start','⌘↑','goto-start'],['Go to End','⌘↓','goto-end'],['Toggle Comment','⌃/','toggle-comment'],'-',
+        ['Restart Logo','Shift+⌃R','restart-logo'],'-',['Increase Font Size','⌃+','font-up'],['Decrease Font Size','⌃-','font-down']]],
+      ['Debug',[['Pause','F4','pause'],['Stop','F3','stop']]],
+      ['Tools',[['New Procedure','Shift+⌃N','new-procedure'],['Edit Procedures…','','edit-procedures'],['Edit Names…','','edit-names'],
+        ['Edit Properties…','','edit-properties'],['Edit All…','','edit-all'],'-',['Select Voice…','','voice'],['Shape Editor…','','shape-editor'],['Settings…','⌃⌥S','settings']]],
+      ['Window',[['Toggle Full Screen','F11','fullscreen'],['Next Panel','F6','next-panel'],['Previous Panel','Shift+F6','prev-panel'],'-',
+        ['Graphics','','toggle-graphics','graphics'],['Listener','','toggle-listener','listener'],['Toolbox','','toggle-toolbox','toolbox'],
+        ['Help','F1','toggle-help','help'],['Editor','','toggle-editor','editor'],['Blocks','','toggle-blocks','blocks'],'-',
+        ['Icon Toolbar','','toggle-iconbar','iconbar'],['Save Layout','','save-layout'],['Restore Layout','','restore-layout'],['Select Layout…','','select-layout']]],
+      ['Help',[['Help','F1','help'],['Panel Help','Shift+⌃F1','panel-help'],['Hot Keys','Shift+F1','hotkeys'],'-',['About Logo Studio','','about']]]
+    ];
+    const P_ACTIONS={
+      'load':()=>openLoadDialog(),'save-dialog':()=>openSaveDialog(),'print':()=>$('printBtn').click(),'reset':()=>$('resetModal').classList.add('open'),
+      'quit':()=>quitLogo(),'undo-edit':()=>undoEdit(false),'redo-edit':()=>undoEdit(true),'undo-drawing':doUndo,'redo-drawing':doRedo,
+      'cut':()=>clipboardAction('cut'),'copy':()=>clipboardAction('copy'),'paste':()=>clipboardAction('paste'),'select-all':()=>clipboardAction('select-all'),
+      'recall':()=>{showPanel('listenerPanel');lInput.focus();if(lHistory.length){lHistIdx=0;lInput.value=lHistory[0]}},
+      'define':()=>runCode(),'find':()=>{showPanel('editorPanel');openFind()},
+      'goto-start':()=>{showPanel('editorPanel');code.focus();code.setSelectionRange(0,0);code.scrollTop=0;refreshEditor()},
+      'goto-end':()=>{showPanel('editorPanel');code.focus();code.setSelectionRange(code.value.length,code.value.length);code.scrollTop=code.scrollHeight;refreshEditor()},
+      'toggle-comment':toggleComment,'restart-logo':restartLogo,
+      'font-up':()=>setEditorFont(editorFontSize+1),'font-down':()=>setEditorFont(editorFontSize-1),
+      'pause':togglePause,'stop':stopAll,'new-procedure':newProcedure,
+      'edit-procedures':()=>editWorkspaceText('procedures'),'edit-names':()=>editWorkspaceText('names'),
+      'edit-properties':()=>editWorkspaceText('properties'),'edit-all':()=>editWorkspaceText('all'),
+      'voice':()=>openVoiceDialog(),'shape-editor':()=>openShapeEditor(),'settings':()=>openSettings(),
+      'fullscreen':()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>setStatus('Full screen is not available here.',true))},
+      'next-panel':()=>cyclePanel(1),'prev-panel':()=>cyclePanel(-1),
+      'toggle-graphics':()=>togglePanel(stageCard),'toggle-listener':()=>togglePanel($('listenerPanel')),
+      'toggle-toolbox':()=>toggleToolbox(),'toggle-help':()=>togglePanel($('helpPanel')),'toggle-editor':()=>togglePanel(codeCard),
+      'toggle-blocks':()=>toggleBlocks(),
+      'toggle-iconbar':()=>{$('iconToolbar').classList.toggle('hidden-bar');updateMenuChecks();requestAnimationFrame(resizeCanvas)},
+      'save-layout':saveLayout,'restore-layout':restoreLayout,'select-layout':()=>openLayoutDialog(),
+      'help':()=>{showPanel('helpPanel');focusPanel($('helpPanel'))},'panel-help':()=>panelHelp(lastPanel||codeCard),
+      'hotkeys':()=>$('hotkeysModal').classList.add('open'),'about':()=>$('aboutModal').classList.add('open')
+    };
+    function quitLogo(){if(P.settings.confirmQuit&&!window.__quitArmed){window.__quitArmed=true;
+        setStatus('Quit? Your work is autosaved in this browser. Choose Quit again to confirm.',true);
+        lPrint('Quit? Choose File > Quit again to confirm — work is autosaved.','note');return}
+      window.__quitArmed=false;autosave();
+      setStatus('Saved! Your program and drawing are autosaved in this browser — close the tab whenever you like, they will be here when you return. Bye for now!')}
+    (function buildMenus(){
+      const bar=document.querySelector('.menubar');
+      bar.querySelectorAll('.menu').forEach(m=>m.remove());
+      const spacer=bar.querySelector('.spacer');
+      MENU_DEF.forEach(([name,items])=>{
+        const menu=document.createElement('div');menu.className='menu';
+        const btn=document.createElement('button');btn.className='menu-btn';btn.textContent=name;
+        btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');
+        const list=document.createElement('div');list.className='menu-list';list.setAttribute('role','menu');
+        items.forEach(it=>{
+          if(it==='-'){const s=document.createElement('div');s.className='menu-sep';list.appendChild(s);return}
+          const [label,key,action,check]=it;const b=document.createElement('button');b.dataset.action2=action;
+          b.innerHTML='<span class="mi-check"></span><span class="mi-label"></span><span class="mi-key"></span>';
+          if(check)b.querySelector('.mi-check').dataset.check=check;
+          b.querySelector('.mi-label').textContent=label;b.querySelector('.mi-key').textContent=key;
+          b.onclick=()=>{closeMenus();const fn=P_ACTIONS[action];if(fn)fn()};
+          list.appendChild(b);
+        });
+        menu.appendChild(btn);menu.appendChild(list);bar.insertBefore(menu,spacer);
+        btn.onclick=e=>{e.stopPropagation();const was=menu.classList.contains('open');closeMenus();
+          if(!was){menu.classList.add('open');btn.setAttribute('aria-expanded','true');updateMenuChecks()}};
+        btn.onmouseenter=()=>{const open=document.querySelector('.menu.open');
+          if(open&&open!==menu){closeMenus();menu.classList.add('open');btn.setAttribute('aria-expanded','true');updateMenuChecks()}};
+      });
+      updateMenuChecks();
+    })();
+    /* Exact hot keys (capture phase, ahead of the older handler) */
+    document.addEventListener('keydown',e=>{
+      const mod=e.metaKey||e.ctrlKey,key=(e.key||'').toLowerCase(),codeName=e.code||'';
+      const inText=/TEXTAREA|INPUT|SELECT/.test(document.activeElement?.tagName||'');
+      P.lastKey=e.key;
+      if(mod&&e.shiftKey&&key==='o'){e.preventDefault();e.stopPropagation();openLoadDialog();return}
+      if(mod&&e.shiftKey&&key==='s'){e.preventDefault();e.stopPropagation();openSaveDialog();return}
+      if(e.ctrlKey&&e.altKey&&key==='s'){e.preventDefault();e.stopPropagation();openSettings();return}
+      if(e.key==='F6'){e.preventDefault();e.stopPropagation();cyclePanel(e.shiftKey?-1:1);return}
+      if(e.key==='F11'){e.preventDefault();e.stopPropagation();P_ACTIONS['fullscreen']();return}
+      if(e.altKey&&mod&&key==='z'){e.preventDefault();e.stopPropagation();e.shiftKey?doRedo():doUndo();return}
+      if(e.altKey&&!mod&&codeName==='KeyR'){e.preventDefault();e.stopPropagation();P_ACTIONS['recall']();return}
+      if(e.ctrlKey&&e.shiftKey&&codeName==='KeyR'){e.preventDefault();e.stopPropagation();restartLogo();return}
+      if(e.ctrlKey&&!e.metaKey&&e.key==='/'){e.preventDefault();e.stopPropagation();toggleComment();return}
+      if(mod&&e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();P_ACTIONS['goto-start']();return}
+      if(mod&&e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();P_ACTIONS['goto-end']();return}
+      if(mod&&key==='z'&&!e.altKey){ /* Undo/Redo Edit: native text undo in fields */
+        if(!inText){e.preventDefault();e.stopPropagation();undoEdit(e.shiftKey)}
+        else e.stopPropagation(); /* keep the older drawing-undo handler out */
+        return}
+      if(e.key==='Enter'&&document.activeElement===code&&P.settings&&!P.settings.autoIndent&&!mod){
+        e.preventDefault();e.stopPropagation();
+        code.setRangeText('\n',code.selectionStart,code.selectionEnd,'end');updateGutter();refreshEditor();autosave();refreshEditorChrome();return}
+    },true);
+    window.addEventListener('beforeunload',e=>{if(P.settings&&P.settings.confirmQuit){e.preventDefault();e.returnValue=''}});
+    canvas.addEventListener('pointermove',e=>{const p=canvasPos(e);P.mouse.x=Math.round(p.x);P.mouse.y=Math.round(p.y)});
+    canvas.addEventListener('pointerdown',e=>{const p=canvasPos(e);P.mouse.x=Math.round(p.x);P.mouse.y=Math.round(p.y);P.mouse.down=true});
+    window.addEventListener('pointerup',()=>P.mouse.down=false);
+
+    /* My Files library + Examples + Load/Save dialogs */
+    function myFiles(){try{return JSON.parse(localStorage.getItem('logo-my-files')||'{}')}catch(e){return{}}}
+    function storeMyFile(name,text){const f=myFiles();f[name]=text;try{localStorage.setItem('logo-my-files',JSON.stringify(f))}catch(e){}}
+    const EXAMPLES=[
+      ['HELLO','TO HELLO\n  PRINT [HELLO, WORLD!]\n  SAY [HELLO]\nEND\n\nHELLO'],
+      ['SQUARE','TO SQUARE :SIZE\n  REPEAT 4 [ FD :SIZE RT 90 ]\nEND\n\nCS SQUARE 100'],
+      ['STAR','CS SETPC "GOLD SETW 4\nREPEAT 5 [ FD 150 RT 144 ]'],
+      ['FLOWER','TO PETAL\n  PU FD 38 PD ARC 360 20 PU BK 38 PD\nEND\n\nCS SETPC "PINK SETW 3\nREPEAT 8 [ PETAL RT 45 ]\nSETPC "GOLD ARC 360 12 FILL'],
+      ['SPIRAL','TO SPIRAL :SIZE\n  IF :SIZE < 5 [ STOP ]\n  FD :SIZE RT 91\n  SPIRAL :SIZE - 2\nEND\n\nCS SETPC "PURPLE SPIRAL 110'],
+      ['RAINBOW','CS PU SETXY [0 -70] SETH 90 PD SETW 13\nSETPC "RED ARC 180 110\nSETPC "ORANGE ARC 180 96\nSETPC "GOLD ARC 180 82\nSETPC "GREEN ARC 180 68\nSETPC "BLUE ARC 180 54'],
+      ['HOUSE','TO SQUARE :S\n  REPEAT 4 [ FD :S RT 90 ]\nEND\nTO TRIANGLE :S\n  REPEAT 3 [ FD :S RT 120 ]\nEND\n\nCS PU SETXY [-45 -80] PD SETPC "TEAL SETW 3\nSQUARE 90\nPU FD 90 RT 90 FD 90 LT 180 PD\nTRIANGLE 90'],
+      ['QUILT','TO SQUARE :S\n  REPEAT 4 [ FD :S RT 90 ]\nEND\nTO ROW\n  REPEAT 3 [ SQUARE 40 PU RT 90 FD 50 LT 90 PD ]\nEND\n\nCS PU SETXY [-70 -70] PD SETPC "PURPLE SETW 3\nREPEAT 3 [ ROW PU SETH 270 FD 150 SETH 0 FD 50 PD ]'],
+      ['COLORS','CS SETW 5\nFOREACH [RED ORANGE GOLD GREEN BLUE PURPLE] [\n  SETPC ?\n  REPEAT 4 [ FD 70 RT 90 ]\n  RT 60\n]'],
+      ['TWO TURTLES','CS\nHATCH 1\nASK [1] [ PU SETXY [-70 0] PD SETPC "RED REPEAT 4 [ FD 60 RT 90 ] ]\nASK [0] [ PU SETXY [30 0] PD SETPC "BLUE REPEAT 4 [ FD 60 RT 90 ] ]']
+    ];
+    function loadProgramText(name,text){pushUndo();code.value=text;P.fileName=name.endsWith('.lgo')?name:name+'.lgo';P.savedCode=text;
+      updateGutter();refreshEditor();autosave();showPanel('editorPanel');code.focus();refreshEditorChrome();
+      setStatus('Loaded '+P.fileName+' — press Run (⌘D)!')}
+    function ensureModal(id,label){let m=$(id);if(!m){m=document.createElement('div');m.className='modal';m.id=id;m.setAttribute('role','dialog');m.setAttribute('aria-label',label);
+      m.innerHTML='<div class="modal-box"></div>';document.body.appendChild(m);
+      m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')})}return m}
+    function openLoadDialog(){
+      const m=ensureModal('loadModal','Load');const box=m.querySelector('.modal-box');box.classList.add('wide');
+      const files=myFiles(),names=Object.keys(files).sort();
+      box.innerHTML='<h2>Load</h2><h3>My Files</h3><div class="file-list" id="myFilesList"></div>'+
+        '<h3>Examples</h3><div class="file-list" id="examplesList"></div>'+
+        '<div class="toolrow"><button class="btn run" id="loadFromComputer">Load from Computer…</button>'+
+        '<button class="tbtn" id="loadCancel">Cancel</button></div>';
+      const mf=box.querySelector('#myFilesList');
+      if(!names.length)mf.innerHTML='<div class="empty">No saved programs yet — Save puts programs here.</div>';
+      names.forEach(n=>{const b=document.createElement('button');
+        b.innerHTML='<span></span><span class="tiny">Load</span>';b.querySelector('span').textContent=n;
+        b.onclick=()=>{m.classList.remove('open');loadProgramText(n,files[n])};mf.appendChild(b)});
+      const ex=box.querySelector('#examplesList');
+      EXAMPLES.forEach(([n,text])=>{const b=document.createElement('button');
+        b.innerHTML='<span></span><span class="tiny">Example program</span>';b.querySelector('span').textContent=n+'.lgo';
+        b.onclick=()=>{m.classList.remove('open');loadProgramText(n+'.lgo',text)};ex.appendChild(b)});
+      box.querySelector('#loadFromComputer').onclick=()=>{m.classList.remove('open');$('fileInput').click()};
+      box.querySelector('#loadCancel').onclick=()=>m.classList.remove('open');
+      m.classList.add('open');
+    }
+    function saveEditorFile(){ /* ⌘S: save Editor contents, remember name + clean state */
+      downloadText(P.fileName||'untitled.lgo',code.value);P.savedCode=code.value;refreshEditorChrome();
+      setStatus('Saved '+P.fileName+' — Load brings it back anytime.')}
+    function openSaveDialog(){
+      const m=$('saveModal'),box=m.querySelector('.modal-box');box.classList.add('wide');
+      box.innerHTML='<h2>Save</h2><label class="tiny" for="saveName">File name</label>'+
+        '<input type="text" id="saveName" value="">'+
+        '<label class="tiny" for="saveKind">What to save</label><select id="saveKind">'+
+        '<option value="editor">Editor contents (.lgo)</option><option value="workspace">Workspace (.json)</option>'+
+        '<option value="environment">Environment (.json)</option><option value="drawing">Drawing image (.png)</option>'+
+        '<option value="blocks">Blocks (.txt)</option><option value="files">~FILES bundle (.json)</option></select>'+
+        '<div class="toolrow"><button class="btn run" id="saveToMyFiles">Save to My Files</button>'+
+        '<button class="btn" id="saveToComputer" style="background:#e8eef2;border:1px solid #a9bcc9">Save to Computer</button>'+
+        '<button class="tbtn" id="saveCancel">Cancel</button></div>'+
+        '<p class="tiny">My Files live in this browser and appear in Load. Editor contents also save directly with ⌘S.</p>';
+      const nameEl=box.querySelector('#saveName');nameEl.value=P.fileName||'untitled.lgo';
+      const cleanName=()=>{let n=nameEl.value.trim()||'untitled.lgo';if(!/\.[a-z0-9]+$/i.test(n))n+='.lgo';return n};
+      box.querySelector('#saveToMyFiles').onclick=()=>{const n=cleanName();P.fileName=n;
+        storeMyFile(n,code.value);P.savedCode=code.value;m.classList.remove('open');refreshEditorChrome();
+        setStatus('Saved '+n+' to My Files — Load > My Files brings it back.')};
+      box.querySelector('#saveToComputer').onclick=()=>{const kind=box.querySelector('#saveKind').value;const n=cleanName();P.fileName=n;
+        m.classList.remove('open');
+        if(kind==='editor'){downloadText(n,code.value);P.savedCode=code.value}
+        else if(kind==='workspace'||kind==='environment')saveWorkspaceFile(kind);
+        else if(kind==='drawing')$('pngBtn').click();
+        else if(kind==='blocks')downloadText('my-logo-blocks.txt',blockProgram.join('\n')||'; No Blocks inserted yet.\n');
+        else downloadText('logo-files.json',JSON.stringify({'~FILES':{'program.lgo':code.value,'drawing.png':cleanCanvasURL(),'blocks.txt':blockProgram.join('\n')}},null,2),'application/json');
+        refreshEditorChrome();setStatus('Saved '+n+' to your computer.')};
+      box.querySelector('#saveCancel').onclick=()=>m.classList.remove('open');
+      m.classList.add('open');nameEl.focus();nameEl.select();
+    }
+    $('loadBtn').onclick=openLoadDialog;
+    $('saveEnvBtn').onclick=openSaveDialog;
+    $('editorSave').onclick=saveEditorFile;
+    $('quitBtn').onclick=quitLogo;
+    /* Loaded-from-computer files set the Editor filename */
+    $('fileInput').addEventListener('change',e=>{const f=e.target.files[0];
+      if(f&&!f.type.startsWith('image/')&&!f.name.toLowerCase().endsWith('.json')){
+        P.fileName=f.name;setTimeout(()=>{P.savedCode=code.value;refreshEditorChrome()},60)}});
+
+    /* Settings: 11 checkboxes + 3 dropdowns, all functional */
+    function syncSettings(){ /* overridden: rebuilds the dialog */
+      const m=$('settingsModal'),box=m.querySelector('.modal-box');box.classList.add('wide');
+      box.innerHTML='<h2>Settings</h2><div class="setting-grid" id="settingChecks"></div>'+
+        '<div class="toolrow" style="margin-top:12px"><label>Turtle speed <select id="setSpeed">'+
+        '<option value="0">Instant</option><option value="0.5">Slow</option><option value="1">Normal</option><option value="2">Fast</option><option value="4">Very fast</option></select></label>'+
+        '<label>Pen width <select id="setPenWidth">'+[1,2,3,4,5,6,8,10,14,20].map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label>'+
+        '<label>Font size <select id="setFont">'+[11,12,13,14,15,16,18,20,22,24].map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label></div>'+
+        '<div class="setting-row"><span><strong>Autosave</strong><br><span class="tiny">Restore program and drawing in this browser.</span></span><input type="checkbox" id="setAutosave"></div>'+
+        '<div class="toolrow"><button class="btn run" id="settingsDone">Done</button></div>';
+      const wrap=box.querySelector('#settingChecks');
+      SETTING_DEFS.forEach(([k,label])=>{
+        const row=document.createElement('label');row.className='setting-row';
+        row.innerHTML='<span></span><input type="checkbox">';row.querySelector('span').textContent=label;
+        const cb=row.querySelector('input');cb.checked=!!P.settings[k];cb.dataset.setting=k;
+        cb.onchange=()=>{P.settings[k]=cb.checked;applySettings();setStatus('Setting: '+label+' '+(cb.checked?'on':'off')+'.')};
+        wrap.appendChild(row)});
+      const sp=box.querySelector('#setSpeed');sp.value=String(P.settings.speed);
+      sp.onchange=()=>{P.settings.speed=Number(sp.value);applySettings()};
+      const pw=box.querySelector('#setPenWidth');pw.value=String(P.settings.penWidth);
+      pw.onchange=()=>{P.settings.penWidth=Number(pw.value);applySettings();setStatus('Pen width: '+pw.value+'.')};
+      const ft=box.querySelector('#setFont');ft.value=String(P.settings.font);
+      ft.onchange=()=>{P.settings.font=Number(ft.value);applySettings()};
+      const au=box.querySelector('#setAutosave');au.checked=P.settings.autosave;
+      au.onchange=()=>{P.settings.autosave=au.checked;applySettings();if(au.checked)autosave();else $('saveState').textContent='Autosave off'};
+      box.querySelector('#settingsDone').onclick=()=>m.classList.remove('open');
+    }
+    function openSettings(){syncSettings();$('settingsModal').classList.add('open')}
+
+    /* Select Voice: listbox + Select / Cancel (Test kept) */
+    function openVoiceDialog(){
+      populateVoices();
+      const m=$('voiceModal'),box=m.querySelector('.modal-box');
+      box.innerHTML='<h2>Select Voice</h2><p class="tiny">Voice used by SAY.</p>'+
+        '<select id="voiceList" size="8" aria-label="Voice" style="width:100%"></select>'+
+        '<div class="toolrow"><button class="btn run" id="voiceSelectBtn">Select</button>'+
+        '<button class="tbtn" id="voiceCancel">Cancel</button><button class="tbtn" id="voiceTest2">Test</button></div>';
+      const sel=box.querySelector('#voiceList');
+      const def=document.createElement('option');def.value='';def.textContent='Default voice';sel.appendChild(def);
+      ('speechSynthesis'in window?speechSynthesis.getVoices():[]).forEach(v=>{
+        const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+      sel.value=selectedVoiceName||'';
+      box.querySelector('#voiceTest2').onclick=()=>{const old=selectedVoiceName;selectedVoiceName=sel.value;speak('Hello from Logo Studio');selectedVoiceName=old};
+      box.querySelector('#voiceSelectBtn').onclick=()=>{selectedVoiceName=sel.value;autosave();m.classList.remove('open');
+        setStatus('Voice: '+(sel.value||'Default voice')+'.')};
+      box.querySelector('#voiceCancel').onclick=()=>m.classList.remove('open');
+      m.classList.add('open');
+    }
+
+    /* Select Layout: 5 thumbnails + Show icon bar */
+    function openLayoutDialog(){
+      const m=$('layoutModal'),box=m.querySelector('.modal-box');box.classList.add('wide');
+      const thumbs={
+        basic:'grid-template-columns:1fr;grid-template-rows:65% 35%',
+        vertical:'grid-template-columns:1fr;grid-template-rows:55% 45%',
+        standard:'grid-template-columns:20% 50% 30%;grid-template-rows:65% 35%',
+        blocks:'grid-template-columns:55% 45%;grid-template-rows:65% 35%',
+        custom:'grid-template-columns:40% 60%;grid-template-rows:50% 50%'};
+      const cells={basic:2,vertical:2,standard:4,blocks:3,custom:4};
+      const labels={basic:'Basic',vertical:'Vertical',standard:'Standard',blocks:'Blocks',custom:'Custom'};
+      box.innerHTML='<h2>Select Layout</h2><div class="layout-thumbs"></div>'+
+        '<label class="setting-row"><span>Show icon bar</span><input type="checkbox" id="layoutIconBar"></label>'+
+        '<div class="toolrow"><button class="tbtn" id="layoutCancel">Cancel</button>'+
+        '<button class="tbtn" id="layoutMissions">Missions</button><button class="tbtn" id="layoutEverything">Everything</button></div>';
+      const wrap=box.querySelector('.layout-thumbs');
+      Object.keys(labels).forEach(v=>{
+        const b=document.createElement('button');b.className='layout-thumb'+(document.body.dataset.view===v||(v==='standard'&&document.body.dataset.view==='all')?' on':'');
+        b.dataset.layoutChoice=v;
+        b.innerHTML='<span class="thumb-grid" style="'+thumbs[v]+'">'+'<i></i>'.repeat(cells[v])+'</span>'+labels[v];
+        b.onclick=()=>{m.classList.remove('open');applyLayout(v);setStatus('Layout: '+labels[v]+'.')};
+        wrap.appendChild(b)});
+      const ib=box.querySelector('#layoutIconBar');ib.checked=!$('iconToolbar').classList.contains('hidden-bar');
+      ib.onchange=()=>{$('iconToolbar').classList.toggle('hidden-bar',!ib.checked);updateMenuChecks();requestAnimationFrame(resizeCanvas)};
+      box.querySelector('#layoutCancel').onclick=()=>m.classList.remove('open');
+      box.querySelector('#layoutMissions').onclick=()=>{m.classList.remove('open');applyLayout('missions')};
+      box.querySelector('#layoutEverything').onclick=()=>{m.classList.remove('open');applyLayout('everything')};
+      m.classList.add('open');
+    }
+    $('layoutBtn').onclick=openLayoutDialog;
+
+    /* Hot Keys dialog: exact list */
+    (function(){
+      const rows=[['Load','Shift+⌘O'],['Save','Shift+⌘S'],['Save Editor contents','⌘S'],['Print','⌘P'],
+        ['Undo Edit / Redo Edit','⌘Z / Shift+⌘Z'],['Undo Drawing / Redo Drawing','⌥⌘Z / Shift+⌥⌘Z'],
+        ['Cut / Copy / Paste / Select All','⌘X / ⌘C / ⌘V / ⌘A'],['Recall Last Command','⌥R (or ↑ in Listener)'],
+        ['Define / Run Editor','⌘D'],['Find/Replace','⌘F'],['Go to Start / Go to End','⌘↑ / ⌘↓'],
+        ['Toggle Comment','⌃/'],['Restart Logo','Shift+⌃R'],['Increase / Decrease Font Size','⌃+ / ⌃-'],
+        ['Pause / Stop','F4 / F3'],['New Procedure','Shift+⌃N'],['Settings','⌃⌥S'],
+        ['Next / Previous Panel','F6 / Shift+F6'],['Toggle Full Screen','F11'],
+        ['Help','F1'],['Panel Help','Shift+⌃F1'],['Hot Keys','Shift+F1']];
+      const tb=document.querySelector('#hotkeysModal tbody');
+      if(tb)tb.innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+    })();
+
+    /* Help: manual home, expanded Commands, click-to-insert kept */
+    function extraHelp(){return [
+      ['SETSHAPE "BEAR','Give the turtle a Toolbox shape by name (BEAR, CAT, SKY…)'],
+      ['SHAPE','Report the turtle shape name'],
+      ['STAMP','Stamp a copy of the turtle shape on Graphics'],
+      ['SETPC 100 / SETBG 12','Colors by number, 0–137 (names and [R G B] work too)'],
+      ['SETFC "RED','Set the fill color used by FILL'],
+      ['ELLIPSE 80 40','Draw an ellipse; add "TRUE to fill it'],
+      ['SETPATTERN "DOTS','Fill pattern: DOTS, STRIPES, CHECKER, STARS, or NONE'],
+      ['PENREVERSE','Pen reverses the colors it crosses (PENPAINT restores)'],
+      ['DOT 20','A filled dot at the turtle'],
+      ['TELL [0 1]','Choose which turtles listen (WHO reports them)'],
+      ['ASK [1] [ FD 50 ]','Tell turtle 1 to run a command list'],
+      ['EACH [ FD 50 ]','Every turtle runs the list'],
+      ['HATCH 1','Create turtle 1 (TURTLES lists them all)'],
+      ['READLIST','Ask the user to type a list, and report it'],
+      ['READCHAR','Ask the user to press a key, and report it'],
+      ['SORT [3 1 2]','Sort a list of numbers or words'],
+      ['MAP [? * 2] [1 2 3]','Apply a template to every item'],
+      ['FILTER [? > 2] [1 2 3]','Keep the items that pass the test'],
+      ['FPUT 1 [2 3] / LPUT 3 [1 2]','Put an item first / last in a list'],
+      ['REVERSE [1 2 3]','Reverse a list or word'],
+      ['CATCH "TAG [ THROW "TAG 42 ]','Catch a THROW and report its value'],
+      ['GOTO "AGAIN … LABEL "AGAIN','Jump to a label in the same procedure'],
+      ['BUTTON "GO [GO] [FD 50]','Put a button widget on Graphics'],
+      ['SLIDER "SIZE 0 100 50','Put a slider widget on Graphics'],
+      ['TEXTBOX "NAME [HELLO]','Put a text box widget on Graphics'],
+      ['CHECKBOX "ON "TRUE','Put a checkbox widget on Graphics'],
+      ['MOUSEX / MOUSEY / MOUSEPOS','Where is the mouse on Graphics?'],
+      ['MOUSEDOWN? / KEY?','Is the mouse pressed? Last key pressed?'],
+      ['LOAD "NAME / SAVE "NAME','Load / save a program in My Files'],
+      ['LOADPICT / SAVEPICT','Load a picture / save Graphics as a picture'],
+      ['PO "SQUARE / POALL','Print out a procedure definition'],
+      ['TRACE "SQUARE / NOTRACE','Trace procedure calls in the Listener']
+    ]}
+    function renderHelp(q){
+      const grid=$('helpGrid');if(!grid)return;grid.innerHTML='';
+      const needle=(q||'').toLowerCase();
+      const foot=$('helpFoot');if(foot)foot.firstElementChild.textContent=
+        helpMode==='home'?'Manual home':helpMode==='commands'?'Commands':'Properties';
+      if(helpMode==='home'&&!needle){
+        grid.innerHTML='<div class="help-home"><h3>Welcome to Logo</h3>'+
+        '<p>Logo is a drawing language. You type commands, and the turtle obeys — '+
+        'moving, turning, and drawing as it goes. Try this in the Listener:</p>'+
+        '<p><code>TO HELLO</code><br><code>&nbsp;&nbsp;PRINT [HELLO, WORLD!]</code><br><code>END</code></p>'+
+        '<p>Then type <code>HELLO</code> and press Enter. In the Editor, '+
+        '<code>TO … END</code> teaches Logo a new command; Run (⌘D) defines it and runs MAIN.</p>'+
+        '<section><h4>Manual</h4><p>Search above, or browse Commands and Properties. '+
+        'Click any entry to insert it into the Editor.</p></section>'+
+        '<section><h4>Workspace</h4><p>Graphics, Editor, Listener, and Help panels. '+
+        'Window menu shows and hides panels; F6 moves between them. Load and Save keep '+
+        'programs in My Files or as .lgo files on your computer.</p></section>'+
+        '<section><h4>Data</h4><p>Words, lists, and numbers: <code>MAKE "SIZE 80</code>, '+
+        '<code>FIRST [A B C]</code>, <code>ITEM 2 [RED GOLD TEAL]</code>, <code>COUNT</code>, '+
+        '<code>SORT</code>, <code>MAP</code>, and <code>FILTER</code>.</p></section>'+
+        '<section><h4>Program Flow</h4><p><code>REPEAT</code>, <code>IF</code>, <code>IFELSE</code>, '+
+        '<code>FOR</code>, <code>FOREACH</code>, <code>WHILE</code>, <code>STOP</code>, '+
+        '<code>OUTPUT</code>, <code>CATCH</code>/<code>THROW</code>, and recursion — a procedure that calls itself.</p></section>'+
+        '<section><h4>Turtles and Drawing</h4><p><code>FD</code>, <code>RT</code>, <code>PU</code>, '+
+        '<code>PD</code>, <code>SETPC</code> (color name or number 0–137), <code>SETBG</code>, '+
+        '<code>SETFC</code>, <code>FILL</code>, <code>SETPATTERN</code>, <code>SETSHAPE "BEAR</code>, '+
+        '<code>STAMP</code>, and many turtles with <code>HATCH</code>, <code>TELL</code>, <code>ASK</code>, <code>EACH</code>. '+
+        'The Toolbox drags colors, shapes, and backgrounds right onto Graphics.</p></section>'+
+        '<section><h4>Widgets</h4><p>Drag Controls from the Toolbox, or use <code>BUTTON</code>, '+
+        '<code>SLIDER</code>, <code>TEXTBOX</code>, and <code>CHECKBOX</code> in code. '+
+        '<code>MOUSEPOS</code> and <code>KEY?</code> report the mouse and keyboard.</p></section>'+
+        '<section><h4>Robots</h4><p>The Bluetooth toolbar button looks for Blue-Bot and InO-Bot robots. '+
+        'Blocks has Blue-Bot and InO-Bot tabs that write Logo code for them.</p></section>'+
+        '<div class="help-cats"></div></div>';
+        const cats=grid.querySelector('.help-cats');
+        [['Commands','commands'],['Properties','properties'],['Missions','missions'],['Toolbox','toolbox'],['Blocks','blocks'],['Hot Keys','hotkeys']].forEach(([label,mode])=>{
+          const b=document.createElement('button');b.className='tbtn';b.textContent=label;
+          b.onclick=()=>{if(mode==='missions')applyLayout('missions');else if(mode==='toolbox')toggleToolbox(true);
+            else if(mode==='blocks')toggleBlocks(true);else if(mode==='hotkeys')$('hotkeysModal').classList.add('open');
+            else setHelpMode(mode)};
+          cats.appendChild(b)});
+        return;
+      }
+      const source=helpMode==='properties'?PROPERTIES.concat(window.__parityReady?[
+        ['SHAPE','Report the turtle shape name'],['WHO','Report the turtles that are listening'],
+        ['TURTLES','Report all turtle numbers'],['FC','Report the fill color'],
+        ['MOUSEPOS','Report the mouse position on Graphics'],['KEY?','Report the last key pressed']
+      ]:[]):HELP.concat(window.__parityReady?extraHelp():[]);
+      source.filter(([c,d])=>!needle||c.toLowerCase().includes(needle)||d.toLowerCase().includes(needle)).forEach(([c,d])=>{
+        const b=document.createElement('button');b.className='help-item';b.innerHTML='<code></code><span></span>';
+        b.querySelector('code').textContent=c;b.querySelector('span').textContent=d;
+        b.title='Insert into program';
+        b.onclick=()=>{showPanel('editorPanel');const a=code.selectionStart;
+          code.setRangeText(c+'\n',a,code.selectionEnd,'end');updateGutter();refreshEditor();autosave();code.focus();
+          setStatus('Inserted '+c+' into your program.')};
+        grid.appendChild(b)});
+      if(!grid.children.length)grid.innerHTML='<p class="tiny">No Help entries match — try “fill”, “color”, or “repeat”.</p>';
+    }
+    (function helpChrome(){
+      const tools=document.querySelector('.help-tools');if(!tools)return;
+      const icons={helpHome:'<path d="M4 13 16 4l12 9M8 12v13h16V12"/>',
+        helpCommands:'<path d="M7 5h18M7 12h18M7 19h18M7 26h12"/>',
+        helpProperties:'<circle cx="16" cy="16" r="5"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4"/>',
+        helpPrev:'<path d="m20 5-10 11 10 11"/>',helpNext:'<path d="m12 5 10 11-10 11"/>'};
+      Object.entries(icons).forEach(([id,path])=>{const b=$(id);if(!b)return;b.classList.add('help-icon');
+        b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true">'+path+'</svg>'});
+      $('helpHome').title='Help Home — the manual contents';
+      $('helpCommands').title='Commands — every Logo command, click to insert';
+      $('helpProperties').title='Properties — turtle and Graphics properties';
+      $('helpPrev').title='Previous Help page';$('helpNext').title='Next Help page';
+      const open=document.createElement('button');open.className='help-icon';open.id='helpOpenTab';
+      open.title='Open Help in a separate tab';open.setAttribute('aria-label','Open Help in a separate tab');
+      open.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 6H6v20h20v-7M19 6h7v7M26 6 15 17"/></svg>';
+      open.onclick=()=>{const text='Logo Help\n\n'+HELP.concat(extraHelp()).map(([c,d])=>c+' — '+d).join('\n');
+        const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+        const w=window.open(url,'_blank');if(!w)downloadText('logo-help.txt',text)};
+      tools.insertBefore(open,tools.firstChild);
+      const foot=document.createElement('div');foot.className='help-foot';foot.id='helpFoot';
+      foot.innerHTML='<span>Manual home</span><span>Click an entry to insert it</span>';
+      $('helpPanel').appendChild(foot);
+    })();
+
+    /* Toolbox: uppercase names, exact counts, numbered colors, shape registry */
+    const SHAPE_REGISTRY={};
+    function rebuildCatalog(){
+      const up=s=>String(s).toUpperCase().replace(/[^A-Z0-9]+/g,'');
+      const item=(label,shape,color)=>[up(label),shape,color];
+      /* Shapes 72 */
+      const extraShapes=[['HEXAGON','poly6','#2563eb'],['OCTAGON','poly8','#2563eb'],['PENTAGON','poly5','#7c3aed'],
+        ['TRIANGLE','poly3','#dc2626'],['DIAMOND','gem','#22d3ee'],['CIRCLE','ball','#dc2626']];
+      CATALOG['Shapes']=CATALOG['Shapes'].map(([l,s,c])=>item(l,s,c)).concat(extraShapes).slice(0,72);
+      while(CATALOG['Shapes'].length<72)CATALOG['Shapes'].push(['STAR'+CATALOG['Shapes'].length,'star','#eab308']);
+      /* Animals 20 (BEAR etc.), Other 16, Controls 12, Sealife 10 */
+      ['Animals','Other','Controls','Sealife'].forEach(cat=>{
+        CATALOG[cat]=CATALOG[cat].map(([l,s,c])=>item(l,s,c))});
+      CATALOG['Plants']=CATALOG['Plants'].slice(0,9).map(([l,s,c])=>item(l,s,c));
+      /* Birds 14 */
+      const birds=[['OWL','#92400e'],['PENGUIN','#1f2937'],['PARROT','#22c55e'],['DUCK','#eab308'],['FLAMINGO','#ec4899'],
+        ['EAGLE','#78350f'],['ROBIN','#dc2626'],['BLUEBIRD','#2563eb'],['CARDINAL','#b91c1c'],['CHICK','#facc15'],
+        ['PEACOCK','#0d9488'],['TOUCAN','#111827'],['SEAGULL','#e5e7eb'],['HUMMINGBIRD','#16a34a']];
+      CATALOG['Birds']=birds.map(([n,c])=>[n,'bird',c]);
+      /* Cards 61: 52 playing cards + 9 picture cards */
+      const suits=[['HEARTS','heart','#dc2626'],['DIAMONDS','gem','#dc2626'],['SPADES','leaf','#111827'],['CLUBS','flower','#111827']];
+      const ranks=['ACE','2','3','4','5','6','7','8','9','10','JACK','QUEEN','KING'];
+      CATALOG['Cards']=[];
+      suits.forEach(([suit,shape,color])=>ranks.forEach(r=>CATALOG['Cards'].push([r+'OF'+suit,shape,color])));
+      [['JOKER','star','#a855f7'],['STAR','star','#eab308'],['CROWN','crown','#eab308'],['MOON','moon','#334155'],
+       ['SUN','sun','#eab308'],['HEART','heart','#ec4899'],['DIAMOND','gem','#22d3ee'],['SPADE','leaf','#111827'],
+       ['CLUB','flower','#111827']].forEach(x=>CATALOG['Cards'].push(x));
+      /* Dice 24: six faces in four colors */
+      CATALOG['Dice']=[];
+      [['RED','#dc2626'],['BLUE','#2563eb'],['GREEN','#16a34a'],['WHITE','#f8fafc']].forEach(([cn,c])=>{
+        for(let n=1;n<=6;n++)CATALOG['Dice'].push(['DICE'+n+cn,'dice',c])});
+      /* Juggling 26 */
+      CATALOG['Juggling']=[];
+      ['#dc2626','#f97316','#eab308','#16a34a','#2563eb','#a855f7','#ec4899','#0d9488'].forEach((c,i)=>{
+        CATALOG['Juggling'].push(['BALL'+(i+1),'ball',c])});
+      ['#dc2626','#eab308','#2563eb','#16a34a','#a855f7','#f97316'].forEach((c,i)=>{
+        CATALOG['Juggling'].push(['PIN'+(i+1),'bell',c]);CATALOG['Juggling'].push(['RING'+(i+1),'ring',c])});
+      ['#dc2626','#2563eb','#eab308','#16a34a','#a855f7','#ec4899'].forEach((c,i)=>{
+        CATALOG['Juggling'].push(['CLUB'+(i+1),'bell',c])});
+      /* Music 30 */
+      CATALOG['Music']=[];
+      const notes=['C','D','E','F','G','A','B'];
+      notes.forEach((n,i)=>{CATALOG['Music'].push(['NOTE'+n,'note',['#dc2626','#f97316','#eab308','#16a34a','#2563eb','#a855f7','#ec4899'][i]]);
+        CATALOG['Music'].push(['NOTE'+n+'HIGH','note','#17324d'])});
+      [['DRUM','ball','#dc2626'],['BELL','bell','#eab308'],['GUITAR','leaf','#b45309'],['TRUMPET','bell','#f59e0b'],
+       ['PIANO','house','#111827'],['VIOLIN','leaf','#92400e'],['FLUTE','note','#94a3b8'],['HARP','moon','#eab308'],
+       ['XYLOPHONE','gem','#0d9488'],['MARACA','ball','#f97316'],['TAMBOURINE','ring','#a855f7'],['CYMBAL','ball','#facc15'],
+       ['BANJO','ball','#b45309'],['CELLO','leaf','#78350f'],['HORN','bell','#f59e0b'],['ORGAN','house','#475569']
+      ].forEach(x=>CATALOG['Music'].push(x));
+      /* Robots 22 */
+      CATALOG['Robots']=[];
+      ['#94a3b8','#38bdf8','#f97316','#a855f7','#16a34a','#dc2626','#eab308','#2563eb','#ec4899','#0d9488','#64748b','#facc15']
+        .forEach((c,i)=>CATALOG['Robots'].push(['ROBOT'+(i+1),'robot',c]));
+      [['ROCKETBOT','rocket','#a855f7'],['GEAR','sun','#64748b'],['ANTENNA','note','#17324d'],['BLUEBOT','robot','#2563eb'],
+       ['INOBOT','robot','#0d9488'],['BEEBOT','ball','#eab308'],['DROID','robot','#94a3b8'],['CYBORG','robot','#475569'],
+       ['MECH','robot','#78350f'],['ANDROID','robot','#16a34a']].forEach(x=>CATALOG['Robots'].push(x));
+      /* Vehicles 14 */
+      CATALOG['Vehicles']=[['CAR','car','#dc2626'],['BUS','car','#eab308'],['TRUCK','car','#2563eb'],['PLANE','plane','#38bdf8'],
+        ['ROCKET','rocket','#a855f7'],['BOAT','anchor','#0ea5e9'],['TRAIN','car','#16a34a'],['BIKE','ring','#17324d'],
+        ['HELICOPTER','plane','#f97316'],['SHIP','anchor','#475569'],['TRACTOR','car','#16a34a'],['AMBULANCE','car','#f8fafc'],
+        ['FIRETRUCK','car','#b91c1c'],['BALLOON','balloon','#ec4899']];
+      /* Registry for SETSHAPE "NAME */
+      Object.values(CATALOG).flat().forEach(([label,shape,color])=>{
+        if(!SHAPE_REGISTRY[label])SHAPE_REGISTRY[label]={shape,color}});
+      SHAPES.forEach(s=>{SHAPE_REGISTRY[up(s)]={shape:s,color:'#0d9488'}});
+      SHAPE_REGISTRY['TURTLE']={shape:'turtle',color:'#16a34a'};
+      /* Background names (SKY, CITY, …) */
+      document.querySelectorAll('#bgGrid .bgbtn').forEach((b,i)=>{
+        const bg=BGS[i];if(!bg)return;const name=up(bg.name);
+        b.textContent=name;b.title='Background: '+name;
+        SHAPE_REGISTRY[name]={background:bg}});
+      SHAPE_REGISTRY['CITY']={background:BGS.find(b=>b.name==='Meadow')||BGS[1]};
+      SHAPE_REGISTRY['BEACH']={background:BGS.find(b=>b.name==='Sand')||BGS[1]};
+      /* Numbered colors 0–137 + uppercase swatch names */
+      window.__numColors=palette.slice(0,138).map(c=>c.hex);
+      [...swWrap.children].forEach((el,i)=>{const c=palette[i];if(!c)return;
+        const nm=i<138?i+' '+c.name.replace(/^\d+\s/,'').toUpperCase():c.name.toUpperCase();
+        el.title=nm+' '+c.hex;el.setAttribute('aria-label',nm);
+        el.onclick=()=>pickColor(c.hex,nm,true);
+        el.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify({kind:'color',hex:c.hex,name:nm}))});
+      const info=$('catInfo');if(info)info.textContent='';
+    }
+    function renderCategory(){
+      if(!window.__parityReady)return;
+      const cat=catSel.value,grid=$('shapeGrid');
+      $('colorTools').style.display=cat==='Colors'?'':'none';
+      $('bgTools').style.display=cat.includes('Background')?'':'none';
+      $('shapeTools').style.display=CATALOG[cat]?'':'none';
+      $('shapeToolsLabel').textContent=cat==='Controls'?'CONTROLS':cat.toUpperCase();
+      $('shapeToolsHint').textContent=cat==='Controls'?'Drag one onto Graphics to create a widget — or click one, then click Graphics.':
+        'Click one, then click the canvas to stamp it — or drag it there. In code: SETSHAPE "NAME, then STAMP.';
+      $('catInfo').textContent=cat==='Colors'?'154 colors, numbered 0–137 first. Drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill. SETPC 100 works too.':
+        cat.includes('Background')?'16 choices — click to set the scene. In code: SETSHAPE "SKY.':
+        cat==='Controls'?'12 controls — drag one onto Graphics to create a widget, or click one and then click Graphics.':
+        (CATALOG[cat]?CATALOG[cat].length+' items — drag to Graphics to stamp, or onto the turtle to assign its shape.':'');
+      [...$('bgGrid').children].forEach(el=>{el.style.display=(cat==='Tiled Backgrounds'&&el.dataset.tile!=='1')||(cat==='Backgrounds'&&el.dataset.tile==='1')?'none':''});
+      if(!CATALOG[cat]){grid.innerHTML='';return}
+      grid.innerHTML='';
+      CATALOG[cat].forEach(([label,shape,color])=>{
+        const b=document.createElement('button');b.className='shapebtn';b.draggable=true;
+        b.title=(cat==='Controls'?'Create widget: ':'Stamp / assign: ')+label;b.setAttribute('aria-label',b.title);
+        const cv=document.createElement('canvas');cv.width=cv.height=72;cv.style.width=cv.style.height='38px';
+        const cc=cv.getContext('2d');cc.translate(36,36);drawShape(cc,shape,26,color);b.appendChild(cv);
+        const cap=document.createElement('span');cap.textContent=label;
+        cap.style.cssText='display:block;font-size:.52rem;font-weight:800;line-height:1;overflow:hidden';
+        b.appendChild(cap);b.style.height='64px';
+        b.onclick=()=>{selShapeName=shape;selShape=label;selColor=color;$('selSwatch').style.background=color;
+          P.shapeName=label;pendingControl=cat==='Controls'?label.toLowerCase():null;
+          [...grid.children].forEach(x=>x.classList.toggle('sel',x===b));setTool('stamp');
+          if(pendingControl)setStatus('Click Graphics to place the '+label+' widget.')};
+        b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify(
+          cat==='Controls'?{kind:'control',control:label.toLowerCase()}:{kind:'shape',shape,color,name:label}));
+        grid.appendChild(b)});
+    }
+
+    /* Shape Editor: pixel editor 32/48/64 */
+    const PIX={size:32,data:[],color:'#16a34a',tool:'pencil'};
+    function pixReset(size){PIX.size=size;PIX.data=new Array(size*size).fill(null)}
+    pixReset(32);
+    function pixRender(){
+      const cv=$('shapePix');if(!cv)return;const c=cv.getContext('2d'),n=PIX.size,cell=cv.width/n;
+      c.clearRect(0,0,cv.width,cv.height);
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++){const v=PIX.data[y*n+x];if(v){c.fillStyle=v;c.fillRect(x*cell,y*cell,Math.ceil(cell),Math.ceil(cell))}}
+      c.strokeStyle='rgba(100,116,139,.25)';c.lineWidth=1;c.beginPath();
+      for(let i=0;i<=n;i++){c.moveTo(i*cell,0);c.lineTo(i*cell,cv.height);c.moveTo(0,i*cell);c.lineTo(cv.width,i*cell)}c.stroke();
+      const pv=$('shapePreview');if(pv){const pc=pv.getContext('2d');pc.clearRect(0,0,pv.width,pv.height);
+        pc.imageSmoothingEnabled=false;pc.drawImage(pixCanvas(),0,0,pv.width,pv.height)}
+    }
+    function pixCanvas(){const off=document.createElement('canvas');off.width=off.height=PIX.size;
+      const c=off.getContext('2d');PIX.data.forEach((v,i)=>{if(v){c.fillStyle=v;c.fillRect(i%PIX.size,Math.floor(i/PIX.size),1,1)}});return off}
+    function pixFromImage(img){const off=document.createElement('canvas');off.width=off.height=PIX.size;
+      const c=off.getContext('2d');c.drawImage(img,0,0,PIX.size,PIX.size);
+      const d=c.getImageData(0,0,PIX.size,PIX.size).data;
+      PIX.data=Array.from({length:PIX.size*PIX.size},(_,i)=>{const a=d[i*4+3];if(a<40)return null;
+        return '#'+[d[i*4],d[i*4+1],d[i*4+2]].map(v=>v.toString(16).padStart(2,'0')).join('')});
+      pixRender()}
+    function openShapeEditor(){
+      const m=$('shapeModal'),box=m.querySelector('.modal-box');box.classList.add('wide');
+      const paletteCols=['#000000','#ffffff','#dc2626','#f97316','#eab308','#16a34a','#0d9488','#2563eb',
+        '#38bdf8','#a855f7','#ec4899','#92400e','#f9a8d4','#facc15','#84cc16','#64748b'];
+      box.innerHTML='<h2>Shape Editor</h2><p class="tiny">Draw your own turtle, pixel by pixel. '+
+        'Right-click a pixel to grab its color. Transparent pixels show the checkerboard.</p>'+
+        '<div class="shape-editor-grid"><div><canvas id="shapePix" width="320" height="320" aria-label="Shape pixel canvas"></canvas>'+
+        '<div class="toolrow"><label>Size <select id="shapeSize"><option>32</option><option>48</option><option>64</option></select></label>'+
+        '<span class="selcolor"><i id="shapeSelSwatch"></i><span id="shapeSelName"></span></span></div></div>'+
+        '<div><div class="shape-palette" id="shapePalette"></div>'+
+        '<div class="toolrow"><label>Any color <input type="color" id="shapeAnyColor" value="#16a34a"></label></div>'+
+        '<div class="toolrow"><button class="tbtn on" id="pixPencil">Pencil</button><button class="tbtn" id="pixEraser">Eraser</button>'+
+        '<button class="tbtn" id="pixClear">Clear All</button></div>'+
+        '<div class="toolrow"><button class="tbtn" id="pixRotate">Rotate 90°</button><button class="tbtn" id="pixFlipH">Flip Horizontal</button>'+
+        '<button class="tbtn" id="pixFlipV">Flip Vertical</button></div>'+
+        '<div class="toolrow"><span class="tiny">Preview</span><canvas id="shapePreview" width="64" height="64"></canvas></div>'+
+        '</div></div>'+
+        '<div class="toolrow"><button class="btn run" id="pixSet">Set and Close</button>'+
+        '<button class="tbtn" id="pixLoad">Load…</button><button class="tbtn" id="pixSave">Save…</button>'+
+        '<button class="tbtn" id="pixCurrent">Load Current Shape</button><button class="tbtn" id="pixClose">Close</button></div>'+
+        '<input type="file" id="pixFile" accept="image/*" hidden>';
+      const pal=box.querySelector('#shapePalette');
+      const setColor=(hex)=>{PIX.color=hex;PIX.tool='pencil';
+        box.querySelector('#shapeSelSwatch').style.background=hex;
+        box.querySelector('#shapeSelName').textContent=hex.toUpperCase();
+        box.querySelector('#shapeAnyColor').value=hex;
+        [...pal.children].forEach(b=>b.classList.toggle('sel',b.dataset.hex===hex));
+        box.querySelector('#pixPencil').classList.add('on');box.querySelector('#pixEraser').classList.remove('on')};
+      paletteCols.forEach(hex=>{const b=document.createElement('button');b.style.background=hex;b.dataset.hex=hex;
+        b.title=hex.toUpperCase();b.setAttribute('aria-label','Color '+hex);b.onclick=()=>setColor(hex);pal.appendChild(b)});
+      box.querySelector('#shapeAnyColor').addEventListener('input',e=>setColor(e.target.value));
+      const sizeSel=box.querySelector('#shapeSize');sizeSel.value=String(PIX.size);
+      sizeSel.onchange=()=>{const old=PIX.data,oldN=PIX.size;pixReset(Number(sizeSel.value));
+        for(let y=0;y<PIX.size;y++)for(let x=0;x<PIX.size;x++)
+          PIX.data[y*PIX.size+x]=old[Math.floor(y*oldN/PIX.size)*oldN+Math.floor(x*oldN/PIX.size)];
+        pixRender()};
+      box.querySelector('#pixPencil').onclick=()=>setColor(PIX.color);
+      box.querySelector('#pixEraser').onclick=e=>{PIX.tool='eraser';
+        e.target.classList.add('on');box.querySelector('#pixPencil').classList.remove('on')};
+      box.querySelector('#pixClear').onclick=()=>{pixReset(PIX.size);pixRender()};
+      box.querySelector('#pixRotate').onclick=()=>{const n=PIX.size,old=PIX.data;
+        PIX.data=Array.from({length:n*n},(_,i)=>{const x=i%n,y=Math.floor(i/n);return old[(n-1-x)*n+y]});pixRender()};
+      box.querySelector('#pixFlipH').onclick=()=>{const n=PIX.size,old=PIX.data;
+        PIX.data=Array.from({length:n*n},(_,i)=>{const x=i%n,y=Math.floor(i/n);return old[y*n+(n-1-x)]});pixRender()};
+      box.querySelector('#pixFlipV').onclick=()=>{const n=PIX.size,old=PIX.data;
+        PIX.data=Array.from({length:n*n},(_,i)=>{const x=i%n,y=Math.floor(i/n);return old[(n-1-y)*n+x]});pixRender()};
+      const cv=box.querySelector('#shapePix');let painting=false;
+      const cellOf=e=>{const r=cv.getBoundingClientRect();
+        const x=Math.floor((e.clientX-r.left)/r.width*PIX.size),y=Math.floor((e.clientY-r.top)/r.height*PIX.size);
+        return(x>=0&&y>=0&&x<PIX.size&&y<PIX.size)?y*PIX.size+x:-1};
+      const paint=e=>{const i=cellOf(e);if(i<0)return;
+        PIX.data[i]=PIX.tool==='eraser'?null:PIX.color;pixRender()};
+      cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);
+        if(e.button===2){const i=cellOf(e);if(i>=0&&PIX.data[i])setColor(PIX.data[i]);return}
+        painting=true;paint(e)});
+      cv.addEventListener('pointermove',e=>{if(painting)paint(e)});
+      cv.addEventListener('pointerup',()=>painting=false);
+      cv.addEventListener('contextmenu',e=>e.preventDefault());
+      box.querySelector('#pixSet').onclick=()=>{useShapeImage(pixCanvas().toDataURL());
+        P.shapeName='CUSTOM';m.classList.remove('open');setStatus('Custom turtle shape set — STAMP stamps it.')};
+      box.querySelector('#pixSave').onclick=()=>{download('my-shape.png',pixCanvas().toDataURL());
+        setStatus('Saved my-shape.png.')};
+      box.querySelector('#pixLoad').onclick=()=>box.querySelector('#pixFile').click();
+      box.querySelector('#pixFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+        const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>pixFromImage(img);img.src=r.result};
+        r.readAsDataURL(f);e.target.value=''});
+      box.querySelector('#pixCurrent').onclick=()=>{
+        if(turtleShapeImg){pixFromImage(turtleShapeImg);return}
+        const off=document.createElement('canvas');off.width=off.height=128;const c=off.getContext('2d');
+        c.translate(64,64);if(turtleGlyph)drawShape(c,turtleGlyph,44,turtle.color);
+        else drawTurtleAt(c);const img=new Image();img.onload=()=>pixFromImage(img);img.src=off.toDataURL()};
+      box.querySelector('#pixClose').onclick=()=>m.classList.remove('open');
+      setColor(PIX.color);pixRender();m.classList.add('open');
+    }
+    function drawTurtleAt(c){c.fillStyle='#0c8f73';c.strokeStyle='#075b4b';c.lineWidth=3;
+      c.beginPath();c.ellipse(0,4,30,40,0,0,Math.PI*2);c.fill();c.stroke();
+      c.beginPath();c.arc(0,-40,16,0,Math.PI*2);c.fill();c.stroke()}
+
+    /* Blocks: Beginner / Logo / Blue-Bot / InO-Bot */
+    function blockSets(){return {
+      beginner:{'Moves':[['Forward 50','FD 50','#2563eb'],['Back 50','BK 50','#2563eb'],['Right turn','RT 90','#7c3aed'],['Left turn','LT 90','#7c3aed'],['Home','HOME','#0f766e']],
+        'Draw':[['Pen up','PU','#64748b'],['Pen down','PD','#64748b'],['Clear','CS','#dc2626'],['Repeat 4','REPEAT 4 [ FD 60 RT 90 ]','#d97706']],
+        'Output':[['Print Hello','PRINT "HELLO','#0891b2'],['Say Hello','SAY [HELLO]','#db2777']]},
+      logo:{'Moves':[['Forward','FD 80','#2563eb'],['Back','BK 40','#2563eb'],['Right','RT 90','#7c3aed'],['Left','LT 90','#7c3aed'],['Set position','SETPOS [40 80]','#2563eb']],
+        'Looks':[['Set pen red','SETPC "RED','#dc2626'],['Background sky','SETBG "SKYBLUE','#0284c7'],['Pen width','SETW 5','#475569'],['Shape bear','SETSHAPE "BEAR','#92400e'],['Stamp','STAMP','#db2777']],
+        'Draw':[['Square','REPEAT 4 [ FD 80 RT 90 ]','#2563eb'],['Circle','CIRCLE 50','#7c3aed'],['Ellipse','ELLIPSE 80 40 "TRUE','#7c3aed'],['Rectangle','STAMPRECT 80 50 "TRUE','#2563eb'],['Fill','FILL','#db2777']],
+        'Sound':[['Say','SAY [HELLO]','#db2777'],['Wait','WAIT 500','#64748b']],
+        'Events':[['Button','BUTTON "GO [GO] [FD 50]','#0f766e'],['Mouse pos','PRINT MOUSEPOS','#0891b2']],
+        'Flow':[['Repeat','REPEAT 6 [ FD 60 RT 60 ]','#d97706'],['If','IF :SIZE > 50 [ SETPC "RED ]','#b45309'],['Procedure','TO SHAPE :SIZE\n  REPEAT 4 [ FD :SIZE RT 90 ]\nEND','#0f766e']],
+        'Math':[['Random color','SETPC PICK [RED ORANGE GOLD GREEN BLUE PURPLE]','#9333ea'],['Random','PRINT RANDOM 100','#9333ea']],
+        'Input':[['Read list','MAKE "ANSWER READLIST','#0891b2'],['Slider','SLIDER "SIZE 0 100 50','#2563eb']],
+        'Output':[['Print','PRINT [HELLO]','#0891b2'],['Show','SHOW [1 2 3]','#0891b2']],
+        'Variables':[['Make','MAKE "SIZE 80','#b45309'],['Use','FD :SIZE','#b45309']]},
+      bluebot:{'Moves':[['Forward','FD 50','#2563eb'],['Back','BK 50','#2563eb'],['Right turn','RT 90','#7c3aed'],['Left turn','LT 90','#7c3aed'],['Pause','WAIT 1000','#64748b']],
+        'Flow':[['Repeat','REPEAT 4 [ FD 50 RT 90 ]','#d97706'],['Procedure','TO GO\n  FD 50 RT 90\nEND','#0f766e'],['Stop','STOP','#dc2626']],
+        'Input':[['Button','BUTTON "GO [GO] [FD 50]','#0f766e'],['Read key','MAKE "KEY READCHAR','#0891b2']],
+        'Output':[['Print','PRINT [GO]','#0891b2'],['Say','SAY [GO]','#db2777'],['Stamp','STAMP','#db2777']]},
+      inobot:{'Moves':[['Forward','FD 60','#2563eb'],['Back','BK 60','#2563eb'],['Turn right','RT 45','#7c3aed'],['Turn left','LT 45','#7c3aed']],
+        'Looks':[['Pen color','SETPC "BLUE','#2563eb'],['Shape','SETSHAPE "ROBOT1','#64748b'],['Show turtle','ST','#0f766e'],['Hide turtle','HT','#64748b']],
+        'Draw':[['Pen down','PD','#475569'],['Pen up','PU','#64748b'],['Circle','CIRCLE 40','#7c3aed'],['Fill','SETFC "GOLD FILL','#db2777']],
+        'Sound':[['Say','SAY [BEEP]','#db2777'],['Wait','WAIT 300','#64748b']],
+        'Events':[['Button','BUTTON "GO [GO] [FD 60]','#0f766e'],['Checkbox','CHECKBOX "ON "TRUE','#0f766e']],
+        'Flow':[['Repeat','REPEAT 8 [ FD 40 RT 45 ]','#d97706'],['If','IF MOUSEDOWN? [ FD 20 ]','#b45309']],
+        'Math':[['Random turn','RT RANDOM 360','#9333ea'],['Count','PRINT COUNT [1 2 3]','#9333ea']],
+        'Input':[['Slider','SLIDER "SPEED 0 10 5','#2563eb'],['Textbox','TEXTBOX "NAME [BOT]','#0891b2']],
+        'Output':[['Print','PRINT [BOT READY]','#0891b2'],['Mouse','PRINT MOUSEPOS','#0891b2']],
+        'Variables':[['Make','MAKE "SPEED 5','#b45309'],['Use','FD :SPEED * 10','#b45309']]}
+    }}
+    function renderBlocks(tab){
+      if(!window.__parityReady)return;
+      const tabs=$('blockTabs');
+      if(!tabs.dataset.parity){tabs.dataset.parity='1';
+        tabs.innerHTML=['beginner','logo','bluebot','inobot'].map(t=>
+          '<button class="tbtn" data-block-tab2="'+t+'">'+({beginner:'Beginner',logo:'Logo',bluebot:'Blue-Bot',inobot:'InO-Bot'}[t])+'</button>').join('')+
+          '<button class="tbtn" id="blocksClear2" title="Clear inserted Blocks list">Clear list</button>';
+        tabs.querySelectorAll('[data-block-tab2]').forEach(b=>b.onclick=()=>renderBlocks(b.dataset.blockTab2));
+        tabs.querySelector('#blocksClear2').onclick=()=>{blockProgram=[];updateBlocksStatus();autosave()};
+      }
+      tabs.querySelectorAll('[data-block-tab2]').forEach(b=>b.classList.toggle('on',b.dataset.blockTab2===tab));
+      const pal=$('blockPalette');pal.innerHTML='';
+      const sets=blockSets()[tab]||blockSets().beginner;
+      Object.entries(sets).forEach(([cat,blocks])=>{
+        const h=document.createElement('div');h.className='block-cat';h.textContent=cat;pal.appendChild(h);
+        blocks.forEach(([label,snippet,color])=>{
+          const b=document.createElement('button');b.className='logo-block';b.textContent=label;b.style.background=color;b.draggable=true;
+          b.title='Insert: '+snippet.replace(/\n/g,' ');
+          b.onclick=()=>{insertIntoEditor(snippet);blockProgram.push(snippet);updateBlocksStatus();autosave();
+            setStatus('Inserted block: '+label+'.')};
+          b.ondragstart=e=>e.dataTransfer.setData('text/plain',snippet);
+          pal.appendChild(b)});
+      });
+    }
+
+    /* New commands & reporters */
+    class ThrowSignal extends Error{constructor(tag,value){super('THROW '+tag);this.tag=tag;this.value=value}}
+    function parityArity(c){return {SHAPE:0,WHO:0,TURTLES:0,FC:0,PATTERN:0,MOUSEX:0,MOUSEY:0,MOUSEPOS:0,
+      'MOUSEDOWN?':0,'KEY?':0,READLIST:0,READCHAR:0,SORT:1,MAP:2,FILTER:2,CATCH:2}[c]}
+    function promptInput(title,hint){
+      return new Promise(resolve=>{
+        const m=ensureModal('promptModal',title),box=m.querySelector('.modal-box');
+        box.innerHTML='<h2></h2><p class="tiny"></p><input type="text" id="promptText" aria-label="Your answer">'+
+          '<div class="toolrow"><button class="btn run" id="promptOk">OK</button>'+
+          '<button class="tbtn" id="promptCancel">Cancel</button></div>';
+        box.querySelector('h2').textContent=title;box.querySelector('p').textContent=hint;
+        const input=box.querySelector('#promptText');
+        const done=v=>{m.classList.remove('open');resolve(v)};
+        box.querySelector('#promptOk').onclick=()=>done(input.value);
+        box.querySelector('#promptCancel').onclick=()=>done('');
+        input.addEventListener('keydown',e=>{if(e.key==='Enter')done(input.value)});
+        m.classList.add('open');setTimeout(()=>input.focus(),30);
+      });
+    }
+    function turtleById(id){id=Math.trunc(num(id));
+      if(id===0){if(!P.extraTurtles.has(0))P.extraTurtles.set(0,turtle);return P.extraTurtles.get(0)}
+      if(!P.extraTurtles.has(id)){const t=freshTurtle();
+        t.color=['#dc2626','#2563eb','#16a34a','#a855f7','#f97316','#ec4899'][Math.abs(id)%6];
+        P.extraTurtles.set(id,t)}
+      return P.extraTurtles.get(id)}
+    async function withTurtle(id,fn){const prev=turtle,prevId=P.currentTurtleId||0;
+      P.extraTurtles.set(prevId,prev);turtle=turtleById(id);P.currentTurtleId=Math.trunc(num(id));
+      try{await fn()}finally{P.extraTurtles.set(P.currentTurtleId,turtle);turtle=prev;P.currentTurtleId=prevId;markDirty()}}
+    function parityDrawTurtles(){
+      if(!window.__parityReady||hideTurtleFlag)return;
+      P.extraTurtles.forEach((t,id)=>{if(t!==turtle&&t.visible)drawTurtle(t.x,t.y,t.heading,t.color,t.size)});
+    }
+    function parityPatternStyle(name,color){
+      const off=document.createElement('canvas');off.width=off.height=18;const c=off.getContext('2d');
+      c.fillStyle=color;
+      if(name==='DOTS'){c.beginPath();c.arc(5,5,3.4,0,7);c.arc(14,14,3.4,0,7);c.fill()}
+      else if(name==='STRIPES'){c.save();c.rotate(Math.PI/4);c.fillRect(-6,0,7,30);c.fillRect(8,0,7,30);c.restore()}
+      else if(name==='CHECKER'){c.fillRect(0,0,9,9);c.fillRect(9,9,9,9)}
+      else if(name==='STARS'){c.font='15px serif';c.fillText('★',1,14)}
+      else c.fillRect(0,0,18,18);
+      return ctx.createPattern(off,'repeat');
+    }
+    async function parityReporter(c,args,env,token){
+      switch(c){
+        case 'SHAPE':return P.shapeName;
+        case 'WHO':return P.activeTurtles.slice();
+        case 'TURTLES':{const ids=new Set([0,...P.extraTurtles.keys()]);return[...ids].sort((a,b)=>a-b)}
+        case 'FC':return P.fillColor||turtle.color;
+        case 'PATTERN':return P.fillPattern||'NONE';
+        case 'MOUSEX':return P.mouse.x;case 'MOUSEY':return P.mouse.y;
+        case 'MOUSEPOS':return[P.mouse.x,P.mouse.y];
+        case 'MOUSEDOWN?':return P.mouse.down;
+        case 'KEY?':return P.lastKey||'';
+        case 'READLIST':{const v=await promptInput('READLIST','Type a list, then OK. Example: RED GOLD TEAL');
+          return lex(v).map(t=>/^-?\d*\.?\d+$/.test(t)?Number(t):t.replace(/^"/,''))}
+        case 'READCHAR':{const v=await promptInput('READCHAR','Type one character, then OK.');return v.charAt(0)||''}
+        case 'SORT':{const d=asData(args[0]).slice();
+          return d.sort((a,b)=>(typeof a==='number'&&typeof b==='number')?a-b:String(a).localeCompare(String(b)))}
+        case 'MAP':case 'FILTER':{
+          const template=args[0],data=asData(args[1]),out=[];
+          for(const item of data){const child=new Env(env);child.values.set('?',item);
+            const v=await evalRunlist(template instanceof LogoList?template:new LogoList(runTokens(template)),child,token);
+            if(c==='MAP')out.push(v);else if(truth(v))out.push(item)}
+          return out}
+        case 'CATCH':{
+          const tag=String(args[0]).toUpperCase();
+          try{await executeTokens(runTokens(args[1]),new Env(env),token);return[]}
+          catch(e){if(e instanceof ThrowSignal&&(e.tag===tag||tag==='ERROR'))return e.value;throw e}}
+      }
+      throw new Error('I can’t report '+c+' yet.');
+    }
+    async function parityCommand(c,raw,tokens,s,env,token){
+      const arg=()=>evalExpr(tokens,s,env,0,token);
+      const listArg=async()=>{const v=await arg();return v};
+      switch(c){
+        case 'SETSHAPE':{const name=String(await arg()).replace(/^"/,'').toUpperCase();
+          const entry=SHAPE_REGISTRY[name];
+          if(!entry)throw new Error('I don’t know the shape “'+name+'”. Try SETSHAPE "BEAR or a Toolbox name.');
+          if(entry.background){pushUndo();bgSpec=entry.background.spec;
+            if(!entry.background.spec)background='#fffaf0';P.shapeName=name;markDirty();autosave();
+            setStatus('Background: '+name+'.');return true}
+          turtleGlyph=entry.shape;turtleShapeImg=null;turtle.visible=true;turtle.color=entry.color;
+          P.shapeName=name;markDirty();autosave();setStatus('Turtle shape: '+name+'. STAMP stamps it.');return true}
+        case 'SETFC':case 'SETFILLCOLOR':{P.fillColor=colorOf(await arg());window.__fillColor=P.fillColor;
+          setStatus('Fill color set — FILL uses it.');return true}
+        case 'SETPATTERN':{const name=String(await arg()).replace(/^"/,'').toUpperCase();
+          P.fillPattern=(name==='NONE'||name==='SOLID')?null:name;window.__fillPattern=P.fillPattern;
+          setStatus('Fill pattern: '+(P.fillPattern||'NONE')+'.');return true}
+        case 'ELLIPSE':{const w=num(await arg()),h=num(await arg());let filled=false;
+          if(s.i<tokens.length&&tokens[s.i]!==')'&&(canon(tokens[s.i])==='TRUE'||canon(tokens[s.i])==='FALSE'||tokens[s.i].startsWith('"')))
+            filled=truth(await arg());
+          finishStroke();scene.push({kind:'oval',x:turtle.x-w/2,y:turtle.y-h/2,w,h,
+            color:filled?(P.fillColor||turtle.color):turtle.color,width:turtle.width,alpha:turtle.opacity,filled});
+          markDirty();await paintTick();return true}
+        case 'HATCH':{const id=Math.trunc(num(await arg()));turtleById(id);markDirty();
+          setStatus('Turtle '+id+' hatched. ASK ['+id+'] [ FD 50 ] talks to it.');return true}
+        case 'TELL':{const v=await arg();const ids=asData(v).map(x=>Math.trunc(num(x)));
+          if(!ids.length)throw new Error('TELL needs a turtle number, like TELL [1].');
+          P.activeTurtles=ids;ids.forEach(id=>turtleById(id));
+          P.extraTurtles.set(P.currentTurtleId||0,turtle);
+          turtle=turtleById(ids[0]);P.currentTurtleId=ids[0];markDirty();
+          setStatus('Talking to turtle'+(ids.length>1?'s ':' ')+ids.join(', ')+'. EACH runs a list for all of them.');
+          return true}
+        case 'ASK':{const v=await arg(),body=await listArg();
+          for(const id of asData(v))await withTurtle(id,async()=>executeTokens(runTokens(body),new Env(env),token));
+          finishStroke();markDirty();return true}
+        case 'EACH':{const body=await listArg();
+          const ids=P.activeTurtles.length?P.activeTurtles:[0];
+          for(const id of ids)await withTurtle(id,async()=>executeTokens(runTokens(body),new Env(env),token));
+          finishStroke();markDirty();return true}
+        case 'THROW':{const tag=String(await arg()).toUpperCase();
+          let value=[];if(s.i<tokens.length&&tokens[s.i]!==']'&&tokens[s.i]!==')')value=await arg();
+          throw new ThrowSignal(tag,value)}
+        case 'LABEL':{await arg();return true} /* GOTO/LABEL handled in executeTokens */
+        case 'BUTTON':case 'SLIDER':case 'TEXTBOX':case 'CHECKBOX':{
+          const name=String(await arg()).replace(/^"/,'').toUpperCase();
+          let label=name,action=null,min=0,max=100,val=50;
+          if(c==='BUTTON'){const l=await arg();label=display(l);
+            if(s.i<tokens.length&&tokens[s.i]==='[')action=takeList(tokens,s)}
+          else if(c==='SLIDER'){min=num(await arg());max=num(await arg());val=num(await arg())}
+          else if(c==='TEXTBOX'){label=display(await arg())}
+          else{val=truth(await arg())}
+          const kind=c.toLowerCase();
+          const w=createWidget(kind,width*(0.3+Math.random()*0.4),height*0.22);
+          w.name=name;w.label=label;w.action=action?action.tokens:null;
+          if(kind==='slider'){w.value=val;w.min=min;w.max=max;globals.set(name,val)}
+          if(kind==='checkbox'){w.value=!!val;globals.set(name,!!val)}
+          if(kind==='textbox'){w.value=label;globals.set(name,label)}
+          renderWidgets();autosave();setStatus(c+' "'+name+' is on Graphics.');return true}
+        case 'LOAD':{const name=String(await arg()).replace(/^"/,'');
+          const files=myFiles();const key=Object.keys(files).find(k=>k.toLowerCase()===name.toLowerCase()||
+            k.toLowerCase()===name.toLowerCase()+'.lgo');
+          if(!key)throw new Error('No file “'+name+'” in My Files. Save one first with SAVE "'+name+'.');
+          loadProgramText(key,files[key]);return true}
+        case 'SAVE':{const name=String(await arg()).replace(/^"/,'');
+          const file=name.endsWith('.lgo')?name:name+'.lgo';
+          storeMyFile(file,code.value);P.fileName=file;P.savedCode=code.value;refreshEditorChrome();
+          setStatus('Saved '+file+' to My Files.');return true}
+        case 'SAVEPICT':{download('my-drawing.png',cleanCanvasURL());setStatus('Saved Graphics picture.');return true}
+        case 'LOADPICT':{$('imageInput').click();setStatus('Choose a picture to load onto Graphics.');return true}
+        case 'PO':{const name=String(await arg()).replace(/^"/,'').toUpperCase();
+          const m=code.value.match(new RegExp('^\\s*TO\\s+'+name+'\\b[\\s\\S]*?^\\s*END\\s*$','im'));
+          writeOutput(m?m[0]:'No procedure named '+name+'.');return true}
+        case 'POALL':{writeOutput(procedureText());return true}
+        case 'TRACE':{if(s.i<tokens.length&&tokens[s.i]!==']')await arg();
+          P.settings.trace=true;persistSettings();setStatus('Tracing procedures in the Listener. NOTRACE stops.');return true}
+        case 'NOTRACE':{P.settings.trace=false;persistSettings();setStatus('Trace off.');return true}
+        case 'SETPROP':{const obj=String(await arg()).toUpperCase(),prop=String(await arg()).toUpperCase(),v=await arg();
+          (P.props[obj]=P.props[obj]||{})[prop]=v;return true}
+        case 'GETPROP':{const obj=String(await arg()).toUpperCase(),prop=String(await arg()).toUpperCase();
+          writeOutput(display((P.props[obj]||{})[prop]??[]));return true}
+      }
+      return false;
+    }
+
+    /* Widget labels/actions from BUTTON/SLIDER/TEXTBOX/CHECKBOX */
+    let enhancingWidgets=false;
+    function enhanceWidgets(){
+      if(enhancingWidgets)return;enhancingWidgets=true;
+      try{
+        const layer=$('widgetLayer');
+        [...layer.children].forEach((el,i)=>{
+          const w=widgets[i];if(!w||el.dataset.enhanced)return;el.dataset.enhanced='1';
+          if(w.kind==='button'&&w.label){el.textContent=w.label;
+            if(w.action)el.onclick=async()=>{runToken++;const token=runToken;stepCount=0;callDepth=0;
+              window.__running=true;
+              try{extractProcedures(code.value);await executeTokens(w.action.slice(),globalEnv(),token);
+                finishStroke();markDirty()}catch(e){if(!(e instanceof StopSignal))setStatus(e.message||String(e),true)}
+              window.__running=false;autosave()}}
+          else if(w.kind==='slider'){const input=el.querySelector('input'),val=el.querySelector('strong');
+            if(input){input.min=w.min??0;input.max=w.max??100;input.value=w.value;if(val)val.textContent=w.value;
+              const lab=el.querySelector('span');if(lab&&w.name)lab.textContent=w.name;
+              input.oninput=()=>{w.value=Number(input.value);if(val)val.textContent=w.value;
+                globals.set(w.name||'SLIDER',w.value);autosave()}}}
+          else if(w.kind==='checkbox'){const lab=el.querySelector('span');
+            if(lab&&w.name)lab.textContent=w.name;
+            const input=el.querySelector('input');
+            if(input)input.onchange=()=>{w.value=input.checked;globals.set(w.name||'CHECKBOX',input.checked);autosave()}}
+          else if(w.kind==='textbox'){el.innerHTML='';
+            const input=document.createElement('input');input.type='text';input.value=w.value||'';
+            input.setAttribute('aria-label','Textbox '+(w.name||''));input.style.width='130px';
+            input.oninput=()=>{w.value=input.value;globals.set(w.name||'TEXTBOX',input.value);autosave()};
+            el.appendChild(input)}
+        });
+      }finally{enhancingWidgets=false}
+    }
+    new MutationObserver(()=>enhanceWidgets()).observe($('widgetLayer'),{childList:true});
+
+    /* Init parity layer */
+    window.__parityReady=true;
+    (function initParity(){
+      const ws=document.querySelector('.workspace'),blocks=$('blocksPanel');
+      if(blocks&&blocks.parentElement!==ws)ws.appendChild(blocks);
+      const vs=$('viewSel');
+      if(vs)['standard','vertical','blocks','custom'].forEach(v=>{
+        if(![...vs.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=v;vs.appendChild(o)}});
+      ['SETSHAPE','SHAPE','SETFC','ELLIPSE','SETPATTERN','TELL','ASK','EACH','HATCH','WHO','TURTLES',
+       'READLIST','READCHAR','SORT','MAP','FILTER','CATCH','THROW','GOTO','LABEL','BUTTON','SLIDER',
+       'TEXTBOX','CHECKBOX','MOUSEPOS','LOAD','SAVE','LOADPICT','SAVEPICT','PO','POALL','TRACE','NOTRACE']
+        .forEach(c=>COMMANDS.add(c));
+      syncSettings();openSaveDialog();$('saveModal').classList.remove('open');openLoadDialog();$('loadModal').classList.remove('open');rebuildCatalog();
+      renderCategory();
+      renderBlocks('beginner');
+      applySettings();
+      let savedView=null;try{savedView=localStorage.getItem('logo-layout-current')}catch(e){}
+      applyLayout(savedView&&['standard','basic','vertical','blocks','custom','all','missions','everything','edit','toolbox'].includes(savedView)?savedView:'standard');
+      P.savedCode=code.value;
+      renderHelp($('helpSearch').value);
+      refreshEditorChrome();
+      canvas.addEventListener('drop',e=>{try{const d=JSON.parse(e.dataTransfer.getData('text/plain'));
+        if(d&&d.name)P.shapeName=d.name}catch(_){}},true);
+      enhanceWidgets();
+    })();
+
   })();
   </script>
 </body>
