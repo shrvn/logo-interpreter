@@ -16,11 +16,11 @@
     html{background:#eaf7f3}
     body{margin:0;color:var(--ink);background:#eef9f5;font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;min-height:100vh}
     button,textarea,input{font:inherit}button{touch-action:manipulation}
-    .app{width:min(1180px,100%);margin:0 auto;padding:24px 22px 40px}
+    .app{width:min(1680px,96vw);margin:0 auto;padding:24px 22px 40px}
     .intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:4px 0 20px}
     h1{font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;font-size:clamp(2rem,4vw,3.25rem);line-height:.98;letter-spacing:-.035em;margin:0;max-width:620px}
     .intro p{margin:0;max-width:480px;color:var(--muted);font-size:1.05rem;line-height:1.45}
-    .workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);gap:18px;align-items:start}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,460px);gap:18px;align-items:start}
     .card{background:var(--panel);box-shadow:var(--shadow);border:1px solid rgba(23,50,77,.08)}
     .stage-card{padding:12px;border-radius:26px;contain:layout paint}
     .stage-wrap{position:relative;overflow:hidden;border-radius:18px;background:#fffaf0;min-height:430px;contain:paint}
@@ -50,6 +50,61 @@
     .group-title{grid-column:1/-1;background:#f0f8f5;padding:11px 16px;font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;font-weight:900;color:var(--ink)}.example{grid-column:span 2;background:#fff9e8}
     .reference{grid-column:1/-1;background:#fff;padding:13px 16px;color:var(--muted);font-size:.9rem}.reference a{color:var(--green-dark);font-weight:700}
     .kbd{font-family:ui-monospace,monospace;background:#eaf2f4;padding:1px 5px;border-radius:5px;color:var(--ink)}
+    .toolbar{position:sticky;top:8px;z-index:30;display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:14px;box-shadow:var(--shadow)}
+    .tbtn{border:1px solid var(--line);background:#f4faf8;color:var(--ink);border-radius:10px;padding:8px 11px;font-weight:800;cursor:pointer;font-size:.92rem}
+    .tbtn:hover{background:var(--sky)}.tbtn.on{background:var(--green);color:#fff;border-color:var(--green)}
+    .toolbar select,.toolbar input[type=text]{border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-weight:700;background:#fff;color:var(--ink);max-width:100%;min-width:0;flex:1 1 180px}
+    .toolbar .spacer{flex:1}.toolbar .brand{font-weight:900;color:var(--green-dark);margin-right:2px}
+    .panel{grid-column:1/-1;border-radius:22px;padding:16px 18px;resize:vertical;overflow:auto;min-height:120px}
+    .panel-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .panel-head h2{margin:0;font-size:1.25rem}.panel-head .tiny{flex:1}
+    .seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;flex-wrap:wrap}
+    .seg button{border:0;background:#fff;padding:8px 12px;font-weight:800;cursor:pointer;color:var(--muted)}
+    .seg button.on{background:var(--green);color:#fff}
+    .toolrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+    .toolrow label{font-weight:800;color:var(--muted);font-size:.9rem}
+    .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px;margin:10px 0}
+    .sw{height:30px;border-radius:8px;border:2px solid rgba(23,50,77,.15);cursor:grab;padding:0}
+    .sw.sel{border-color:var(--ink);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+    .selcolor{display:inline-flex;align-items:center;gap:8px;font-weight:900}
+    .selcolor i{width:26px;height:26px;border-radius:8px;border:2px solid rgba(23,50,77,.2);display:inline-block}
+    .bggrid,.shapegrid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+    .bgbtn{width:74px;height:52px;border-radius:12px;border:2px solid var(--line);cursor:pointer;font-weight:800;font-size:.72rem;color:var(--ink);padding:4px}
+    .shapebtn{width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:1.7rem;cursor:grab;padding:0}
+    .shapebtn.sel{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+    .listener-log{background:#132d40;color:#d9f2e4;border-radius:14px;padding:12px 14px;height:170px;overflow:auto;font:700 .95rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+    .listener-log .err{color:#ffb4a2}.listener-log .cmd{color:#ffd75a}
+    .listener-row{display:flex;gap:8px;margin-top:9px}
+    .listener-row input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:11px 13px;font:700 1rem ui-monospace,Consolas,monospace;color:var(--ink);background:#fff}
+    .help-search{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;font-weight:700;color:var(--ink)}
+    .help-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px;max-height:420px;overflow:auto}
+    .help-item{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+    .help-item code{display:block;color:var(--green-dark);font-weight:900;margin-bottom:3px}
+    .help-item span{color:var(--muted);font-size:.88rem;line-height:1.35}
+    .findbar{display:none;gap:7px;padding:9px 12px;border-bottom:1px solid var(--line);background:#f7fafb;flex-wrap:wrap}
+    .findbar.open{display:flex}.findbar input{flex:1;min-width:110px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit}
+    .modal{position:fixed;inset:0;background:rgba(23,50,77,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+    .modal.open{display:flex}.modal-box{background:#fff;border-radius:22px;padding:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
+    .modal-box h2{margin-top:0}.modal-box input[type=text]{width:100%;border:2px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;margin:6px 0 12px}
+    #printPreview{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+    #shapeCanvas{border:2px dashed var(--line);border-radius:14px;background:#fff;touch-action:none;max-width:100%}
+    .hidden-panel{display:none!important}
+    #stage.doodling{cursor:crosshair}
+    @media print{body>*{display:none!important}#printSheet{display:block!important}}
+    #printSheet{display:none}
+    #printSheet img{width:100%}
+
+    .workspace{grid-template-columns:minmax(0,1.15fr) minmax(380px,1fr)}
+    .stage-card{order:1}.side{order:2}#listenerPanel{order:3}#helpPanel{order:4}#toolboxPanel{order:5}.cheat{order:6}
+    #listenerPanel,#helpPanel{grid-column:auto}
+    .editor-shell{height:430px}
+    .panel.maxed{grid-column:1/-1!important}
+    .panel.collapsed>*:not(.panel-head){display:none}
+    .pctl{border:1px solid var(--line);background:#f4faf8;border-radius:8px;width:30px;height:30px;font-weight:900;cursor:pointer;color:var(--muted)}
+    .stage-head{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
+    .stage-head strong{flex:1}
+    #toolboxPanel.floating{position:fixed;right:14px;top:76px;width:min(560px,94vw);max-height:82vh;z-index:50;box-shadow:0 24px 60px rgba(23,50,77,.28)}
+    @media(max-width:820px){#listenerPanel,#helpPanel{grid-column:1/-1}.editor-shell{height:320px}}
     @media(max-width:820px){
       .app{padding:18px 14px 28px}.intro{align-items:start;flex-direction:column;gap:8px;margin-bottom:14px}.intro p{font-size:.98rem}.workspace{grid-template-columns:1fr}.stage-wrap{min-height:0}#stage{height:58vw;min-height:300px;max-height:430px}.side{grid-template-columns:1fr 1fr}.lesson,.code-card{min-width:0}details.cheat{grid-column:1/-1}.commands{grid-template-columns:repeat(2,1fr)}
     }
@@ -64,9 +119,32 @@
   <main class="app">
     <section class="intro">
       <h1>Tell the turtle<br>where to go.</h1>
-      <p>Write real Logo programs with procedures, variables, lists, math, color, and control structures. Press <strong>Run</strong> to bring each idea to life.</p>
+      <p>Write real Logo programs with procedures, variables, lists, math, color, and control structures. Press <strong>Run</strong> to bring each idea to life — or doodle in the Toolbox, chat with the Listener, and print your art fitted to the page.</p>
     </section>
 
+    <nav class="toolbar" aria-label="Logo tools">
+      <span class="brand">Logo Studio</span>
+      <button class="tbtn" id="loadBtn" title="Open a .lgo file">Load</button>
+      <button class="tbtn" id="saveBtn" title="Save program as .lgo">Save .lgo</button>
+      <button class="tbtn" id="pngBtn" title="Save picture as PNG">Picture</button>
+      <button class="tbtn" id="printBtn" title="Print fitted to US Letter">Print</button>
+      <button class="tbtn" data-toggle="toolboxPanel">Toolbox</button>
+      <button class="tbtn" data-toggle="listenerPanel">Listener</button>
+      <button class="tbtn" id="shapeBtn">Shape</button>
+      <button class="tbtn" data-toggle="helpPanel">Help</button>
+      <button class="tbtn" id="tbUndo" title="Undo drawing">Undo</button><button class="tbtn" id="tbRedo" title="Redo drawing">Redo</button><button class="tbtn" id="pauseBtn">Pause</button><button class="tbtn" id="tbStop">Stop</button><button class="tbtn" id="tbEditor" title="Show the Editor">Editor</button><button class="tbtn" id="btBtn" title="Bluetooth robot">Bluetooth</button><button class="tbtn" id="quitBtn">Quit</button>
+      <span class="spacer"></span>
+      <label class="tiny" for="viewSel">View</label>
+      <select id="viewSel" aria-label="Layout view">
+        <option value="all" selected>Studio 2x2 (Graphics, Editor, Listener, Help)</option><option value="everything">Everything</option>
+        <option value="basic">Basic (Graphics + Listener)</option>
+        <option value="edit">Edit (Graphics + Editor)</option>
+        <option value="toolbox">Toolbox (Graphics + Doodle)</option>
+        <option value="missions">Missions</option>
+      </select>
+      <input type="file" id="fileInput" accept=".lgo,.logo,.txt" hidden>
+      <input type="file" id="shapeFileInput" accept="image/*" hidden>
+    </nav>
     <section class="workspace" aria-label="Turtle drawing workspace">
       <div class="card stage-card">
         <div class="stage-wrap">
@@ -86,11 +164,51 @@
           <div class="code-head"><strong>Your program</strong><span class="tiny"><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> to run</span></div>
           <label for="code" class="tiny" style="position:absolute;left:-9999px">Logo program</label>
           <div class="editor-shell"><div class="gutter" id="gutter" aria-hidden="true">1</div><textarea id="code" aria-label="Logo program" spellcheck="false" autocapitalize="off"></textarea></div>
-          <div class="actions"><button class="btn run" id="run">▶ Run</button><button class="btn stop" id="stop">■ Stop</button><button class="btn clear" id="clear">↺ Clear</button></div>
+          <div class="actions" style="grid-template-columns:1fr 1fr 1fr 1.4fr"><button class="btn clear" id="clear">Erase</button><button class="btn clear" id="editorSave">Save</button><button class="btn stop" id="stop">Stop</button><button class="btn run" id="run">Run</button></div>
           <p class="status" id="status" role="status">Ready when you are!</p>
           <div class="output-wrap"><div class="output-head"><span>Logo output</span><button id="clearOutput" type="button">Clear output</button></div><pre class="output" id="output" aria-live="polite">PRINT and SHOW results appear here.</pre></div>
         </section>
       </div>
+
+      <section class="card panel" id="toolboxPanel" aria-label="Toolbox">
+        <div class="panel-head"><h2>Toolbox — doodle &amp; color</h2><span class="tiny">Pick a color, then paint, fill, or set the background. Drag a color onto the turtle for pen color, onto the canvas for the background, Ctrl-drag to flood-fill an area.</span>
+        <button class="tbtn" data-hide="toolboxPanel">Hide</button></div>
+        <div class="toolrow" role="group" aria-label="Doodle tools">
+          <span class="seg" id="toolSeg">
+            <button data-tool="none" class="on">Move</button><button data-tool="brush">Brush</button><button data-tool="fill">Fill bucket</button><button data-tool="stamp">Stamp</button><button data-tool="eraser">Eraser</button>
+          </span>
+          <label>Brush size <input type="range" id="brushSize" min="2" max="40" value="6"></label>
+          <button class="tbtn" id="undoBtn">Undo</button><button class="tbtn" id="redoBtn">Redo</button>
+          <button class="tbtn" id="doodleCodeBtn">Turn doodle into code</button>
+        </div>
+        <div class="toolrow">
+          <span class="selcolor"><i id="selSwatch"></i><span id="selColorName">Teal</span></span>
+          <span class="seg" id="colorModeSeg"><button data-mode="pen" class="on">Set pen</button><button data-mode="fill">Fill area</button><button data-mode="bg">Set background</button></span>
+          <label>Any color <input type="color" id="customColor" value="#0d9488"></label>
+          <span class="tiny">154 colors — hover for the name, click to use, drag onto the canvas.</span>
+        </div>
+        <div class="swatches" id="swatches" aria-label="154 colors"></div>
+        <div class="toolrow"><label>Backgrounds</label><span class="tiny">Click to set the scene. Tiled ones repeat a pattern.</span></div>
+        <div class="bggrid" id="bgGrid"></div>
+        <div class="toolrow"><label for="catSel">Toolbox category</label><select id="catSel" class="tbtn" aria-label="Toolbox category"></select><span class="tiny" id="catInfo"></span></div>
+        <div class="toolrow"><label>Shapes &amp; animals</label><span class="tiny">Click one, then click the canvas to stamp it — or drag it there.</span>
+        <button class="tbtn" id="shapeAsTurtleBtn">Use selected as turtle</button><button class="tbtn" id="defaultTurtleBtn">Default turtle</button></div>
+        <div class="shapegrid" id="shapeGrid"></div>
+      </section>
+
+      <section class="card panel" id="listenerPanel" aria-label="Listener">
+        <div class="panel-head"><h2>Listener</h2><span class="tiny">Type one command and press Enter — it runs right away. ↑ recalls earlier commands. Try <strong>FD 80</strong>, <strong>SETPC "RED</strong>, or <strong>PRINT 7 * 6</strong>.</span>
+        <button class="tbtn" id="listenerPause">Pause</button><button class="tbtn" id="listenerStop">Stop</button><button class="tbtn" data-hide="listenerPanel">Hide</button></div>
+        <div class="listener-log" id="listenerLog" aria-live="polite">Listener ready. Type a command below.</div>
+        <div class="listener-row"><input id="listenerInput" aria-label="Listener command" placeholder='FD 80   ·   REPEAT 4 [ FD 60 RT 90 ]   ·   PRINT "HELLO' spellcheck="false" autocapitalize="off"><button class="btn run" id="listenerRun">Run ↵</button></div>
+      </section>
+
+      <section class="card panel" id="helpPanel" aria-label="Help">
+        <div class="panel-head"><h2>Help — command finder</h2><span class="tiny">Search any command. Click a card to drop it into your program.</span>
+        <button class="tbtn" data-hide="helpPanel">Hide</button></div>
+        <input class="help-search" id="helpSearch" type="search" placeholder="Search commands… try: fill, repeat, color, random">
+        <div class="help-grid" id="helpGrid"></div>
+      </section>
 
       <details class="card cheat">
         <summary>Command guide</summary>
@@ -138,6 +256,44 @@
     </section>
   </main>
 
+  <div class="modal" id="shapeModal" role="dialog" aria-label="Shape Editor">
+    <div class="modal-box">
+      <h2>Shape Editor</h2>
+      <p class="tiny">Draw your own turtle! Paint in the box, then use it as the turtle — or load a picture from your device.</p>
+      <canvas id="shapeCanvas" width="260" height="260"></canvas>
+      <div class="toolrow">
+        <label>Color <input type="color" id="shapeColor" value="#0d9488"></label>
+        <label>Brush <input type="range" id="shapeBrush" min="2" max="30" value="8"></label>
+        <button class="tbtn" id="shapeErase">Eraser</button>
+        <button class="tbtn" id="shapeClear">Clear</button>
+      </div>
+      <div class="toolrow">
+        <button class="btn run" id="shapeUse">Use as turtle</button>
+        <button class="tbtn" id="shapeLoad">Load picture…</button>
+        <button class="tbtn" id="shapeDefault">Default turtle</button>
+        <button class="tbtn" data-close="shapeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="printModal" role="dialog" aria-label="Print drawing">
+    <div class="modal-box">
+      <h2>Print — fitted to US Letter</h2>
+      <p class="tiny">Your drawing is cropped to just the artwork and scaled to fill the page — no tiny picture in a corner.</p>
+      <label class="tiny" for="printName">Name on the page (optional)</label>
+      <input type="text" id="printName" placeholder="e.g. Ved's quilt">
+      <div class="toolrow">
+        <span class="seg" id="orientSeg"><button data-o="portrait" class="on">Portrait</button><button data-o="landscape">Landscape</button></span>
+      </div>
+      <img id="printPreview" alt="Print preview of your drawing fitted to the page">
+      <div class="toolrow">
+        <button class="btn run" id="doPrint">Download print page</button>
+        <button class="tbtn" id="downloadPrint">Download printable PNG</button>
+        <button class="tbtn" data-close="printModal">Close</button>
+      </div>
+    </div>
+  </div>
+  <div id="printSheet" aria-hidden="true"><img id="printImg" alt=""></div>
   <script>
   (()=>{
     'use strict';
@@ -148,6 +304,7 @@
     let scene=[],currentStroke=null,background='#fffaf0',gridVisible=true,boundaryMode='window';
     let framePending=false,dirty=true,tween=null,frameWaiters=[];
     let turtle=freshTurtle(),procedures=new Map(),globals=new Map(),startedAt=performance.now();
+    let bgSpec=null,hideTurtleFlag=false,hideGridFlag=false,turtleShapeImg=null,turtleGlyph=null,paused=false,listenerEcho=false;
 
     const lessons=[
       {title:'Mission 1: Make a line',goal:'Move the turtle straight ahead. Change 120 to make the line longer or shorter.',hint:'FD is short for FORWARD.',code:'FD 120'},
@@ -174,7 +331,8 @@
       {title:'Mission 22: Starfield',goal:'RANDOM hands the turtle a surprise number every time — so REPEAT can scatter stars all over a night sky, and no two runs ever look the same.',hint:'SETX (RANDOM 320) - 160 picks a surprise spot between -160 and 160. Run it twice and compare the skies!',code:'SETBG "NAVY\nSETPC "WHITE\nSETWIDTH 1\nREPEAT 40 [\n  PU\n  SETX (RANDOM 320) - 160\n  SETY (RANDOM 220) - 110\n  PD\n  CIRCLE 2 + RANDOM 3\n  FILL\n]\nSETPC "GOLD\nPU SETXY [95 75] PD\nCIRCLE 24\nFILL'},
       {title:'Mission 23: Surprise-color flower',goal:'Back to the flower — but now PICK reaches into a list of colors and pulls one out at random for every single petal, so every flower blooms different.',hint:'PICK [RED ORANGE PURPLE] chooses one color from the list. Add "BLUE to the list and blue petals can appear too.',code:'TO PETAL\n  PU FD 38 PD\n  ARC 360 20\n  PU BK 38 PD\nEND\n\nPU SETXY [0 5] PD\nSETWIDTH 3\nREPEAT 8 [\n  SETPC PICK [RED ORANGE PURPLE]\n  PETAL\n  RT 45\n]\nSETPC "GOLD\nARC 360 12\nFILL'},
       {title:'Mission 24: Your first reporter',goal:'DOUBLE is a new kind of procedure: instead of drawing, it hands a number back with OUTPUT. First PRINT its answers to check them, then let the turtle walk with them.',hint:'PRINT DOUBLE 7 should answer 14. FD DOUBLE 25 walks 50 steps — the reporter does the math, FD does the walking.',code:'TO DOUBLE :N\n  OUTPUT :N * 2\nEND\n\nPRINT DOUBLE 7\nPRINT DOUBLE 12\nPRINT DOUBLE 100\n\nSETPC "TEAL\nSETWIDTH 4\nFD DOUBLE 25\nRT 90\nFD DOUBLE 40'},
-      {title:'Bonus: Write on the canvas',goal:'Place colorful text beside a stamped shape.',hint:'TURTLETEXT draws a word or list without moving the turtle. LABEL is its other name.',code:'SETPC "GREEN\n(STAMPOVAL 90 90 "TRUE)\nPU SETXY [-70 -80] PD\nSETPC "NAVY\nTURTLETEXT [GREAT WORK VED!]'}
+      {title:'Bonus: Write on the canvas',goal:'Place colorful text beside a stamped shape.',hint:'TURTLETEXT draws a word or list without moving the turtle. LABEL is its other name.',code:'SETPC "GREEN\n(STAMPOVAL 90 90 "TRUE)\nPU SETXY [-70 -80] PD\nSETPC "NAVY\nTURTLETEXT [GREAT WORK VED!]'},
+      {title:'Mission 25: Thanksgiving turkey',goal:'A turkey is a circle body with ice-cream-cone feathers! Each feather is a triangle with a round scoop on top — and the turtle tiptoes across the wide end so no line shows between the cone and the scoop.',hint:'FEATHER walks out to the body, draws one side of the cone, tiptoes to the middle, draws the round scoop with ARC 180, tiptoes to the other corner, and walks back. REPEAT 8 with RT 45 spins eight feathers all the way around. FEATHER tiptoes home and turns back so the next feather spins out straight.',code:'TO FEATHER\n  PU FD 34 PD\n  LT 25 FD 46\n  PU RT 115 FD 19 PD\n  ARC 180 19\n  PU FD 19 RT 115 PD\n  FD 46\n  PU SETXY [0 0] RT 155 PD\nEND\n\nCS\nSETPC "BROWN\nSETWIDTH 4\nREPEAT 8 [\n  FEATHER\n  RT 45\n]\nSETPC "GOLD\nARC 360 34\nFILL'}
     ];
 
     const COLORS={
@@ -213,8 +371,8 @@
       src=src.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/;.*$/gm,' ');
       return src.match(/<=|>=|<>|!=|\[|\]|\(|\)|\+|-|\*|\/|%|=|<|>|"[^\s\[\]\(\)]+|:[^\s\[\]\(\)]+|[^\s\[\]\(\)+\-*\/%=<>]+/g)||[];
     }
-    function extractProcedures(src){
-      procedures=new Map();const main=[],lines=src.replace(/[“”]/g,'"').split(/\r?\n/);
+    function extractProcedures(src,merge){
+      if(!merge)procedures=new Map();const main=[],lines=src.replace(/[“”]/g,'"').split(/\r?\n/);
       for(let i=0;i<lines.length;i++){
         const clean=lines[i].replace(/;.*$/,'').trim();const m=clean.match(/^TO\s+([^\s]+)(.*)$/i);
         if(!m){main.push(lines[i]);continue}
@@ -323,7 +481,7 @@
       if(c==='SETXY'){const v=await evalExpr(tokens,s,env,0,token),[x,y]=pair(v);await moveTo(x,y,token);return}
       if(c==='SETP'){const v=pair(await evalExpr(tokens,s,env,0,token)),r=num(v[0]),a=num(v[1])*Math.PI/180;await moveTo(Math.sin(a)*r,Math.cos(a)*r,token);return}
       if(c==='SETPC'){finishStroke();turtle.color=colorOf(await evalExpr(tokens,s,env,0,token));markDirty();return}
-      if(c==='SETBG'){background=colorOf(await evalExpr(tokens,s,env,0,token));markDirty();return}
+      if(c==='SETBG'){background=colorOf(await evalExpr(tokens,s,env,0,token));bgSpec=null;markDirty();return}
       if(c==='SETWIDTH'){finishStroke();turtle.width=clamp(num(await evalExpr(tokens,s,env,0,token)),.2,100);markDirty();return}
       if(c==='SETOPACITY'){finishStroke();let v=num(await evalExpr(tokens,s,env,0,token));turtle.opacity=clamp(v>1?v/100:v,0,1);markDirty();return}
       if(c==='SETTURTLESIZE'){turtle.size=clamp(num(await evalExpr(tokens,s,env,0,token)),.2,8);markDirty();return}
@@ -332,10 +490,10 @@
       if(c==='SETFONT'){turtle.font=String(await evalExpr(tokens,s,env,0,token));return}
       if(c==='SETSHADOW'){await evalExpr(tokens,s,env,0,token);return}
       if(c==='DOT'){const size=clamp(num(await evalExpr(tokens,s,env,0,token)),1,200);finishStroke();scene.push({kind:'dot',x:turtle.x,y:turtle.y,size,color:turtle.color,alpha:turtle.opacity});markDirty();return}
-      if(c==='ARC'){const angle=num(await evalExpr(tokens,s,env,0,token)),radius=Math.abs(num(await evalExpr(tokens,s,env,0,token)));finishStroke();const pts=[],steps=Math.max(8,Math.ceil(Math.abs(angle)/4));for(let i=0;i<=steps;i++){const a=(turtle.heading-90+(angle*i/steps))*Math.PI/180;pts.push({x:turtle.x+Math.cos(a)*radius,y:turtle.y+Math.sin(a)*radius})}scene.push({kind:'path',points:pts,color:turtle.mode==='erase'?background:turtle.color,width:turtle.width,alpha:turtle.opacity});markDirty();await paintTick();return}
+      if(c==='ARC'){const angle=num(await evalExpr(tokens,s,env,0,token)),radius=Math.abs(num(await evalExpr(tokens,s,env,0,token)));finishStroke();const pts=[],steps=Math.max(8,Math.ceil(Math.abs(angle)/4));for(let i=0;i<=steps;i++){const a=(90-turtle.heading+(angle*i/steps))*Math.PI/180;pts.push({x:turtle.x+Math.cos(a)*radius,y:turtle.y+Math.sin(a)*radius})}scene.push({kind:'path',points:pts,color:turtle.mode==='erase'?background:turtle.color,width:turtle.width,alpha:turtle.opacity});markDirty();await paintTick();return}
       if(c==='CIRCLE'){const radius=Math.abs(num(await evalExpr(tokens,s,env,0,token)));finishStroke();const pts=[],steps=72;for(let i=0;i<=steps;i++){const a=(turtle.heading-90+(360*i/steps))*Math.PI/180;pts.push({x:turtle.x+Math.cos(a)*radius,y:turtle.y+Math.sin(a)*radius})}scene.push({kind:'path',points:pts,color:turtle.mode==='erase'?background:turtle.color,width:turtle.width,alpha:turtle.opacity});markDirty();await paintTick();return}
       if(c==='STAMPOVAL'||c==='STAMPRECT'){const w=num(await evalExpr(tokens,s,env,0,token)),h=num(await evalExpr(tokens,s,env,0,token));let filled=false;if(tokens[s.i]!==')'&&s.i<tokens.length){const look=canon(tokens[s.i]);if(look==='TRUE'||tokens[s.i].startsWith('"'))filled=truth(await evalExpr(tokens,s,env,0,token))}scene.push({kind:c==='STAMPOVAL'?'oval':'rect',x:turtle.x,y:turtle.y,w,h,color:turtle.color,width:turtle.width,alpha:turtle.opacity,filled});markDirty();return}
-      if(c==='TURTLETEXT'){const v=await evalExpr(tokens,s,env,0,token);finishStroke();scene.push({kind:'text',x:turtle.x,y:turtle.y,text:display(v),color:turtle.color,alpha:turtle.opacity,font:turtle.font,heading:turtle.heading});markDirty();return}
+      if(c==='TURTLETEXT'){const v=await evalExpr(tokens,s,env,0,token);finishStroke();scene.push({kind:'text',x:turtle.x,y:turtle.y,text:(v instanceof LogoList?dataFromList(v,null).join(' '):display(v)),color:turtle.color,alpha:turtle.opacity,font:turtle.font,heading:turtle.heading});markDirty();return}
     }
     async function graphicsNoArg(c,token){
       if(c==='PENUP'){finishStroke();turtle.pen=false}else if(c==='PENDOWN'){turtle.pen=true;turtle.mode='paint'}else if(c==='PENERASE'){finishStroke();turtle.pen=true;turtle.mode='erase'}else if(c==='PENREVERSE'){finishStroke();turtle.pen=true;turtle.mode='reverse'}else if(c==='PENPAINT'||c==='PENNORMAL'){finishStroke();turtle.pen=true;turtle.mode='paint'}else if(c==='HIDETURTLE')turtle.visible=false;else if(c==='SHOWTURTLE')turtle.visible=true;
@@ -349,25 +507,26 @@
     async function moveBy(distance,token){const a=turtle.heading*Math.PI/180;await moveTo(turtle.x+Math.sin(a)*distance,turtle.y+Math.cos(a)*distance,token)}
     async function moveTo(x,y,token){
       check(token);if(boundaryMode==='fence'){x=clamp(x,-width/2,width/2);y=clamp(y,-height/2,height/2)}else if(boundaryMode==='wrap'){if(x>width/2)x=-width/2;if(x<-width/2)x=width/2;if(y>height/2)y=-height/2;if(y<-height/2)y=height/2}
-      const sx=turtle.x,sy=turtle.y,dist=Math.hypot(x-sx,y-sy);if(dist===0)return;const duration=turtle.speed<=0?0:clamp(dist*0.65/Math.max(.12,turtle.speed),18,360);
+      const sx=turtle.x,sy=turtle.y,dist=Math.hypot(x-sx,y-sy);if(dist===0)return;const duration=turtle.speed<=0?0:clamp(dist*0.32/Math.max(.12,turtle.speed),8,170);
       if(duration===0){strokePoint(x,y);turtle.x=x;turtle.y=y;markDirty();return}
       await new Promise(resolve=>{tween={sx,sy,tx:x,ty:y,start:0,duration,token,resolve,lastX:sx,lastY:sy};markDirty()});
     }
-    function waitMs(ms,token){return new Promise(resolve=>{const start=performance.now();const tick=()=>{if(token!==runToken||performance.now()-start>=ms)resolve();else setTimeout(tick,Math.min(50,ms))};tick()})}
+    function waitMs(ms,token){return new Promise(resolve=>{let start=performance.now();let pausedAt=0;const tick=()=>{if(paused){if(!pausedAt)pausedAt=performance.now();setTimeout(tick,60);return}if(pausedAt){start+=performance.now()-pausedAt;pausedAt=0}if(token!==runToken||performance.now()-start>=ms)resolve();else setTimeout(tick,Math.min(50,ms))};tick()})}
     function check(token){if(token!==runToken)throw new StopSignal()}
 
     function markDirty(){dirty=true;if(!framePending){framePending=true;requestAnimationFrame(frame)}}
     function paintTick(){return new Promise(resolve=>{frameWaiters.push(resolve);markDirty()})}
     function frame(now){
       framePending=false;
-      if(tween){if(tween.token!==runToken){const r=tween.resolve;tween=null;r()}else{if(!tween.start)tween.start=now;const p=clamp((now-tween.start)/tween.duration,0,1),ease=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,nx=tween.sx+(tween.tx-tween.sx)*ease,ny=tween.sy+(tween.ty-tween.sy)*ease;strokePoint(nx,ny);turtle.x=nx;turtle.y=ny;dirty=true;if(p>=1){turtle.x=tween.tx;turtle.y=tween.ty;const r=tween.resolve;tween=null;r()}}}
-      if(dirty){render();dirty=false}const waits=frameWaiters.splice(0);waits.forEach(r=>r());if(tween||dirty||frameWaiters.length)markDirty()
+      if(tween&&paused){if(tween.start&&tween.lastFrame)tween.start+=now-tween.lastFrame;tween.lastFrame=now}
+      else if(tween){if(tween.token!==runToken){const r=tween.resolve;tween=null;r()}else{if(!tween.start)tween.start=now;const p=clamp((now-tween.start)/tween.duration,0,1),ease=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,nx=tween.sx+(tween.tx-tween.sx)*ease,ny=tween.sy+(tween.ty-tween.sy)*ease;strokePoint(nx,ny);turtle.x=nx;turtle.y=ny;dirty=true;if(p>=1){turtle.x=tween.tx;turtle.y=tween.ty;const r=tween.resolve;tween=null;r()}}}
+      if(tween)tween.lastFrame=now;if(dirty){render();dirty=false}const waits=frameWaiters.splice(0);waits.forEach(r=>r());if(tween||dirty||frameWaiters.length)markDirty()
     }
 
     function render(){
-      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle=background;ctx.fillRect(0,0,width,height);
-      if(gridVisible){ctx.strokeStyle=background==='#fffaf0'?'#e9e1cf':'rgba(100,116,139,.22)';ctx.lineWidth=1;ctx.beginPath();for(let x=(width/2)%32;x<width;x+=32){ctx.moveTo(x,0);ctx.lineTo(x,height)}for(let y=(height/2)%32;y<height;y+=32){ctx.moveTo(0,y);ctx.lineTo(width,y)}ctx.stroke()}
-      for(const item of scene)drawItem(item);if(currentStroke)drawItem(currentStroke);if(turtle.visible)drawTurtle(turtle.x,turtle.y,turtle.heading,turtle.color,turtle.size)
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle=background;ctx.fillRect(0,0,width,height);if(bgSpec&&typeof drawBackground==='function')drawBackground();
+      if(gridVisible&&!hideGridFlag){ctx.strokeStyle=background==='#fffaf0'?'#e9e1cf':'rgba(100,116,139,.22)';ctx.lineWidth=1;ctx.beginPath();for(let x=(width/2)%32;x<width;x+=32){ctx.moveTo(x,0);ctx.lineTo(x,height)}for(let y=(height/2)%32;y<height;y+=32){ctx.moveTo(0,y);ctx.lineTo(width,y)}ctx.stroke()}
+      for(const item of scene)drawItem(item);if(currentStroke)drawItem(currentStroke);if(turtle.visible&&!hideTurtleFlag)drawTurtle(turtle.x,turtle.y,turtle.heading,turtle.color,turtle.size)
     }
     function sx(x){return width/2+x}function sy(y){return height/2-y}
     function drawItem(o){ctx.save();ctx.globalAlpha=o.alpha??1;ctx.strokeStyle=o.color||turtle.color;ctx.fillStyle=o.color||turtle.color;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=o.width||2;if(o.reverse)ctx.globalCompositeOperation='difference';
@@ -377,26 +536,26 @@
       else if(o.kind==='oval'){ctx.beginPath();ctx.ellipse(sx(o.x)+o.w/2,sy(o.y)-o.h/2,Math.abs(o.w/2),Math.abs(o.h/2),0,0,Math.PI*2);o.filled?ctx.fill():ctx.stroke()}
       else if(o.kind==='rect'){o.filled?ctx.fillRect(sx(o.x),sy(o.y)-o.h,o.w,o.h):ctx.strokeRect(sx(o.x),sy(o.y)-o.h,o.w,o.h)}
       else if(o.kind==='text'){ctx.translate(sx(o.x),sy(o.y));ctx.rotate(o.heading*Math.PI/180);ctx.font=o.font||'700 18px sans-serif';ctx.textBaseline='alphabetic';ctx.fillText(o.text,0,0)}
-      else if(o.kind==='turtle')drawTurtle(o.x,o.y,o.heading,o.color,o.size);ctx.restore()}
-    function drawTurtle(x,y,heading,color,size=1){ctx.save();ctx.translate(sx(x),sy(y));ctx.rotate(heading*Math.PI/180);ctx.scale(size,size);ctx.fillStyle=color||'#0c8f73';ctx.strokeStyle='#075b4b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,13,17,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,-17,7,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#ffd75a';ctx.beginPath();ctx.arc(-3,-19,1.3,0,Math.PI*2);ctx.arc(3,-19,1.3,0,Math.PI*2);ctx.fill();ctx.fillStyle=color||'#0c8f73';for(const [px,py] of [[-12,-9],[12,-9],[-12,10],[12,10]]){ctx.beginPath();ctx.arc(px,py,4,0,Math.PI*2);ctx.fill();ctx.stroke()}ctx.restore()}
+      else if(o.kind==='turtle')drawTurtle(o.x,o.y,o.heading,o.color,o.size);else if(o.kind==='shape'){ctx.translate(sx(o.x),sy(o.y));drawShape(ctx,o.shape,o.size||26,o.color||'#0d9488')}else if(o.kind==='image'){if(!o._img){o._img=new Image();o._img.onload=()=>markDirty();o._img.src=o.src}if(o._img.complete&&o._img.naturalWidth)ctx.drawImage(o._img,sx(o.x),sy(o.y),o.w,o.h)}ctx.restore()}
+    function drawTurtle(x,y,heading,color,size=1){ctx.save();ctx.translate(sx(x),sy(y));ctx.rotate(heading*Math.PI/180);ctx.scale(size,size);if(turtleShapeImg){ctx.drawImage(turtleShapeImg,-24,-24,48,48);ctx.restore();return}if(turtleGlyph){drawShape(ctx,turtleGlyph,22,color||'#0d9488');ctx.restore();return}ctx.fillStyle=color||'#0c8f73';ctx.strokeStyle='#075b4b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,13,17,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,-17,7,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#ffd75a';ctx.beginPath();ctx.arc(-3,-19,1.3,0,Math.PI*2);ctx.arc(3,-19,1.3,0,Math.PI*2);ctx.fill();ctx.fillStyle=color||'#0c8f73';for(const [px,py] of [[-12,-9],[12,-9],[-12,10],[12,10]]){ctx.beginPath();ctx.arc(px,py,4,0,Math.PI*2);ctx.fill();ctx.stroke()}ctx.restore()}
 
-    function resizeCanvas(){const rect=canvas.getBoundingClientRect(),nw=Math.round(rect.width),nh=Math.round(rect.height),nd=Math.min(devicePixelRatio||1,2);if(!nw||!nh||(nw===width&&nh===height&&nd===dpr))return;const oldW=width||nw,oldH=height||nh,rx=nw/oldW,ry=nh/oldH;width=nw;height=nh;dpr=nd;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);if(oldW&&oldH&&(rx!==1||ry!==1)){for(const o of scene){if(o.points)o.points.forEach(p=>{p.x*=rx;p.y*=ry});if('x'in o)o.x*=rx;if('y'in o)o.y*=ry}turtle.x*=rx;turtle.y*=ry;if(currentStroke)currentStroke.points.forEach(p=>{p.x*=rx;p.y*=ry})}markDirty()}
+    function resizeCanvas(){const rect=canvas.getBoundingClientRect(),nw=Math.round(rect.width),nh=Math.round(rect.height),nd=Math.min(devicePixelRatio||1,2);if(!nw||!nh||(nw===width&&nh===height&&nd===dpr))return;const oldW=width||nw,oldH=height||nh,rx=nw/oldW,ry=nh/oldH;width=nw;height=nh;dpr=nd;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);if(oldW&&oldH&&(rx!==1||ry!==1)){for(const o of scene){if(o.points)o.points.forEach(p=>{p.x*=rx;p.y*=ry});if('x'in o)o.x*=rx;if('y'in o)o.y*=ry;if(o.w&&o.kind==='image')o.w*=rx;if(o.h&&o.kind==='image')o.h*=ry}turtle.x*=rx;turtle.y*=ry;if(currentStroke)currentStroke.points.forEach(p=>{p.x*=rx;p.y*=ry})}markDirty()}
     function resetDrawing(full=false){runToken++;if(tween){const r=tween.resolve;tween=null;r()}scene=[];currentStroke=null;turtle=freshTurtle();boundaryMode='window';gridVisible=true;if(full)background='#fffaf0';markDirty()}
-    function writeOutput(text,inline=false){if(outputEl.textContent==='PRINT and SHOW results appear here.')outputEl.textContent='';outputEl.textContent+=text+(inline?'':'\n');outputEl.scrollTop=outputEl.scrollHeight}
+    function writeOutput(text,inline=false){if(outputEl.textContent==='PRINT and SHOW results appear here.')outputEl.textContent='';outputEl.textContent+=text+(inline?'':'\n');outputEl.scrollTop=outputEl.scrollHeight;if(listenerEcho&&typeof lPrint==='function')lPrint(text)}
     function clearOutput(){outputEl.textContent=''}
     function speak(text){if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}}
     function setStatus(msg,error=false){statusEl.textContent=msg;statusEl.classList.toggle('error',error)}
 
     async function runCode(){
       runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();const token=runToken;callDepth=0;stepCount=0;clearOutput();
-      try{const tokens=extractProcedures(code.value);if(!tokens.length&&procedures.size===0)throw new Error('Type a command first — try FD 100.');setStatus('Running…');await executeTokens(tokens,globalEnv(),token);finishStroke();markDirty();if(token===runToken)setStatus('Nice work! Your turtle finished the program.')}
-      catch(e){if(e instanceof StopSignal){if(token===runToken)setStatus('Stopped. You can change the program and try again.')}else{setStatus(e.message||String(e),true);console.error(e)}}
+      if(typeof pushUndo==='function')pushUndo();try{const tokens=extractProcedures(code.value);if(!tokens.length&&procedures.size===0)throw new Error('Type a command first — try FD 100.');setStatus('Running…');if(!tokens.length&&procedures.has('MAIN'))await executeTokens(lex('MAIN'),globalEnv(),token);else await executeTokens(tokens,globalEnv(),token);finishStroke();markDirty();if(token===runToken)setStatus('Nice work! Your turtle finished the program.')}
+      catch(e){if(e instanceof StopSignal){if(token===runToken)setStatus('Stopped. You can change the program and try again.')}else{setStatus(e.message||String(e),true);if(typeof highlightErrorLine==='function')highlightErrorLine(e.message||'');console.error(e)}}if(typeof autosave==='function')autosave()
     }
-    function showLesson(index){lessonIndex=index;const l=lessons[index];document.getElementById('stepCount').textContent='Practice '+(index+1)+' of '+lessons.length;document.getElementById('lessonTitle').textContent=l.title;document.getElementById('lessonGoal').textContent=l.goal;document.getElementById('lessonHint').innerHTML='<strong>Hint:</strong> '+l.hint;document.getElementById('dots').innerHTML=lessons.map((_,i)=>'<span class="dot '+(i===index?'on':'')+'"></span>').join('');document.getElementById('prevLesson').disabled=index===0;document.getElementById('nextLesson').textContent=index===lessons.length-1?'Start over ↻':'Next →';code.value=l.code;updateGutter();resetDrawing();clearOutput();setStatus('Ready when you are!')}
+    function showLesson(index){lessonIndex=index;const l=lessons[index];document.getElementById('stepCount').textContent='Practice '+(index+1)+' of '+lessons.length;document.getElementById('lessonTitle').textContent=l.title;document.getElementById('lessonGoal').textContent=l.goal;document.getElementById('lessonHint').innerHTML='<strong>Hint:</strong> '+l.hint;document.getElementById('dots').innerHTML=lessons.map((_,i)=>'<span class="dot '+(i===index?'on':'')+'"></span>').join('');document.getElementById('prevLesson').disabled=index===0;document.getElementById('nextLesson').textContent=index===lessons.length-1?'Start over ↻':'Next →';code.value=l.code;updateGutter();resetDrawing();clearOutput();setStatus('Ready when you are!');if(typeof autosave==='function'&&window.__t1ready)autosave()}
 
     document.getElementById('run').addEventListener('click',runCode);
     document.getElementById('stop').addEventListener('click',()=>{runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();markDirty();setStatus('Stopped. You can change the program and try again.')});
-    document.getElementById('clear').addEventListener('click',()=>{resetDrawing();setStatus('Canvas cleared. Ready for a new drawing!')});
+    document.getElementById('clear').addEventListener('click',()=>{if(typeof pushUndo==='function')pushUndo();resetDrawing();if(typeof autosave==='function')autosave();setStatus('Canvas cleared. Undo in the Toolbox brings it back!')});
     document.getElementById('clearOutput').addEventListener('click',clearOutput);
     document.getElementById('prevLesson').addEventListener('click',()=>showLesson(Math.max(0,lessonIndex-1)));
     document.getElementById('nextLesson').addEventListener('click',()=>showLesson(lessonIndex===lessons.length-1?0:lessonIndex+1));
@@ -410,7 +569,461 @@
       if((e.key===']'||e.key===')')&&a===b&&code.value.charAt(a)===e.key){e.preventDefault();code.setSelectionRange(a+1,a+1);return}
       if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const lineStart=code.value.lastIndexOf('\n',a-1)+1,lineText=code.value.slice(lineStart,a),indent=(lineText.match(/^\s*/)||[''])[0],extra=lineText.trimEnd().endsWith('[')?'  ':'';const insert='\n'+indent+extra;code.setRangeText(insert,a,b,'end');code.setSelectionRange(a+insert.length,a+insert.length);updateGutter();return}
     });
-    new ResizeObserver(()=>resizeCanvas()).observe(canvas);resizeCanvas();showLesson(0);
+    /* ===== Tier 1: Toolbox, Listener, files, print, help, shape editor ===== */
+    const $=id=>document.getElementById(id);
+    let tool='none',colorMode='pen',selColor='#0d9488',selColorName='Teal',selShape='star';
+    let undoStack=[],redoStack=[],doodleStrokes=[];
+    function snapshot(){return JSON.stringify({scene,background,bgSpec,turtle:{...turtle}})}
+    function pushUndo(){try{undoStack.push(snapshot());if(undoStack.length>60)undoStack.shift();redoStack=[]}catch(e){}}
+    function applySnap(s){const o=JSON.parse(s);scene=o.scene||[];background=o.background||'#fffaf0';bgSpec=o.bgSpec||null;Object.assign(turtle,o.turtle||{});finishStroke();markDirty();autosave()}
+    function doUndo(){if(!undoStack.length){setStatus('Nothing to undo.');return}redoStack.push(snapshot());applySnap(undoStack.pop());setStatus('Undone.')}
+    function doRedo(){if(!redoStack.length){setStatus('Nothing to redo.');return}undoStack.push(snapshot());applySnap(redoStack.pop());setStatus('Redone.')}
+    $('undoBtn').onclick=doUndo;$('redoBtn').onclick=doRedo;
+    document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/TEXTAREA|INPUT/.test(document.activeElement.tagName)){e.preventDefault();e.shiftKey?doRedo():doUndo()}});
+
+    /* 154 colors: 23 hues x 6 shades */
+    function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
+    const HUES=[['Red',0],['Coral',12],['Orange',28],['Amber',42],['Gold',50],['Yellow',58],['Lime',82],['Green',125],['Emerald',152],['Teal',174],['Cyan',190],['Sky',202],['Blue',222],['Indigo',242],['Violet',262],['Purple',278],['Magenta',300],['Pink',328],['Rose',345],['Brown',24],['Olive',70],['Slate',210]];
+    const SHADES=[['Pale',85,88],['Light',80,70],['Soft',70,60],['Bright',85,52],['Deep',75,38],['Dark',65,26],['Midnight',55,15]];
+    const palette=[];
+    for(const [hn,h] of HUES)for(const [sn,s,l] of SHADES){const sat=hn==='Gray'?0:(hn==='Brown'||hn==='Olive'?Math.min(s,55):s);palette.push({name:sn+' '+hn,hex:hslHex(h,sat,l)})}
+    const swWrap=$('swatches');
+    palette.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c.hex;b.title=c.name+' '+c.hex;b.setAttribute('aria-label',c.name);b.draggable=true;
+      b.onclick=()=>pickColor(c.hex,c.name,true);
+      b.ondragstart=e=>{e.dataTransfer.setData('text/plain',JSON.stringify({kind:'color',hex:c.hex,name:c.name}))};
+      swWrap.appendChild(b)});
+    function pickColor(hex,name,apply){
+      selColor=hex;selColorName=name;$('selSwatch').style.background=hex;$('selColorName').textContent=name+' '+hex;$('customColor').value=hex;
+      [...swWrap.children].forEach(el=>el.classList.toggle('sel',el.title.startsWith(name+' ')));
+      if(!apply)return;
+      if(colorMode==='pen'){finishStroke();turtle.color=hex;markDirty();setStatus('Pen color: '+name+'. Draw with code or the brush!')}
+      else if(colorMode==='bg'){pushUndo();background=hex;bgSpec=null;markDirty();setStatus('Background: '+name+'.');autosave()}
+      else{setTool('fill');setStatus('Fill bucket ready with '+name+' — click an area on the canvas to fill it.')}
+    }
+    $('customColor').addEventListener('input',e=>pickColor(e.target.value,'Custom',true));
+    $('colorModeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;colorMode=b.dataset.mode;[...$('colorModeSeg').children].forEach(x=>x.classList.toggle('on',x===b));pickColor(selColor,selColorName,true)});
+    function setTool(t){tool=t;[...$('toolSeg').children].forEach(x=>x.classList.toggle('on',x.dataset.tool===t));canvas.classList.toggle('doodling',t!=='none');
+      setStatus({none:'Move mode — run code to draw, or pick a doodle tool.',brush:'Brush ready — draw right on the canvas!',fill:'Fill bucket — click an area to flood-fill it with '+selColorName+'.',stamp:'Stamp ready — click the canvas to place '+selShape+'.',eraser:'Eraser — rub out parts of the drawing.'}[t])}
+    $('toolSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.tool)});
+
+    /* Backgrounds + tiled backgrounds */
+    const BGS=[
+      {name:'Paper',css:'#fffaf0',spec:null},{name:'Sky',css:'linear-gradient(#7dd3fc,#e0f2fe)',spec:{type:'grad',from:'#7dd3fc',to:'#e0f2fe'}},
+      {name:'Sunset',css:'linear-gradient(#f97316,#fde68a)',spec:{type:'grad',from:'#f97316',to:'#fde68a'}},
+      {name:'Night',css:'linear-gradient(#0f172a,#334155)',spec:{type:'grad',from:'#0f172a',to:'#334155'}},
+      {name:'Grass',css:'linear-gradient(#bbf7d0,#4ade80)',spec:{type:'grad',from:'#bbf7d0',to:'#4ade80'}},
+      {name:'Ocean',css:'linear-gradient(#38bdf8,#0369a1)',spec:{type:'grad',from:'#38bdf8',to:'#0369a1'}},
+      {name:'Candy',css:'repeating-linear-gradient(45deg,#fbcfe8 0 18px,#fff 18px 36px)',spec:{type:'tile',kind:'stripes',a:'#fbcfe8',b:'#ffffff'}},
+      {name:'Polka',css:'radial-gradient(circle at 10px 10px,#93c5fd 6px,#eff6ff 7px)',spec:{type:'tile',kind:'dots',a:'#93c5fd',b:'#eff6ff'}},
+      {name:'Stars',css:'#1e1b4b',spec:{type:'tile',kind:'stars',a:'#fde68a',b:'#1e1b4b'}},
+      {name:'Checker',css:'repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 0 0/36px 36px',spec:{type:'tile',kind:'checker',a:'#e2e8f0',b:'#ffffff'}},
+      {name:'Rainbow',css:'linear-gradient(#fca5a5,#fde68a,#86efac,#93c5fd,#c4b5fd)',spec:{type:'rainbow'}},
+      {name:'Notebook',css:'repeating-linear-gradient(#fff 0 27px,#bfdbfe 27px 28px)',spec:{type:'tile',kind:'lines',a:'#bfdbfe',b:'#ffffff'}},
+      {name:'Meadow',css:'linear-gradient(#e0f2fe 55%,#86efac 56%)',spec:{type:'grad',from:'#e0f2fe',to:'#86efac'}},
+      {name:'Desert',css:'linear-gradient(#fef3c7,#f59e0b)',spec:{type:'grad',from:'#fef3c7',to:'#f59e0b'}},
+      {name:'Lavender',css:'linear-gradient(#ede9fe,#c4b5fd)',spec:{type:'grad',from:'#ede9fe',to:'#c4b5fd'}},
+      {name:'Mint dots',css:'radial-gradient(circle at 10px 10px,#6ee7b7 6px,#ecfdf5 7px)',spec:{type:'tile',kind:'dots',a:'#6ee7b7',b:'#ecfdf5'}},
+      {name:'Berry checker',css:'repeating-conic-gradient(#fbcfe8 0 25%,#fff 0 50%) 0 0/36px 36px',spec:{type:'tile',kind:'checker',a:'#fbcfe8',b:'#ffffff'}},
+      {name:'Night stars',css:'#111827',spec:{type:'tile',kind:'stars',a:'#ffffff',b:'#111827'}}
+    ];
+    BGS.forEach(bg=>{const b=document.createElement('button');b.className='bgbtn';b.style.background=bg.css;b.textContent=bg.name;b.title='Background: '+bg.name;
+      b.dataset.tile=bg.spec&&bg.spec.type==='tile'?'1':'0';b.onclick=()=>{pushUndo();bgSpec=bg.spec;if(!bg.spec)background='#fffaf0';markDirty();setStatus('Background: '+bg.name+'.');autosave()};
+      $('bgGrid').appendChild(b)});
+    function drawBackground(){
+      const g=bgSpec;
+      if(g.type==='grad'){const gr=ctx.createLinearGradient(0,0,0,height);gr.addColorStop(0,g.from);gr.addColorStop(1,g.to);ctx.fillStyle=gr;ctx.fillRect(0,0,width,height)}
+      else if(g.type==='rainbow'){const cols=['#fca5a5','#fdba74','#fde68a','#86efac','#93c5fd','#c4b5fd'];cols.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(0,height*i/cols.length,width,height/cols.length+1)})}
+      else if(g.type==='tile'){ctx.fillStyle=g.b;ctx.fillRect(0,0,width,height);ctx.fillStyle=g.a;
+        if(g.kind==='dots'){for(let x=18;x<width;x+=44)for(let y=18;y<height;y+=44){ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill()}}
+        else if(g.kind==='checker'){for(let x=0;x<width;x+=36)for(let y=0;y<height;y+=36)if(((x+y)/36)%2===0)ctx.fillRect(x,y,36,36)}
+        else if(g.kind==='stripes'){ctx.save();ctx.translate(width/2,height/2);ctx.rotate(-Math.PI/4);for(let x=-width;x<width;x+=44)ctx.fillRect(x,-height,22,height*2);ctx.restore()}
+        else if(g.kind==='lines'){for(let y=28;y<height;y+=28)ctx.fillRect(0,y,width,2)}
+        else if(g.kind==='stars'){let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};ctx.font='16px serif';for(let i=0;i<90;i++)ctx.fillText('',rnd()*width,rnd()*height)}
+      }
+    }
+
+    /* Shapes & animals stamps — all drawn with code, no image files */
+    const SHAPES=['star','heart','flower','sun','moon','tree','house','rocket','fish','butterfly','turtle','cat','frog','apple','balloon','crown','car','plane','ball','leaf','gem','bell','anchor','icecream'];
+    let selShapeName='star';
+    function shapePath(c,name,s){
+      const P=(pts,close=true)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0]*s,p[1]*s):c.moveTo(p[0]*s,p[1]*s));if(close)c.closePath()};
+      const circ=(x,y,r)=>{c.beginPath();c.arc(x*s,y*s,r*s,0,7)};
+      const ell=(x,y,rx,ry,rot=0)=>{c.beginPath();c.ellipse(x*s,y*s,rx*s,ry*s,rot,0,7)};
+      const pm=name.match(/^(poly|star|arrow|burst)(\d+)$/);
+      if(pm){const n=+pm[2];
+        if(pm[1]==='poly'){const pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([Math.cos(a)*.92,Math.sin(a)*.92])}P(pts)}
+        else if(pm[1]==='star'||pm[1]==='burst'){const pts=[];for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,r=i%2?(pm[1]==='burst'?.62:.45):1;pts.push([Math.cos(a)*r,Math.sin(a)*r])}P(pts)}
+        else{const a=(n%4)*Math.PI/2,rot=([x,y])=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+          P([[-.25,-.95],[.25,-.95],[.25,-.25],[.75,-.25],[0,.95],[-.75,-.25],[-.25,-.25]].map(rot))}
+        return}
+      switch(name){
+        case 'star':{const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?.45:1;pts.push([Math.cos(a)*r,Math.sin(a)*r])}P(pts);break}
+        case 'heart':c.beginPath();c.moveTo(0,.85*s);c.bezierCurveTo(-1.15*s,.1*s,-.75*s,-.95*s,0,-.35*s);c.bezierCurveTo(.75*s,-.95*s,1.15*s,.1*s,0,.85*s);break;
+        case 'flower':for(let i=0;i<6;i++){const a=i*Math.PI/3;ell(Math.cos(a)*.55,Math.sin(a)*.55,.42,.42)}break;
+        case 'sun':circ(0,0,.62);break;
+        case 'moon':c.beginPath();c.arc(0,0,.9*s,Math.PI*.35,Math.PI*1.65);c.arc(.45*s,0,.72*s,Math.PI*1.5,Math.PI*.5,true);c.closePath();break;
+        case 'tree':P([[0,-1],[.65,.25],[.3,.25],[.75,.75],[-.75,.75],[-.3,.25],[-.65,.25]]);break;
+        case 'house':P([[-.8,.9],[-.8,-.1],[0,-.95],[.8,-.1],[.8,.9]]);break;
+        case 'rocket':c.beginPath();c.moveTo(0,-1*s);c.bezierCurveTo(.55*s,-.4*s,.5*s,.4*s,.25*s,.75*s);c.lineTo(-.25*s,.75*s);c.bezierCurveTo(-.5*s,.4*s,-.55*s,-.4*s,0,-1*s);break;
+        case 'fish':c.beginPath();c.moveTo(-.95*s,0);c.bezierCurveTo(-.3*s,-.75*s,.55*s,-.6*s,.95*s,0);c.bezierCurveTo(.55*s,.6*s,-.3*s,.75*s,-.95*s,0);break;
+        case 'butterfly':ell(-.5,-.35,.5,.38,-.6);ell(.5,-.35,.5,.38,.6);ell(-.45,.4,.42,.32,.6);ell(.45,.4,.42,.32,-.6);break;
+        case 'turtle':ell(0,.1,.8,.65);circ(0,-.75,.3);break;
+        case 'cat':circ(0,.15,.72);P([[-.62,-.35],[-.7,-.95],[-.15,-.62]]);P([[.62,-.35],[.7,-.95],[.15,-.62]]);break;
+        case 'frog':ell(0,.25,.85,.62);circ(-.42,-.45,.3);circ(.42,-.45,.3);break;
+        case 'apple':c.beginPath();c.moveTo(0,-.55*s);c.bezierCurveTo(-.85*s,-1.05*s,-1.05*s,.35*s,-.45*s,.9*s);c.bezierCurveTo(-.15*s,1.05*s,.15*s,1.05*s,.45*s,.9*s);c.bezierCurveTo(1.05*s,.35*s,.85*s,-1.05*s,0,-.55*s);break;
+        case 'balloon':ell(0,-.25,.68,.8);P([[-.14,.55],[.14,.55],[0,.78]]);break;
+        case 'crown':P([[-.9,.75],[-.9,-.45],[-.4,.05],[0,-.8],[.4,.05],[.9,-.45],[.9,.75]]);break;
+        case 'car':P([[-.95,.55],[-.95,.05],[-.45,-.05],[-.2,-.55],[.45,-.55],[.75,-.05],[.95,.05],[.95,.55]]);break;
+        case 'plane':P([[0,-1],[.18,-.25],[.95,.35],[.95,.6],[.18,.35],[.18,.8],[.45,1],[.45,1.05],[-.45,1.05],[-.45,1],[-.18,.8],[-.18,.35],[-.95,.6],[-.95,.35],[-.18,-.25]]);break;
+        case 'ball':circ(0,0,.9);break;
+        case 'leaf':c.beginPath();c.moveTo(-.8*s,.85*s);c.bezierCurveTo(-.85*s,-.5*s,.1*s,-.95*s,.9*s,-.9*s);c.bezierCurveTo(.9*s,.25*s,.25*s,.9*s,-.8*s,.85*s);break;
+        case 'gem':P([[-.55,-.75],[.55,-.75],[.95,-.15],[0,.95],[-.95,-.15]]);break;
+        case 'bell':c.beginPath();c.moveTo(-.7*s,.65*s);c.bezierCurveTo(-.7*s,-.2*s,-.45*s,-.75*s,0,-.75*s);c.bezierCurveTo(.45*s,-.75*s,.7*s,-.2*s,.7*s,.65*s);c.closePath();break;
+        case 'anchor':c.beginPath();c.arc(0,-.62*s,.26*s,0,7);c.moveTo(0,-.36*s);c.lineTo(0,.85*s);c.moveTo(-.75*s,.25*s);c.quadraticCurveTo(-.75*s,.9*s,0,.9*s);c.quadraticCurveTo(.75*s,.9*s,.75*s,.25*s);break;
+        case 'icecream':P([[-.55,.05],[.55,.05],[0,1]]);circ(0,-.35,.58);break;
+        case 'bird':ell(0,.15,.62,.78);circ(.35,-.62,.34);P([[.62,-.68],[1,-.52],[.62,-.38]]);P([[-.5,.3],[-1,.75],[-.35,.85]]);break;
+        case 'note':ell(-.35,.62,.34,.26,-.3);P([[ -.05,.62],[-.05,-.85],[.62,-.62],[.62,-.25],[.12,-.45],[.12,.62]]);break;
+        case 'ring':c.beginPath();c.arc(0,0,.82*s,0,7);c.arc(0,0,.48*s,0,7,true);break;
+        case 'dice':P([[-.85,-.85],[.85,-.85],[.85,.85],[-.85,.85]]);break;
+        case 'robot':P([[-.68,-.55],[.68,-.55],[.68,.75],[-.68,.75]]);break;
+        default:circ(0,0,.8);
+      }
+    }
+    function drawShape(c,name,size,color){
+      c.save();c.fillStyle=color;c.strokeStyle='rgba(23,50,77,.55)';c.lineWidth=Math.max(1.5,size*.07);c.lineJoin='round';
+      if(name==='sun'){c.strokeStyle=color;c.lineWidth=size*.16;c.lineCap='round';for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo(Math.cos(a)*size*.78,Math.sin(a)*size*.78);c.lineTo(Math.cos(a)*size*1.12,Math.sin(a)*size*1.12);c.stroke()}c.strokeStyle='rgba(23,50,77,.55)';c.lineWidth=Math.max(1.5,size*.07)}
+      shapePath(c,name,size);c.fill();c.stroke();
+      if(name==='flower'){c.fillStyle='#facc15';c.beginPath();c.arc(0,0,size*.34,0,7);c.fill();c.stroke()}
+      if(name==='fish'||name==='frog'||name==='cat'){c.fillStyle='#17324d';const eyes=name==='fish'?[[.55,-.15]]:[[-.32,-.1],[.32,-.1]];
+        if(name==='frog'){eyes[0]=[-.42,-.48];eyes[1]=[.42,-.48]}
+        eyes.forEach(([x,y])=>{c.beginPath();c.arc(x*size,y*size,size*.09,0,7);c.fill()})}
+      if(name==='house'){c.fillStyle='#fff7ed';c.fillRect(-size*.22,size*.15,size*.44,size*.75);c.strokeRect(-size*.22,size*.15,size*.44,size*.75)}
+      if(name==='rocket'){c.fillStyle='#bae6fd';c.beginPath();c.arc(0,-size*.25,size*.24,0,7);c.fill();c.stroke();
+        c.fillStyle='#f97316';c.beginPath();c.moveTo(-size*.22,size*.78);c.lineTo(0,size*1.18);c.lineTo(size*.22,size*.78);c.closePath();c.fill()}
+      if(name==='ball'){c.beginPath();c.arc(0,0,size*.9,0,7);c.clip();c.strokeStyle='rgba(23,50,77,.5)';c.lineWidth=size*.08;
+        c.beginPath();c.moveTo(-size*.9,0);c.lineTo(size*.9,0);c.moveTo(0,-size*.9);c.lineTo(0,size*.9);c.stroke()}
+      if(name==='robot'){c.strokeStyle=color;c.lineWidth=size*.1;c.beginPath();c.moveTo(0,-size*.55);c.lineTo(0,-size*.95);c.stroke();
+        c.fillStyle='#dc2626';c.beginPath();c.arc(0,-size*1.02,size*.13,0,7);c.fill();
+        c.fillStyle='#17324d';[-.32,.32].forEach(x=>{c.beginPath();c.arc(x*size,-size*.12,size*.12,0,7);c.fill()});
+        c.fillRect(-size*.35,size*.32,size*.7,size*.14)}
+      if(name==='dice'){c.fillStyle='#17324d';[[-.42,-.42],[.42,-.42],[0,0],[-.42,.42],[.42,.42]].forEach(([x,y])=>{c.beginPath();c.arc(x*size,y*size,size*.13,0,7);c.fill()})}
+      if(name==='bird'){c.fillStyle='#17324d';c.beginPath();c.arc(size*.42,-size*.68,size*.08,0,7);c.fill()}
+      if(name==='butterfly'){c.fillStyle='#17324d';c.beginPath();c.ellipse(0,0,size*.13,size*.72,0,0,7);c.fill()}
+      c.restore();
+    }
+    SHAPES.forEach(s=>{const b=document.createElement('button');b.className='shapebtn'+(s===selShapeName?' sel':'');b.title='Stamp: '+s;b.setAttribute('aria-label','Stamp '+s);b.draggable=true;
+      const cv=document.createElement('canvas');cv.width=cv.height=72;cv.style.width=cv.style.height='38px';
+      const cc=cv.getContext('2d');cc.translate(36,36);drawShape(cc,s,26,'#0d9488');b.appendChild(cv);
+      b.onclick=()=>{selShapeName=s;selShape=s;[...$('shapeGrid').children].forEach(x=>x.classList.toggle('sel',x===b));setTool('stamp')};
+      b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify({kind:'shape',shape:s}));
+      $('shapeGrid').appendChild(b)});
+    $('shapeAsTurtleBtn').onclick=()=>{turtleGlyph=selShapeName;turtleShapeImg=null;turtle.visible=true;markDirty();setStatus('The turtle is now a '+selShapeName+'!');autosave()};
+    $('defaultTurtleBtn').onclick=()=>{turtleGlyph=null;turtleShapeImg=null;markDirty();setStatus('Back to the classic turtle.');autosave()};
+
+    /* Canvas doodling */
+    function canvasPos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)-width/2,y:height/2-(e.clientY-r.top),px:e.clientX-r.left,py:e.clientY-r.top}}
+    let drawing=null;
+    canvas.addEventListener('pointerdown',e=>{
+      const p=canvasPos(e);
+      if(tool==='brush'||tool==='eraser'){pushUndo();drawing={kind:'path',points:[{x:p.x,y:p.y}],color:tool==='eraser'?(bgSpec?'#ffffff':background):selColor,width:Number($('brushSize').value)*(tool==='eraser'?2:1),alpha:1,doodle:true};scene.push(drawing);canvas.setPointerCapture(e.pointerId);markDirty()}
+      else if(tool==='fill'){floodFill(p.px,p.py,selColor)}
+      else if(tool==='stamp'){pushUndo();scene.push({kind:'shape',shape:selShapeName,x:p.x,y:p.y,size:26,color:selColor,alpha:1});markDirty();autosave()}
+    });
+    canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=canvasPos(e),last=drawing.points[drawing.points.length-1];if(Math.hypot(p.x-last.x,p.y-last.y)>2){drawing.points.push({x:p.x,y:p.y});markDirty()}});
+    canvas.addEventListener('pointerup',()=>{if(drawing){if(drawing.color!==background)doodleStrokes.push(drawing);drawing=null;autosave();setStatus('Nice doodle! Undo is in the Toolbox if you want it back.')}});
+    canvas.addEventListener('dragover',e=>e.preventDefault());
+    canvas.addEventListener('drop',e=>{e.preventDefault();let d;try{d=JSON.parse(e.dataTransfer.getData('text/plain'))}catch(_){return}const p=canvasPos(e);
+      if(d.kind==='shape'){pushUndo();scene.push({kind:'shape',shape:d.shape,x:p.x,y:p.y,size:26,color:d.color||selColor,alpha:1});markDirty();autosave();return}
+      if(d.kind==='color'){pickColor(d.hex,d.name,false);
+        if(e.ctrlKey||e.metaKey){floodFill(p.px,p.py,d.hex)}
+        else if(Math.hypot(p.x-turtle.x,p.y-turtle.y)<34){finishStroke();turtle.color=d.hex;markDirty();setStatus('Pen color: '+d.name+'.')}
+        else{pushUndo();background=d.hex;bgSpec=null;markDirty();setStatus('Background: '+d.name+'. Ctrl-drag a color to flood-fill an area instead.');autosave()}
+      }});
+    function floodFill(px,py,hex){
+      pushUndo();hideTurtleFlag=true;hideGridFlag=true;render();
+      const w=canvas.width,h=canvas.height,img=ctx.getImageData(0,0,w,h),data=img.data;
+      const sxp=clamp(Math.round(px*dpr),0,w-1),syp=clamp(Math.round(py*dpr),0,h-1),si=(syp*w+sxp)*4;
+      const target=[data[si],data[si+1],data[si+2]];
+      const n=parseInt(hex.slice(1),16),fill=[n>>16&255,n>>8&255,n&255];
+      if(target.every((v,i)=>Math.abs(v-fill[i])<8)){hideTurtleFlag=hideGridFlag=false;markDirty();setStatus('That area is already that color.');return}
+      const tol=42,match=i=>Math.abs(data[i]-target[0])<tol&&Math.abs(data[i+1]-target[1])<tol&&Math.abs(data[i+2]-target[2])<tol;
+      const stack=[[sxp,syp]],seen=new Uint8Array(w*h);
+      while(stack.length){const [x,y]=stack.pop();if(x<0||y<0||x>=w||y>=h)continue;const idx=y*w+x;if(seen[idx])continue;seen[idx]=1;const i=idx*4;if(!match(i))continue;
+        data[i]=fill[0];data[i+1]=fill[1];data[i+2]=fill[2];data[i+3]=255;stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+      const off=document.createElement('canvas');off.width=w;off.height=h;off.getContext('2d').putImageData(img,0,0);
+      scene.push({kind:'image',src:off.toDataURL(),x:-width/2,y:height/2,w:width,h:height,alpha:1});
+      hideTurtleFlag=hideGridFlag=false;markDirty();autosave();setStatus('Filled! Undo in the Toolbox brings it back.');
+    }
+    $('doodleCodeBtn').onclick=()=>{
+      if(!doodleStrokes.length){setStatus('Draw with the brush first, then I will turn it into Logo code.',true);return}
+      let out='\n; --- code from your doodle ---\n';
+      for(const s of doodleStrokes){const pts=s.points.filter((_,i)=>i%3===0||i===s.points.length-1);if(pts.length<2)continue;
+        out+='SETPC "'+s.color+'\nSETWIDTH '+Math.round(s.width)+'\nPU SETXY ['+Math.round(pts[0].x)+' '+Math.round(pts[0].y)+'] PD\n';
+        for(let i=1;i<pts.length;i++)out+='SETXY ['+Math.round(pts[i].x)+' '+Math.round(pts[i].y)+']\n';}
+      code.value+=out;updateGutter();autosave();setStatus('Your doodle is now Logo code at the end of the program — press Run to redraw it!');
+      code.scrollTop=code.scrollHeight;
+    };
+
+    /* Listener REPL */
+    const lLog=$('listenerLog'),lInput=$('listenerInput');let lHistory=[],lHistIdx=-1;
+    function lPrint(text,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=text;lLog.appendChild(d);lLog.scrollTop=lLog.scrollHeight}
+    async function runListener(){
+      const src=lInput.value.trim();if(!src)return;
+      lHistory.unshift(src);lHistIdx=-1;lPrint('? '+src,'cmd');lInput.value='';
+      runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();const token=runToken;callDepth=0;stepCount=0;listenerEcho=true;
+      try{extractProcedures(code.value);const tokens=extractProcedures(src,true);
+        if(tokens.length)await executeTokens(tokens,globalEnv(),token);
+        finishStroke();markDirty();if(procedures.size&&/^TO\s/i.test(src))lPrint('Defined. Now try calling it!');
+      }catch(e){if(!(e instanceof StopSignal))lPrint(e.message||String(e),'err')}
+      listenerEcho=false;autosave();lInput.focus();
+    }
+    $('listenerRun').onclick=runListener;
+    lInput.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){e.preventDefault();runListener()}
+      else if(e.key==='ArrowUp'){e.preventDefault();if(lHistIdx<lHistory.length-1){lHistIdx++;lInput.value=lHistory[lHistIdx]}}
+      else if(e.key==='ArrowDown'){e.preventDefault();if(lHistIdx>0){lHistIdx--;lInput.value=lHistory[lHistIdx]}else{lHistIdx=-1;lInput.value=''}}
+    });
+    function togglePause(){paused=!paused;const label=paused?'Continue':'Pause';$('pauseBtn').textContent=label;$('listenerPause').textContent=label;$('pauseBtn').classList.toggle('on',paused);
+      
+      setStatus(paused?'Paused. Press Continue to keep going.':'Continuing…');markDirty()}
+    $('pauseBtn').onclick=togglePause;$('listenerPause').onclick=togglePause;
+    const stopAll=()=>{runToken++;paused=false;$('pauseBtn').textContent='Pause';$('listenerPause').textContent='Pause';if(tween){const r=tween.resolve;tween=null;r()}finishStroke();markDirty();setStatus('Stopped. You can change the program and try again.')};
+    $('listenerStop').onclick=stopAll;
+
+    /* Help — searchable command reference */
+    const HELP=[
+      ['FD 100','FORWARD — move ahead 100 steps'],['BK 50','BACK — move backwards'],['RT 90 / LT 90','RIGHT / LEFT — turn in degrees'],
+      ['PU / PD','PENUP / PENDOWN — lift or drop the pen'],['HT / ST','HIDETURTLE / SHOWTURTLE'],['HOME','Back to the center, facing up'],
+      ['CS','CLEARSCREEN — clear and go home'],['CLEAN','Clear the drawing, turtle stays put'],['SETXY [40 80]','Jump to a position (SETPOS works too)'],
+      ['SETX 40 / SETY 80','Move only sideways / only up-down'],['SETH 90','SETHEADING — face a direction (0=up, 90=right)'],
+      ['SETPC "RED','Set pen color by name, number, or [R G B]'],['SETBG "SKYBLUE','Set background color'],['SETWIDTH 5','Pen thickness (SETW too)'],
+      ['SETOPACITY 50','Make the pen see-through (0–100)'],['PENERASE / PENPAINT','Erase mode / back to painting'],['FILL','Flood-fill the closed shape at the turtle'],
+      ['ARC 180 60','Draw part of a circle'],['CIRCLE 50','Full circle around the turtle'],['DOT 20','A filled dot'],
+      ['STAMPOVAL 60 40','Stamp an oval (add "TRUE to fill)'],['STAMPRECT 60 40','Stamp a rectangle'],['STAMP','Stamp a copy of the turtle'],
+      ['TT [HELLO]','TURTLETEXT — write on the canvas (LABEL too)'],['REPEAT 4 [ FD 80 RT 90 ]','Do it again and again; REPCOUNT counts trips'],
+      ['IF :X > 50 [ SETPC "RED ]','Decide: run the list only if true'],['IFELSE :X > 50 [..] [..]','Choose between two lists'],
+      ['FOR [I 1 8] [ PRINT :I ]','Count from 1 to 8'],['FOREACH [RED BLUE] [ SETPC ? ]','Try each item; ? is the current one'],
+      ['WHILE [ :N > 0 ] [ ... ]','Keep going while true'],['TO SQUARE :SIZE ... END','Teach Logo a new command'],
+      ['OUTPUT :ANSWER','Hand a value back from a procedure (OP)'],['STOP','Leave a procedure early'],
+      ['MAKE "SIZE 80','Store a value; read it with :SIZE'],['LOCAL "X / LMAKE "X 5','Variables that live inside a procedure'],
+      ['PRINT / SHOW / TYPE','Show values in the output'],['SAY [HELLO VED]','The browser speaks it aloud'],['WAIT 250','Pause for milliseconds'],
+      ['RANDOM 100 / PICK [A B C]','Surprise numbers / surprise choices'],['FIRST / LAST / ITEM 2','Pick pieces out of words and lists'],
+      ['BUTFIRST / BUTLAST','All but the first / last piece'],['COUNT [A B C]','How many pieces?'],['LIST / SENTENCE / WORD','Build new lists and words'],
+      ['SUM / PRODUCT / QUOTIENT','Add, multiply, divide (or use + - * /)'],['MIN 3 7 / MAX 3 7','Smaller / larger of two'],
+      ['SQRT / POWER / ABS / ROUND','Square root, powers, and friends'],['SIN / COS / TAN / PI','Trig in degrees'],
+      ['AND / OR / NOT','Combine true/false answers'],['EMPTY? / MEMBER? / NUMBER?','Yes/no questions about data'],
+      ['POS / XCOR / YCOR / HEADING','Where is the turtle? Which way?'],['TOWARDS [40 80] / DISTANCE [40 80]','Aim at / measure to a point'],
+      ['GRIDON / GRIDOFF','Show or hide the grid'],['WRAP / FENCE / WINDOW','What happens at the canvas edge'],
+      ['SETSPEED 3','Turtle animation speed (0 = instant)'],['SETTURTLESIZE 2','Make the turtle bigger'],
+      ['DATE / TIME / MILLISECONDS','Clock reporters'],['COLORS','List of color names'],['CLEARTEXT','Clear the output area'],
+      ['RUN [ FD 50 ]','Run a list as commands'],['TEST / IFT / IFF','Test once, branch later']
+    ];
+    function renderHelp(q){const grid=$('helpGrid');grid.innerHTML='';const needle=(q||'').toLowerCase();
+      HELP.filter(([c,d])=>!needle||c.toLowerCase().includes(needle)||d.toLowerCase().includes(needle)).forEach(([c,d])=>{
+        const b=document.createElement('button');b.className='help-item';b.innerHTML='<code></code><span></span>';
+        b.querySelector('code').textContent=c;b.querySelector('span').textContent=d;
+        b.title='Insert into program';b.onclick=()=>{const a=code.selectionStart;code.setRangeText(c+'\n',a,code.selectionEnd,'end');updateGutter();autosave();code.focus();setStatus('Inserted '+c+' into your program.')};
+        grid.appendChild(b)});
+      if(!grid.children.length)grid.innerHTML='<p class="tiny">No commands match — try “fill”, “color”, or “repeat”.</p>'}
+    $('helpSearch').addEventListener('input',e=>renderHelp(e.target.value));renderHelp('');
+
+    /* Panels, views */
+    document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const p=$(b.dataset.toggle);p.classList.toggle('hidden-panel');if(!p.classList.contains('hidden-panel'))p.scrollIntoView({behavior:'smooth',block:'nearest'})});
+    document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>$(b.dataset.hide).classList.add('hidden-panel'));
+    document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));
+    const lessonCard=document.querySelector('.lesson'),codeCard=document.querySelector('.code-card');
+    $('viewSel').addEventListener('change',e=>{const v=e.target.value;
+      const show=(el,on)=>el&&el.classList.toggle('hidden-panel',!on);
+      show(lessonCard,v==='all'||v==='missions');show(codeCard,v!=='basic');
+      show($('toolboxPanel'),v==='all'||v==='toolbox');show($('listenerPanel'),v==='all'||v==='basic'||v==='edit');
+      show($('helpPanel'),v==='all');setStatus('View: '+e.target.selectedOptions[0].text+'.')});
+
+    /* Files: save/load .lgo, picture PNG */
+    function download(name,href){const a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+    $('saveBtn').onclick=()=>{const blob=new Blob([code.value],{type:'text/plain'});download('my-logo-program.lgo',URL.createObjectURL(blob));setStatus('Saved my-logo-program.lgo — Load brings it back anytime.')};
+    $('loadBtn').onclick=()=>$('fileInput').click();
+    $('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{pushUndo();code.value=t;updateGutter();autosave();setStatus('Loaded '+f.name+' — press Run!')});e.target.value=''});
+    function cleanCanvasURL(){hideTurtleFlag=true;hideGridFlag=true;render();const url=canvas.toDataURL('image/png');hideTurtleFlag=hideGridFlag=false;markDirty();return url}
+    $('pngBtn').onclick=()=>{download('my-drawing.png',cleanCanvasURL());setStatus('Saved my-drawing.png.')};
+
+    /* Print-to-fit US Letter */
+    let printOrient='portrait';
+    function sceneBounds(){let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9,found=false;
+      const eat=(x,y)=>{found=true;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)};
+      for(const o of scene){if(o.points)o.points.forEach(p=>eat(p.x,p.y));
+        if(o.kind==='dot')eat(o.x,o.y);if(o.kind==='text'||o.kind==='shape')eat(o.x,o.y);
+        if(o.kind==='oval'||o.kind==='rect'){eat(o.x,o.y);eat(o.x+o.w,o.y+o.h)}}
+      if(!found)return null;const pad=24;return{minX:minX-pad,minY:minY-pad,maxX:maxX+pad,maxY:maxY+pad}}
+    function makePrintImage(){
+      const name=$('printName').value.trim();
+      const W=printOrient==='portrait'?1275:1650,H=printOrient==='portrait'?1650:1275;
+      const off=document.createElement('canvas');off.width=W;off.height=H;const c=off.getContext('2d');
+      c.fillStyle='#ffffff';c.fillRect(0,0,W,H);
+      const top=name?150:70,margin=70;
+      if(name){c.fillStyle='#17324d';c.font='700 54px system-ui, sans-serif';c.textAlign='center';c.fillText(name,W/2,100)}
+      hideTurtleFlag=true;hideGridFlag=true;render();
+      const b=sceneBounds();
+      let sxp=0,syp=0,sw=canvas.width,sh=canvas.height;
+      if(b){sxp=clamp((b.minX+width/2)*dpr,0,canvas.width);syp=clamp((height/2-b.maxY)*dpr,0,canvas.height);
+        sw=clamp((b.maxX-b.minX)*dpr,10,canvas.width-sxp);sh=clamp((b.maxY-b.minY)*dpr,10,canvas.height-syp)}
+      const availW=W-margin*2,availH=H-top-margin,scale=Math.min(availW/sw,availH/sh);
+      const dw=sw*scale,dh=sh*scale;
+      c.drawImage(canvas,sxp,syp,sw,sh,(W-dw)/2,top+(availH-dh)/2,dw,dh);
+      hideTurtleFlag=hideGridFlag=false;markDirty();
+      return off.toDataURL('image/png');
+    }
+    function refreshPrint(){$('printPreview').src=makePrintImage()}
+    $('printBtn').onclick=()=>{$('printModal').classList.add('open');refreshPrint()};
+    $('printName').addEventListener('input',refreshPrint);
+    $('orientSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;printOrient=b.dataset.o;[...$('orientSeg').children].forEach(x=>x.classList.toggle('on',x===b));refreshPrint()});
+    $('downloadPrint').onclick=()=>download('my-drawing-letter.png',makePrintImage());
+    $('doPrint').onclick=()=>{download('my-drawing-letter.png',makePrintImage());
+      setStatus('Downloaded a Letter-fitted page — open it and print, or press Ctrl/Cmd+P on the public page.')};
+
+    /* Shape Editor lite */
+    const sCan=$('shapeCanvas'),sCtx=sCan.getContext('2d');let sDrawing=false,sErase=false;
+    $('shapeBtn').onclick=()=>$('shapeModal').classList.add('open');
+    function sPos(e){const r=sCan.getBoundingClientRect();return{x:(e.clientX-r.left)*sCan.width/r.width,y:(e.clientY-r.top)*sCan.height/r.height}}
+    sCan.addEventListener('pointerdown',e=>{sDrawing=true;sCan.setPointerCapture(e.pointerId);const p=sPos(e);sCtx.beginPath();sCtx.moveTo(p.x,p.y);sStroke(p)});
+    sCan.addEventListener('pointermove',e=>{if(sDrawing)sStroke(sPos(e))});
+    sCan.addEventListener('pointerup',()=>sDrawing=false);
+    function sStroke(p){sCtx.globalCompositeOperation=sErase?'destination-out':'source-over';sCtx.strokeStyle=$('shapeColor').value;
+      sCtx.lineWidth=Number($('shapeBrush').value);sCtx.lineCap='round';sCtx.lineTo(p.x,p.y);sCtx.stroke();sCtx.beginPath();sCtx.moveTo(p.x,p.y)}
+    $('shapeErase').onclick=()=>{sErase=!sErase;$('shapeErase').classList.toggle('on',sErase)};
+    $('shapeClear').onclick=()=>sCtx.clearRect(0,0,sCan.width,sCan.height);
+    function useShapeImage(src){const img=new Image();img.onload=()=>{turtleShapeImg=img;turtleGlyph=null;turtle.visible=true;markDirty();setStatus('Your custom turtle is ready — run some code and watch it go!');autosave()};img.src=src}
+    $('shapeUse').onclick=()=>{useShapeImage(sCan.toDataURL());$('shapeModal').classList.remove('open')};
+    $('shapeLoad').onclick=()=>$('shapeFileInput').click();
+    $('shapeFileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>useShapeImage(r.result);r.readAsDataURL(f);e.target.value=''});
+    $('shapeDefault').onclick=()=>{turtleShapeImg=null;turtleGlyph=null;markDirty();autosave()};
+
+    /* Editor Find + error line highlight */
+    const findBar=document.createElement('div');findBar.className='findbar';
+    findBar.innerHTML='<input id="findInput" placeholder="Find in program…" aria-label="Find"><input id="replaceInput" placeholder="Replace with…" aria-label="Replace"><button class="tbtn" id="findNext">Find next</button><button class="tbtn" id="replaceBtn">Replace</button><button class="tbtn" id="findClose"></button>';
+    codeCard.insertBefore(findBar,codeCard.querySelector('.editor-shell'));
+    function openFind(){findBar.classList.add('open');$('findInput').focus();$('findInput').select()}
+    code.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();openFind()}});
+    function findNext(){const q=$('findInput').value;if(!q)return;const from=code.selectionEnd;let i=code.value.toLowerCase().indexOf(q.toLowerCase(),from);
+      if(i<0)i=code.value.toLowerCase().indexOf(q.toLowerCase());if(i<0){setStatus('“'+q+'” is not in the program.',true);return}
+      code.focus();code.setSelectionRange(i,i+q.length)}
+    $('findNext').onclick=findNext;
+    $('findInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findNext()}});
+    $('replaceBtn').onclick=()=>{const q=$('findInput').value;if(!q)return;const sel=code.value.slice(code.selectionStart,code.selectionEnd);
+      if(sel.toLowerCase()===q.toLowerCase()){code.setRangeText($('replaceInput').value,code.selectionStart,code.selectionEnd,'end');updateGutter();autosave()}findNext()};
+    $('findClose').onclick=()=>findBar.classList.remove('open');
+    function highlightErrorLine(msg){
+      const m=String(msg).match(/“([^”]+)”/)||String(msg).match(/Procedure (\w+)/)||String(msg).match(/value of (\w+)/);
+      if(!m)return;const needle=m[1].toUpperCase();const lines=code.value.split('\n');let pos=0;
+      for(const line of lines){if(line.toUpperCase().includes(needle)){code.focus();code.setSelectionRange(pos,pos+line.length);
+        code.scrollTop=Math.max(0,(code.value.slice(0,pos).split('\n').length-3)*27);return}pos+=line.length+1}
+    }
+
+    /* Autosave + restore (this browser only) */
+    let saveTimer=null;
+    function autosave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{
+      localStorage.setItem('logo-studio-autosave',JSON.stringify({code:code.value,lessonIndex,scene,background,bgSpec,
+        turtle:{x:turtle.x,y:turtle.y,heading:turtle.heading,color:turtle.color,width:turtle.width,visible:turtle.visible},
+        turtleGlyph,printName:$('printName').value,savedAt:Date.now()}))}catch(e){}},350)}
+    code.addEventListener('input',autosave);
+    function restoreAutosave(){try{const raw=localStorage.getItem('logo-studio-autosave');if(!raw)return false;
+      const o=JSON.parse(raw);if(!o||typeof o.code!=='string')return false;
+      showLesson(clamp(o.lessonIndex||0,0,lessons.length-1));
+      code.value=o.code;updateGutter();scene=o.scene||[];background=o.background||'#fffaf0';bgSpec=o.bgSpec||null;
+      if(o.turtle)Object.assign(turtle,o.turtle);turtleGlyph=o.turtleGlyph||null;
+      if(o.printName)$('printName').value=o.printName;
+      finishStroke();markDirty();setStatus('Welcome back — your last program and drawing were restored from autosave.');
+      return true}catch(e){return false}}
+
+    /* Toolbox categories (16) with original code-drawn sprites */
+    const CATALOG={
+      'Shapes':[...SHAPES.map(n=>[n,n,'#0d9488']),
+        ...[3,4,5,6,7,8,9,10,11,12].map(n=>[n+'-gon','poly'+n,'#2563eb']),
+        ...[4,5,6,7,8,9,10,12].map(n=>[n+'-point star','star'+n,'#eab308']),
+        ...[6,8,10,12,16].map(n=>[n+'-ray burst','burst'+n,'#f97316']),
+        ...[['arrow up','arrow2'],['arrow right','arrow3'],['arrow down','arrow0'],['arrow left','arrow1']].map(([l,n])=>[l,n,'#16a34a']),
+        ...[['bird','bird','#38bdf8'],['music note','note','#17324d'],['ring','ring','#a855f7'],['dice','dice','#f8fafc'],['robot','robot','#94a3b8'],
+            ['circle','ball','#dc2626'],['oval','balloon','#ec4899'],['diamond','gem','#22d3ee'],['crescent','moon','#334155'],['flame','leaf','#f97316'],
+            ['drop','balloon','#38bdf8'],['cloud','flower','#e2e8f0'],['snowflake','burst6','#7dd3fc'],['sun rays','sun','#eab308'],['rainbow arc','moon','#a855f7']]],
+      'Animals':[['cat','cat','#f97316'],['dog','cat','#92400e'],['frog','frog','#22c55e'],['turtle','turtle','#16a34a'],['butterfly','butterfly','#a855f7'],['fish','fish','#38bdf8'],['owl','bird','#92400e'],['rabbit','cat','#e5e7eb'],['fox','cat','#ea580c'],['bear','cat','#78350f'],['panda','cat','#111827'],['pig','cat','#f9a8d4'],['horse','cat','#b45309'],['mouse','cat','#9ca3af'],['snake','leaf','#65a30d'],['snail','moon','#f59e0b'],['bee','ball','#facc15'],['ladybug','ball','#dc2626'],['penguin','bird','#1f2937'],['koala','cat','#6b7280']],
+      'Birds':[['owl','bird','#92400e'],['penguin','bird','#1f2937'],['parrot','bird','#22c55e'],['duck','bird','#facc15'],['flamingo','bird','#ec4899'],['eagle','bird','#78350f'],['robin','bird','#dc2626'],['bluebird','bird','#2563eb']],
+      'Cards':[['heart','heart','#dc2626'],['diamond','gem','#dc2626'],['spade','leaf','#111827'],['club','flower','#111827'],['star card','star','#eab308'],['crown card','crown','#eab308']],
+      'Dice':[1,2,3,4,5,6].map(n=>['dice '+n,'dice','#f8fafc']),
+      'Juggling':[['ball','ball','#dc2626'],['ball','ball','#2563eb'],['ball','ball','#eab308'],['pin','bell','#f97316'],['ring','ring','#a855f7'],['club','bell','#16a34a']],
+      'Music':[['note','note','#17324d'],['note','note','#a855f7'],['drum','ball','#dc2626'],['bell','bell','#eab308'],['guitar','leaf','#b45309'],['trumpet','bell','#f59e0b']],
+      'Other':[['star','star','#eab308'],['heart','heart','#ec4899'],['balloon','balloon','#38bdf8'],['crown','crown','#eab308'],['gem','gem','#22d3ee'],['bell','bell','#f59e0b'],['anchor','anchor','#64748b'],['ice cream','icecream','#f9a8d4'],['apple','apple','#dc2626'],['key','ring','#eab308'],['gift','house','#a855f7'],['flag','leaf','#dc2626'],['magnet','moon','#dc2626'],['clock','ball','#f8fafc'],['umbrella','moon','#38bdf8'],['kite','gem','#f97316']],
+      'Plants':[['tree','tree','#16a34a'],['pine','tree','#166534'],['flower','flower','#ec4899'],['tulip','flower','#dc2626'],['sunflower','flower','#eab308'],['leaf','leaf','#22c55e'],['cactus','tree','#15803d'],['mushroom','moon','#dc2626'],['apple tree','tree','#65a30d'],['palm','tree','#059669']],
+      'Robots':[['robot','robot','#94a3b8'],['robot','robot','#38bdf8'],['robot','robot','#f97316'],['rocket bot','rocket','#a855f7'],['gear','sun','#64748b'],['antenna','note','#17324d']],
+      'Sealife':[['fish','fish','#38bdf8'],['goldfish','fish','#f97316'],['octopus','frog','#a855f7'],['crab','frog','#dc2626'],['whale','fish','#2563eb'],['shark','fish','#64748b'],['seahorse','leaf','#eab308'],['starfish','star','#fb923c'],['shell','moon','#f9a8d4'],['turtle','turtle','#16a34a']],
+      'Vehicles':[['car','car','#dc2626'],['bus','car','#eab308'],['truck','car','#2563eb'],['plane','plane','#38bdf8'],['rocket','rocket','#a855f7'],['boat','anchor','#0ea5e9'],['train','car','#16a34a'],['bike','ring','#17324d']],
+      'Controls':[['button','ball','#0c8f73'],['slider','ring','#2563eb'],['checkbox','gem','#f8fafc'],['star button','star','#eab308'],['heart button','heart','#ec4899'],['bell button','bell','#f59e0b'],['play','gem','#16a34a'],['pause','gem','#64748b'],['home','house','#0d9488'],['sun','sun','#eab308'],['moon','moon','#334155'],['flag','leaf','#dc2626']]
+    };
+    const catSel=$('catSel');
+    ['Colors','Backgrounds','Tiled Backgrounds',...Object.keys(CATALOG)].forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;catSel.appendChild(o)});
+    catSel.value='Shapes';
+    function renderCategory(){
+      const cat=catSel.value,grid=$('shapeGrid');
+      $('catInfo').textContent=cat==='Colors'?'154 swatches above — drag to turtle (pen) or canvas (background).':
+        cat.includes('Background')?'Background choices above — click to set the scene.':
+        (CATALOG[cat]?CATALOG[cat].length+' sprites — click one, then click the canvas to stamp. Drag works too.':'');
+      [...$('bgGrid').children].forEach(el=>{el.style.display=(cat==='Tiled Backgrounds'&&el.dataset.tile!=='1')||(cat==='Backgrounds'&&el.dataset.tile==='1')?'none':''});
+      if(!CATALOG[cat]){grid.innerHTML='';return}
+      grid.innerHTML='';
+      CATALOG[cat].forEach(([label,shape,color])=>{
+        const b=document.createElement('button');b.className='shapebtn';b.title='Stamp: '+label;b.setAttribute('aria-label','Stamp '+label);b.draggable=true;
+        const cv=document.createElement('canvas');cv.width=cv.height=72;cv.style.width=cv.style.height='38px';
+        const cc=cv.getContext('2d');cc.translate(36,36);drawShape(cc,shape,26,color);b.appendChild(cv);
+        b.onclick=()=>{selShapeName=shape;selShape=label;selColor=color;$('selSwatch').style.background=color;
+          [...grid.children].forEach(x=>x.classList.toggle('sel',x===b));setTool('stamp')};
+        b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify({kind:'shape',shape,color}));
+        grid.appendChild(b)});
+    }
+    catSel.addEventListener('change',renderCategory);renderCategory();
+    /* drop with sprite color */
+    const _origDrop=null;
+    /* Panel header controls: ? collapse maximize close */
+    function addPanelControls(panel,head,title){
+      if(!panel||!head||head.dataset.ctl)return;head.dataset.ctl='1';
+      const mk=(label,tip,fn)=>{const b=document.createElement('button');b.className='pctl';b.textContent=label;b.title=tip;b.setAttribute('aria-label',tip+' '+title);b.onclick=fn;head.appendChild(b);return b};
+      mk('?','About this panel',()=>{setStatus(title+': '+(panel.querySelector('.tiny')?.textContent||''));$('helpPanel').classList.remove('hidden-panel')});
+      mk('▾','Collapse or expand',()=>panel.classList.toggle('collapsed'));
+      mk('⛶','Maximize or restore',()=>panel.classList.toggle('maxed'));
+      mk('✕','Close panel',()=>panel.classList.add('hidden-panel'));
+    }
+    document.querySelectorAll('.panel').forEach(p=>addPanelControls(p,p.querySelector('.panel-head'),p.querySelector('h2')?.textContent||'Panel'));
+    const stageCard=document.querySelector('.stage-card');
+    const stageHead=document.createElement('div');stageHead.className='stage-head';
+    stageHead.innerHTML='<strong>Graphics</strong><span class="tiny">Turtle canvas — doodle tools live in the Toolbox</span>';
+    stageCard.insertBefore(stageHead,stageCard.firstChild);
+    addPanelControls(stageCard,stageHead,'Graphics');
+    addPanelControls(codeCard,codeCard.querySelector('.code-head'),'Editor');
+    /* Toolbox floats like a palette */
+    document.querySelectorAll('[data-toggle="toolboxPanel"]').forEach(b=>b.addEventListener('click',()=>$('toolboxPanel').classList.toggle('floating')));
+    /* Toolbar wiring */
+    $('tbEditor').onclick=()=>{codeCard.classList.remove('hidden-panel');code.focus();codeCard.scrollIntoView({behavior:'smooth',block:'nearest'})};$('tbUndo').onclick=doUndo;$('tbRedo').onclick=doRedo;$('tbStop').onclick=stopAll;
+    $('editorSave').onclick=()=>$('saveBtn').click();
+    $('btBtn').onclick=async()=>{
+      if(!navigator.bluetooth){setStatus('Bluetooth robots (Bee-Bot / Blue-Bot style) need Chrome with Web Bluetooth — this browser does not offer it. Robot control is Tier 3; everything else works right here.',true);return}
+      try{setStatus('Looking for a Bluetooth robot…');const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
+        setStatus('Found “'+(dev.name||'device')+'”. Robot driving commands arrive in Tier 3 — for now the turtle on screen is yours to command.')}
+      catch(e){setStatus('No Bluetooth device chosen — that is fine, the on-screen turtle is ready.')}};
+    $('quitBtn').onclick=()=>{autosave();setStatus('Saved! Your program and drawing are autosaved in this browser — close the tab whenever you like, they will be here when you return. Bye for now!')};
+    /* Views incl. 2x2 studio default */
+    function applyView(v){
+      const show=(el,on)=>el&&el.classList.toggle('hidden-panel',!on);
+      show(lessonCard,v==='missions'||v==='everything');
+      show(codeCard,v!=='basic');
+      show($('toolboxPanel'),v==='toolbox'||v==='everything');
+      show($('listenerPanel'),v!=='missions'&&v!=='toolbox');
+      show($('helpPanel'),v==='all'||v==='everything');
+      if(v==='toolbox')$('toolboxPanel').classList.add('floating');else $('toolboxPanel').classList.remove('floating');
+      resizeCanvas();markDirty();
+    }
+    $('viewSel').addEventListener('change',e=>{applyView(e.target.value);setStatus('View: '+e.target.selectedOptions[0].text+'.')});
+    applyView('all');
+
+    pickColor(selColor,selColorName,false);window.__t1ready=true;
+
+    new ResizeObserver(()=>resizeCanvas()).observe(canvas);resizeCanvas();if(!restoreAutosave())showLesson(0);
   try{if(location.hash==='#windmill'){var wi=lessons.findIndex(function(l){return /windmill/i.test(l.title)});if(wi>0)showLesson(wi);}}catch(e){}
   })();
   </script>
