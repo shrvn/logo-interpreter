@@ -113,66 +113,265 @@
     }
     @media(max-width:390px){.app{padding-inline:10px}.actions{grid-template-columns:1fr 1fr}.run{grid-column:span 2}.stage-label{top:10px;left:10px}.commands{grid-template-columns:1fr}.example{grid-column:span 1}}
     @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+    /* ===== Terrapin-style studio shell (own icons/branding) ===== */
+    :root{--ink:#1d2b36;--muted:#5d6f7c;--line:#b9c6cf;--head:#e7edf1;--head2:#dbe5ec;--blue:#1769c2;--blue-dark:#0f4f94;--red:#d63a2f;--editor-font:15px}
+    html,body{height:100%}
+    body{overflow:hidden;background:#cbd6de;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+    .app{width:100%;height:100dvh;margin:0;padding:0;display:flex;flex-direction:column}
+    .intro{display:none}
+    .menubar{flex:0 0 34px;display:flex;align-items:stretch;gap:2px;background:#f4f7f9;border-bottom:1px solid #aebfca;padding:0 8px;position:relative;z-index:80}
+    .brandmark{display:flex;align-items:center;gap:7px;font-weight:800;color:#075b4b;padding-right:10px;white-space:nowrap}
+    .brandmark svg{width:22px;height:22px}
+    .menu{position:relative;display:flex}
+    .menu-btn{border:0;background:transparent;padding:0 12px;font-weight:600;color:var(--ink);cursor:pointer}
+    .menu-btn:hover,.menu.open .menu-btn{background:#d7e6f2}
+    .menu-list{display:none;position:absolute;top:34px;left:0;min-width:292px;background:#fff;border:1px solid #9fb2bf;box-shadow:0 14px 34px rgba(20,40,55,.28);padding:5px;z-index:90}
+    .menu.open .menu-list{display:block}
+    .menu-list button{display:flex;width:100%;align-items:center;gap:18px;border:0;background:transparent;text-align:left;padding:7px 9px;cursor:pointer;color:var(--ink);border-radius:3px;white-space:nowrap}
+    .menu-list button:hover,.menu-list button:focus{background:#dcecf8;outline:none}
+    .menu-list .mi-label{flex:1}.menu-list .mi-key{color:#667986;font-size:.86em}
+    .menu-list .mi-check{width:16px;color:var(--blue);font-weight:900}
+    .menu-sep{height:1px;background:#d5dfe6;margin:5px 4px}
+    .menubar .spacer{flex:1}.save-state{display:flex;align-items:center;color:var(--muted);font-size:.86rem;white-space:nowrap}
+    .iconbar{flex:0 0 48px;display:flex;align-items:center;gap:3px;background:#eef3f6;border-bottom:1px solid #aebfca;padding:4px 8px;position:relative;z-index:70}
+    .iconbar.hidden-bar{display:none}
+    .icon-btn{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid transparent;background:transparent;border-radius:5px;cursor:pointer;color:#28475d;padding:5px}
+    .icon-btn svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .icon-btn:hover{background:#fff;border-color:#b7c8d3}
+    .icon-btn.on{background:#cfe5f7;border-color:#7fb0d8;color:#0f4f94}
+    .icon-sep{width:1px;height:30px;background:#bccbd5;margin:0 4px;flex:0 0 1px}
+    .iconbar .spacer{flex:1}
+    .workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);grid-template-rows:minmax(0,1.42fr) minmax(0,1fr);grid-auto-flow:dense;gap:6px;padding:6px;align-items:stretch}
+    .side{display:contents}
+    .card{background:#fff;border:1px solid #9fb2bf;border-radius:5px;box-shadow:0 1px 4px rgba(25,45,60,.16);min-width:0;min-height:0}
+    .stage-card{order:1;padding:0;display:flex;flex-direction:column;overflow:hidden;contain:none}
+    .code-card{order:2;display:flex;flex-direction:column;overflow:hidden}
+    #listenerPanel{order:3}#helpPanel{order:4}.lesson{order:5}.cheat{order:6}
+    .panel{grid-column:auto;padding:0;resize:none;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+    .panel-head,.code-head,.stage-head{flex:0 0 34px;display:flex;align-items:center;gap:5px;background:linear-gradient(var(--head),var(--head2));border-bottom:1px solid var(--line);padding:2px 5px 2px 10px;margin:0;flex-wrap:nowrap}
+    .panel-head h2,.code-head strong,.stage-head strong{flex:1;font-size:.98rem;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .panel-head .tiny,.stage-head .tiny{display:none}
+    .pctl{width:28px;height:28px;flex:0 0 28px;border:1px solid transparent;background:transparent;border-radius:4px;color:#405a6b;font-weight:800;cursor:pointer;padding:0}
+    .pctl:hover{background:#fff;border-color:#b7c8d3}
+    .head-btn{height:27px;border:1px solid #a9bcc9;background:#f7fafc;border-radius:4px;padding:0 10px;font-weight:700;cursor:pointer;color:#28475d}
+    .head-btn:hover{background:#fff}.head-btn.on{background:#ffe1a8}
+    .panel-focus{outline:2px solid #5b9bd5;outline-offset:-2px}
+    .collapsed>*:not(.panel-head):not(.code-head):not(.stage-head){display:none!important}
+    .maxed{position:fixed!important;inset:88px 6px 6px 6px!important;z-index:65!important;width:auto!important;height:auto!important;grid-column:auto!important}
+    body[data-view="edit"] .code-card{grid-row:span 2}
+    body[data-view="basic"] .workspace{grid-template-rows:minmax(0,1fr)}
+    body[data-view="toolbox"] .stage-card{grid-row:span 2}
+    body[data-view="everything"]{overflow:auto}
+    body[data-view="everything"] .app{height:auto;min-height:100dvh}
+    body[data-view="everything"] .workspace{grid-template-rows:repeat(3,minmax(340px,54vh))}
+    .stage-wrap{flex:1;min-height:0;border-radius:0;background:#fffaf0;contain:none}
+    #stage{position:absolute;inset:0;width:100%;height:100%}
+    .stage-label{display:none}
+    .widget-layer{position:absolute;inset:0;pointer-events:none;z-index:5}
+    .logo-widget{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);font:700 .9rem "Segoe UI",system-ui,sans-serif}
+    button.logo-widget{border:1px solid #7c97a9;background:#f2f8fc;border-radius:6px;padding:8px 13px;box-shadow:0 2px 7px rgba(20,40,55,.22);cursor:pointer}
+    label.logo-widget{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid #a9bcc9;border-radius:6px;padding:6px 9px}
+    .editor-shell{flex:1;min-height:0;height:auto;background:#fff;display:flex;overflow:hidden;position:relative}
+    .gutter{flex:0 0 46px;padding:10px 9px 10px 0;background:#eef3f6;color:#718695;border-right:1px solid #d3dee5;font:400 var(--editor-font)/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .editor-wrap{position:relative;flex:1;min-width:0;overflow:hidden;background:#fff}
+    #currentLine{position:absolute;left:0;right:0;height:calc(var(--editor-font)*1.55);background:#fff3bf;pointer-events:none}
+    #codeHighlight{position:absolute;inset:0;margin:0;padding:10px 12px;overflow:hidden;white-space:pre;font:400 var(--editor-font)/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#17242e;pointer-events:none;tab-size:2}
+    #code{position:absolute;inset:0;width:100%;height:100%;padding:10px 12px;background:transparent;color:transparent;caret-color:#111;font:400 var(--editor-font)/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto}
+    #code::selection{background:rgba(70,145,220,.35)}
+    #code:focus{box-shadow:inset 0 0 0 2px #8fc1e9}
+    .tok-kw{color:#0757a8;font-weight:700}.tok-cmd{color:#6d28a8;font-weight:700}.tok-num{color:#b45309}.tok-str{color:#087f5b}.tok-var{color:#c2187a}.tok-com{color:#7a8a95;font-style:italic}.tok-br{color:#526b7d;font-weight:700}
+    .findbar{flex:0 0 auto;background:#f2f6f8;border-bottom:1px solid var(--line)}
+    .editor-foot{flex:0 0 auto;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);background:#f4f7f9;padding:6px 8px;min-height:46px}
+    .editor-foot .status{flex:1;margin:0;padding:4px 6px;background:transparent;color:#405a6b;font-weight:600;font-size:.9rem;min-height:0;max-height:38px;overflow:auto}
+    .editor-foot .status.error{color:#a63b27;background:transparent}
+    .editor-foot .btn{min-height:34px;border-radius:5px;padding:6px 18px;font-weight:700}
+    #clear{background:var(--red);color:#fff}#clear:hover{background:#b92d24}
+    #editorSave{background:#e8eef2;color:var(--ink);border:1px solid #a9bcc9}
+    #run{background:var(--blue);color:#fff}#run:hover{background:var(--blue-dark)}
+    .output-wrap{display:none}
+    .listener-body{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+    .listener-log{flex:1;min-height:0;height:auto;background:#fff;color:#17242e;border-radius:0;padding:9px 12px;font:400 .96rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .listener-log .err{color:#b42318}.listener-log .cmd{color:#17242e;font-weight:700}.listener-log .note{color:#0757a8}
+    .listener-row{flex:0 0 42px;display:flex;align-items:center;gap:7px;margin:0;border-top:1px solid var(--line);padding:5px 8px;background:#f8fafb}
+    .listener-prompt{font:700 1.05rem ui-monospace,Consolas,monospace;color:#405a6b}
+    .listener-row input{flex:1;border:1px solid #b7c8d3;border-radius:4px;padding:7px 9px;font:400 1rem ui-monospace,Consolas,monospace}
+    .listener-row .btn{min-height:31px;border-radius:4px;padding:4px 13px;background:var(--blue);color:#fff}
+    .help-tools{flex:0 0 auto;display:flex;gap:5px;align-items:center;padding:7px 8px 5px;background:#f8fafb}
+    .help-tools .tbtn{border-radius:4px;padding:6px 10px;background:#eef3f6}
+    .help-tools .tbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .help-search{width:auto;flex:1;border:1px solid #b7c8d3;border-radius:4px;padding:7px 9px;font-weight:400}
+    .help-grid{flex:1;min-height:0;max-height:none;overflow:auto;display:block;margin:0;padding:5px 8px 10px}
+    .help-item{display:flex;gap:14px;width:100%;border:0;border-bottom:1px solid #e3ebf0;border-radius:0;padding:7px 6px;align-items:baseline}
+    .help-item:hover{background:#eef6fd}.help-item code{flex:0 0 min(42%,230px);color:#0757a8;margin:0;overflow-wrap:anywhere}
+    .help-home{padding:8px 6px;color:#405a6b;line-height:1.5}.help-home h3{margin:4px 0 8px;color:var(--ink)}
+    .help-cats{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+    #toolboxPanel.floating,#blocksPanel.floating{position:fixed;right:8px;top:88px;width:min(570px,calc(100vw - 16px));max-height:calc(100dvh - 98px);z-index:66;box-shadow:0 18px 48px rgba(20,40,55,.34);background:#fff}
+    #blocksPanel{left:auto}
+    .toolbox-body,.blocks-body{overflow:auto;padding:8px 10px 12px;min-height:0}
+    .toolbox-cat{display:flex;align-items:center;gap:8px;margin:0 0 7px}
+    .toolbox-cat select{flex:1;border:1px solid #9fb2bf;border-radius:4px;padding:7px 9px;font-weight:700;background:#fff;color:var(--ink)}
+    .tbtn{border-radius:5px;background:#eef3f6;padding:7px 10px}
+    .seg{border-radius:5px}.seg button{padding:7px 10px}.seg button.on{background:var(--blue)}
+    .swatches{grid-template-columns:repeat(auto-fill,minmax(27px,1fr));gap:4px}
+    .sw{height:27px;border-radius:3px;border-width:1px}
+    .bgbtn{border-radius:5px}.shapebtn{border-radius:5px}
+    .lesson{padding:0;overflow:auto;display:flex;flex-direction:column}
+    .lesson-inner{padding:14px 16px;overflow:auto}
+    .cheat{overflow:auto;border-radius:5px;grid-column:auto;margin:0}.cheat summary{padding:12px 15px;font-size:1rem}
+    .modal{z-index:100;background:rgba(25,45,60,.48)}
+    .modal-box{border-radius:8px;max-width:620px;padding:18px}
+    .modal-box select{width:100%;border:1px solid #b7c8d3;border-radius:5px;padding:9px;margin:6px 0 12px;background:#fff;color:var(--ink)}
+    .choice-list{display:grid;gap:8px;margin:12px 0}
+    .choice-list button{text-align:left;border:1px solid #b7c8d3;background:#f7fafc;border-radius:6px;padding:11px 13px;cursor:pointer;color:var(--ink)}
+    .choice-list button:hover{background:#e7f1fa}.choice-list strong{display:block}.choice-list span{color:var(--muted);font-size:.9rem}
+    .hotkey-table{width:100%;border-collapse:collapse;font-size:.94rem}
+    .hotkey-table td{border-bottom:1px solid #e0e9ef;padding:7px 6px}.hotkey-table td:last-child{text-align:right;color:#405a6b;white-space:nowrap}
+    .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #e0e9ef}
+    .block-tabs{display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap}
+    .block-palette{display:flex;flex-wrap:wrap;gap:8px}
+    .logo-block{border:0;border-radius:7px;color:#fff;font-weight:800;padding:10px 13px;cursor:grab;box-shadow:inset 0 -3px rgba(0,0,0,.18)}
+    .logo-block:active{cursor:grabbing}
+    @media(max-width:820px){
+      body{overflow:auto}.app{height:auto;min-height:100dvh}
+      .menubar{flex-basis:auto;flex-wrap:wrap;padding:3px 5px}.menu-btn{padding:7px 9px}.menu-list{top:100%;min-width:min(292px,92vw)}
+      .menu:nth-last-child(-n+3) .menu-list{left:auto;right:0}.save-state{display:none}
+      .iconbar{flex-basis:auto;flex-wrap:wrap;height:auto}
+      .workspace{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:auto;padding:5px;gap:5px}
+      .stage-card{min-height:62vw}.code-card{min-height:430px}#listenerPanel{min-height:300px}#helpPanel{min-height:360px}.lesson{min-height:300px}
+      body[data-view="edit"] .code-card,body[data-view="toolbox"] .stage-card{grid-row:auto}
+      .maxed{inset:8px!important}
+      #toolboxPanel.floating,#blocksPanel.floating{top:8px;max-height:calc(100dvh - 16px)}
+      .help-tools{flex-wrap:wrap}.help-search{flex:1 1 100%;order:6;min-width:0}
+      .help-item{display:block}.help-item code{display:block;margin-bottom:2px}
+      .editor-foot{flex-wrap:wrap}.editor-foot .status{flex-basis:100%}
+    }
   </style>
 </head>
 <body>
   <main class="app">
-    <section class="intro">
-      <h1>Tell the turtle<br>where to go.</h1>
-      <p>Write real Logo programs with procedures, variables, lists, math, color, and control structures. Press <strong>Run</strong> to bring each idea to life — or doodle in the Toolbox, chat with the Listener, and print your art fitted to the page.</p>
-    </section>
+    <nav class="menubar" aria-label="Main menu">
+      <span class="brandmark" aria-label="Logo Studio"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="18" rx="10" ry="8" fill="#159947"/><circle cx="16" cy="7" r="4.5" fill="#22c55e"/><path d="M7 14 3 10M25 14l4-4M8 24l-4 4M24 24l4 4" stroke="#087f5b" stroke-width="3" stroke-linecap="round"/></svg>Logo</span>
+      <div class="menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">File</button><div class="menu-list" role="menu">
+        <button data-action="load"><span class="mi-check"></span><span class="mi-label">Load…</span><span class="mi-key">Shift+Cmd/Ctrl+O</span></button>
+        <button data-action="save-dialog"><span class="mi-check"></span><span class="mi-label">Save…</span><span class="mi-key">Shift+Cmd/Ctrl+S</span></button>
+        <button data-action="print"><span class="mi-check"></span><span class="mi-label">Print…</span><span class="mi-key">Cmd/Ctrl+P</span></button>
+        <div class="menu-sep"></div>
+        <button data-action="reset"><span class="mi-check"></span><span class="mi-label">Reset…</span><span class="mi-key"></span></button>
+      </div></div>
+      <div class="menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">Edit</button><div class="menu-list" role="menu">
+        <button data-action="undo"><span class="mi-check"></span><span class="mi-label">Undo Drawing</span><span class="mi-key">Cmd/Ctrl+Z</span></button>
+        <button data-action="redo"><span class="mi-check"></span><span class="mi-label">Redo Drawing</span><span class="mi-key">Shift+Cmd/Ctrl+Z</span></button>
+        <div class="menu-sep"></div>
+        <button data-action="cut"><span class="mi-check"></span><span class="mi-label">Cut</span><span class="mi-key">Cmd/Ctrl+X</span></button>
+        <button data-action="copy"><span class="mi-check"></span><span class="mi-label">Copy</span><span class="mi-key">Cmd/Ctrl+C</span></button>
+        <button data-action="paste"><span class="mi-check"></span><span class="mi-label">Paste</span><span class="mi-key">Cmd/Ctrl+V</span></button>
+        <button data-action="select-all"><span class="mi-check"></span><span class="mi-label">Select All</span><span class="mi-key">Cmd/Ctrl+A</span></button>
+        <button data-action="recall"><span class="mi-check"></span><span class="mi-label">Recall Last Input</span><span class="mi-key">Up Arrow</span></button>
+        <div class="menu-sep"></div>
+        <button data-action="define"><span class="mi-check"></span><span class="mi-label">Define</span><span class="mi-key">Cmd/Ctrl+D</span></button>
+        <button data-action="find"><span class="mi-check"></span><span class="mi-label">Find…</span><span class="mi-key">Cmd/Ctrl+F</span></button>
+        <button data-action="find-next"><span class="mi-check"></span><span class="mi-label">Find Next</span><span class="mi-key">Cmd/Ctrl+G</span></button>
+        <div class="menu-sep"></div>
+        <button data-action="font-up"><span class="mi-check"></span><span class="mi-label">Increase Font Size</span><span class="mi-key">Ctrl++</span></button>
+        <button data-action="font-down"><span class="mi-check"></span><span class="mi-label">Decrease Font Size</span><span class="mi-key">Ctrl+-</span></button>
+      </div></div>
+      <div class="menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">Debug</button><div class="menu-list" role="menu">
+        <button data-action="pause"><span class="mi-check"></span><span class="mi-label">Pause</span><span class="mi-key">F4</span></button>
+        <button data-action="stop"><span class="mi-check"></span><span class="mi-label">Stop</span><span class="mi-key">F3</span></button>
+      </div></div>
+      <div class="menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">Tools</button><div class="menu-list" role="menu">
+        <button data-action="new-procedure"><span class="mi-check"></span><span class="mi-label">New Procedure</span><span class="mi-key">Shift+Ctrl+N</span></button>
+        <button data-action="edit-procedures"><span class="mi-check"></span><span class="mi-label">Edit Procedures…</span><span class="mi-key"></span></button>
+        <button data-action="edit-names"><span class="mi-check"></span><span class="mi-label">Edit Names…</span><span class="mi-key"></span></button>
+        <button data-action="edit-properties"><span class="mi-check"></span><span class="mi-label">Edit Properties…</span><span class="mi-key"></span></button>
+        <div class="menu-sep"></div>
+        <button data-action="voice"><span class="mi-check"></span><span class="mi-label">Select Voice…</span><span class="mi-key"></span></button>
+        <button data-action="shape-editor"><span class="mi-check"></span><span class="mi-label">Shape Editor…</span><span class="mi-key"></span></button>
+        <button data-action="settings"><span class="mi-check"></span><span class="mi-label">Settings…</span><span class="mi-key">Ctrl+Alt+S</span></button>
+      </div></div>
+      <div class="menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">Window</button><div class="menu-list" role="menu">
+        <button data-action="next-panel"><span class="mi-check"></span><span class="mi-label">Next Panel</span><span class="mi-key">Ctrl+Right</span></button>
+        <button data-action="prev-panel"><span class="mi-check"></span><span class="mi-label">Previous Panel</span><span class="mi-key">Ctrl+Left</span></button>
+        <div class="menu-sep"></div>
+        <button data-action="toggle-graphics"><span class="mi-check" data-check="graphics"></span><span class="mi-label">Graphics</span><span class="mi-key"></span></button>
+        <button data-action="toggle-listener"><span class="mi-check" data-check="listener"></span><span class="mi-label">Listener</span><span class="mi-key"></span></button>
+        <button data-action="toggle-help"><span class="mi-check" data-check="help"></span><span class="mi-label">Help</span><span class="mi-key">F1</span></button>
+        <button data-action="toggle-editor"><span class="mi-check" data-check="editor"></span><span class="mi-label">Editor</span><span class="mi-key"></span></button>
+        <button data-action="toggle-toolbox"><span class="mi-check" data-check="toolbox"></span><span class="mi-label">Toolbox</span><span class="mi-key"></span></button>
+        <button data-action="toggle-blocks"><span class="mi-check" data-check="blocks"></span><span class="mi-label">Blocks</span><span class="mi-key"></span></button>
+        <div class="menu-sep"></div>
+        <button data-action="toggle-iconbar"><span class="mi-check" data-check="iconbar"></span><span class="mi-label">Icon Toolbar</span><span class="mi-key"></span></button>
+        <button data-action="select-layout"><span class="mi-check"></span><span class="mi-label">Select Layout…</span><span class="mi-key"></span></button>
+        <button data-action="reset-layout"><span class="mi-check"></span><span class="mi-label">Reset Layout</span><span class="mi-key"></span></button>
+      </div></div>
+      <div class="menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">Help</button><div class="menu-list" role="menu">
+        <button data-action="help"><span class="mi-check"></span><span class="mi-label">Help</span><span class="mi-key">F1</span></button>
+        <button data-action="panel-help"><span class="mi-check"></span><span class="mi-label">Panel Help</span><span class="mi-key">Shift+Ctrl+F1</span></button>
+        <button data-action="hotkeys"><span class="mi-check"></span><span class="mi-label">Hot Keys</span><span class="mi-key">Shift+F1</span></button>
+        <div class="menu-sep"></div>
+        <button data-action="about"><span class="mi-check"></span><span class="mi-label">About Logo Studio</span><span class="mi-key"></span></button>
+      </div></div>
+      <span class="spacer"></span><span class="save-state" id="saveState">Autosaved in this browser</span>
+    </nav>
 
-    <nav class="toolbar" aria-label="Logo tools">
-      <span class="brand">Logo Studio</span>
-      <button class="tbtn" id="loadBtn" title="Open a .lgo file">Load</button>
-      <button class="tbtn" id="saveBtn" title="Save program as .lgo">Save .lgo</button>
-      <button class="tbtn" id="pngBtn" title="Save picture as PNG">Picture</button>
-      <button class="tbtn" id="printBtn" title="Print fitted to US Letter">Print</button>
-      <button class="tbtn" data-toggle="toolboxPanel">Toolbox</button>
-      <button class="tbtn" data-toggle="listenerPanel">Listener</button>
-      <button class="tbtn" id="shapeBtn">Shape</button>
-      <button class="tbtn" data-toggle="helpPanel">Help</button>
-      <button class="tbtn" id="tbUndo" title="Undo drawing">Undo</button><button class="tbtn" id="tbRedo" title="Redo drawing">Redo</button><button class="tbtn" id="pauseBtn">Pause</button><button class="tbtn" id="tbStop">Stop</button><button class="tbtn" id="tbEditor" title="Show the Editor">Editor</button><button class="tbtn" id="btBtn" title="Bluetooth robot">Bluetooth</button><button class="tbtn" id="quitBtn">Quit</button>
+    <nav class="iconbar" id="iconToolbar" aria-label="Icon toolbar">
+      <button class="icon-btn" id="loadBtn" title="Load (Shift+Cmd/Ctrl+O)" aria-label="Load"><svg viewBox="0 0 32 32"><path d="M5 8h8l3 4h11v13H5z"/><path d="M16 13v9M12 18l4 4 4-4"/></svg></button>
+      <button class="icon-btn" id="saveEnvBtn" title="Save environment" aria-label="Save environment"><svg viewBox="0 0 32 32"><path d="M6 4h17l4 5v19H6z"/><path d="M10 4v8h12V4M10 28v-9h13v9"/></svg></button>
+      <button class="icon-btn" id="loadImageBtn" title="Load image" aria-label="Load image"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20"/><circle cx="11" cy="12" r="3"/><path d="m5 25 8-8 5 5 4-4 5 7"/></svg></button>
+      <button class="icon-btn" id="pngBtn" title="Save Graphics" aria-label="Save Graphics"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22"/><path d="m7 23 6-6 4 4 3-3 5 5"/><path d="M16 4v8M12 9l4 4 4-4"/></svg></button>
+      <button class="icon-btn" id="printBtn" title="Print (Cmd/Ctrl+P)" aria-label="Print"><svg viewBox="0 0 32 32"><path d="M9 11V4h14v7M7 11h18a3 3 0 0 1 3 3v8h-5M4 22v-8a3 3 0 0 1 3-3"/><path d="M9 19h14v9H9z"/></svg></button>
+      <span class="icon-sep"></span>
+      <button class="icon-btn" id="tbUndo" title="Undo Drawing (Cmd/Ctrl+Z)" aria-label="Undo Drawing"><svg viewBox="0 0 32 32"><path d="M12 8 6 14l6 6"/><path d="M7 14h11a8 8 0 0 1 0 16h-4"/></svg></button>
+      <button class="icon-btn" id="tbRedo" title="Redo Drawing (Shift+Cmd/Ctrl+Z)" aria-label="Redo Drawing"><svg viewBox="0 0 32 32"><path d="m20 8 6 6-6 6"/><path d="M25 14H14a8 8 0 0 0 0 16h4"/></svg></button>
+      <button class="icon-btn" id="pauseBtn" title="Pause (F4)" aria-label="Pause"><svg viewBox="0 0 32 32"><path d="M10 6v20M22 6v20" stroke-width="4"/></svg></button>
+      <button class="icon-btn" id="tbStop" title="Stop (F3)" aria-label="Stop"><svg viewBox="0 0 32 32"><rect x="8" y="8" width="16" height="16" fill="currentColor" stroke="none"/></svg></button>
+      <span class="icon-sep"></span>
+      <button class="icon-btn" id="tbEditor" title="Editor" aria-label="Editor"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24"/><path d="M10 10h12M10 16h12M10 22h7"/></svg></button>
+      <button class="icon-btn" id="toolboxBtn" title="Toolbox" aria-label="Toolbox"><svg viewBox="0 0 32 32"><path d="M5 12h22v15H5zM11 12V8a5 5 0 0 1 10 0v4M5 18h22M14 18v4h4v-4"/></svg></button>
+      <button class="icon-btn" id="btBtn" title="Bluetooth device" aria-label="Bluetooth device"><svg viewBox="0 0 32 32"><path d="m11 5 11 8-7 5 7 5-11 8V5zM15 13l7 6M22 13l-7 6"/></svg></button>
+      <button class="icon-btn" id="helpBtn" title="Help (F1)" aria-label="Help"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M12 12a4 4 0 1 1 6 3c-1.4.8-2 1.6-2 4"/><circle cx="16" cy="24" r="1" fill="currentColor"/></svg></button>
+      <button class="icon-btn" id="layoutBtn" title="Select Layout" aria-label="Select Layout"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22"/><path d="M16 5v22M4 17h24"/></svg></button>
+      <button class="icon-btn" id="quitBtn" title="Quit" aria-label="Quit"><svg viewBox="0 0 32 32"><path d="M11 5H6v22h5M20 10l7 6-7 6M27 16H13"/></svg></button>
       <span class="spacer"></span>
-      <label class="tiny" for="viewSel">View</label>
-      <select id="viewSel" aria-label="Layout view">
+      <button class="icon-btn" id="closeToolbarBtn" title="Close icon toolbar" aria-label="Close icon toolbar"><svg viewBox="0 0 32 32"><path d="m9 9 14 14M23 9 9 23"/></svg></button>
+      <select id="viewSel" aria-label="Layout view" hidden>
         <option value="all" selected>Studio 2x2 (Graphics, Editor, Listener, Help)</option><option value="everything">Everything</option>
-        <option value="basic">Basic (Graphics + Listener)</option>
-        <option value="edit">Edit (Graphics + Editor)</option>
-        <option value="toolbox">Toolbox (Graphics + Doodle)</option>
-        <option value="missions">Missions</option>
+        <option value="basic">Basic (Graphics + Listener)</option><option value="edit">Edit (Graphics + Editor)</option>
+        <option value="toolbox">Toolbox (Graphics + Doodle)</option><option value="missions">Missions</option>
       </select>
-      <input type="file" id="fileInput" accept=".lgo,.logo,.txt" hidden>
+      <input type="file" id="fileInput" accept=".lgo,.logo,.txt,.json,.png,.jpg,.jpeg,.gif,.webp" hidden>
+      <input type="file" id="imageInput" accept="image/*" hidden>
       <input type="file" id="shapeFileInput" accept="image/*" hidden>
     </nav>
     <section class="workspace" aria-label="Turtle drawing workspace">
-      <div class="card stage-card">
+      <div class="card stage-card" id="graphicsPanel" data-panel="graphics" data-about="Graphics: the turtle canvas. Drag Toolbox colors here for the background, Ctrl-drag to flood-fill, or use doodle tools from the Toolbox.">
         <div class="stage-wrap">
           <canvas id="stage" aria-label="Drawing made by the Logo turtle"></canvas>
-          <span class="stage-label">Turtle canvas</span>
+          <span class="stage-label">Turtle canvas</span><div class="widget-layer" id="widgetLayer"></div>
         </div>
       </div>
 
       <div class="side">
-        <section class="card lesson" aria-live="polite">
+        <section class="card lesson" id="missionsPanel" data-panel="missions" data-about="Missions: 25 guided Logo programs. Back and Next move through them; the code loads into the Editor." aria-live="polite"><div class="panel-head"><h2>Missions</h2></div><div class="lesson-inner">
           <div class="lesson-top"><span class="step-count" id="stepCount"></span><div class="dots" id="dots"></div></div>
           <h2 id="lessonTitle"></h2><p class="goal" id="lessonGoal"></p><p class="hint" id="lessonHint"></p>
-          <div class="lesson-nav"><button class="btn navbtn" id="prevLesson">← Back</button><button class="btn navbtn" id="nextLesson">Next →</button></div>
+          <div class="lesson-nav"><button class="btn navbtn" id="prevLesson">← Back</button><button class="btn navbtn" id="nextLesson">Next →</button></div></div>
         </section>
 
-        <section class="card code-card">
-          <div class="code-head"><strong>Your program</strong><span class="tiny"><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> to run</span></div>
+        <section class="card code-card" id="editorPanel" data-panel="editor" data-about="Editor: write procedures here. Define/Run is Cmd/Ctrl+D, Save is Cmd/Ctrl+S, Find is Cmd/Ctrl+F.">
+          <div class="code-head"><strong>Editor</strong></div>
           <label for="code" class="tiny" style="position:absolute;left:-9999px">Logo program</label>
-          <div class="editor-shell"><div class="gutter" id="gutter" aria-hidden="true">1</div><textarea id="code" aria-label="Logo program" spellcheck="false" autocapitalize="off"></textarea></div>
-          <div class="actions" style="grid-template-columns:1fr 1fr 1fr 1.4fr"><button class="btn clear" id="clear">Erase</button><button class="btn clear" id="editorSave">Save</button><button class="btn stop" id="stop">Stop</button><button class="btn run" id="run">Run</button></div>
-          <p class="status" id="status" role="status">Ready when you are!</p>
+          <div class="editor-shell"><div class="gutter" id="gutter" aria-hidden="true">1</div><div class="editor-wrap"><div id="currentLine" aria-hidden="true"></div><pre id="codeHighlight" aria-hidden="true"></pre><textarea id="code" aria-label="Logo program" spellcheck="false" autocapitalize="off"></textarea></div></div>
+          <div class="editor-foot"><p class="status" id="status" role="status">Ready when you are!</p><button class="btn" id="clear" title="Erase the Graphics drawing">Erase</button><button class="btn" id="editorSave" title="Save Editor contents (Cmd/Ctrl+S)">Save</button><button class="btn run" id="run" title="Define and Run (Cmd/Ctrl+D)">Run</button><button id="stop" hidden>Stop</button></div>
           <div class="output-wrap"><div class="output-head"><span>Logo output</span><button id="clearOutput" type="button">Clear output</button></div><pre class="output" id="output" aria-live="polite">PRINT and SHOW results appear here.</pre></div>
         </section>
       </div>
 
-      <section class="card panel" id="toolboxPanel" aria-label="Toolbox">
-        <div class="panel-head"><h2>Toolbox — doodle &amp; color</h2><span class="tiny">Pick a color, then paint, fill, or set the background. Drag a color onto the turtle for pen color, onto the canvas for the background, Ctrl-drag to flood-fill an area.</span>
-        <button class="tbtn" data-hide="toolboxPanel">Hide</button></div>
+      <section class="card panel floating hidden-panel" id="toolboxPanel" data-panel="toolbox" data-about="Toolbox: choose a category. Drag a color to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill. Drag shapes to stamp or assign to the turtle; drag controls to create widgets." aria-label="Toolbox">
+        <div class="panel-head"><h2>Toolbox</h2></div><div class="toolbox-body">
+        <div class="toolbox-cat"><label for="catSel">Category</label><select id="catSel" aria-label="Toolbox category"></select></div>
+        <p class="tiny" id="catInfo"></p>
         <div class="toolrow" role="group" aria-label="Doodle tools">
           <span class="seg" id="toolSeg">
             <button data-tool="none" class="on">Move</button><button data-tool="brush">Brush</button><button data-tool="fill">Fill bucket</button><button data-tool="stamp">Stamp</button><button data-tool="eraser">Eraser</button>
@@ -181,32 +380,29 @@
           <button class="tbtn" id="undoBtn">Undo</button><button class="tbtn" id="redoBtn">Redo</button>
           <button class="tbtn" id="doodleCodeBtn">Turn doodle into code</button>
         </div>
-        <div class="toolrow">
+        <div id="colorTools"><div class="toolrow">
           <span class="selcolor"><i id="selSwatch"></i><span id="selColorName">Teal</span></span>
           <span class="seg" id="colorModeSeg"><button data-mode="pen" class="on">Set pen</button><button data-mode="fill">Fill area</button><button data-mode="bg">Set background</button></span>
           <label>Any color <input type="color" id="customColor" value="#0d9488"></label>
           <span class="tiny">154 colors — hover for the name, click to use, drag onto the canvas.</span>
         </div>
-        <div class="swatches" id="swatches" aria-label="154 colors"></div>
-        <div class="toolrow"><label>Backgrounds</label><span class="tiny">Click to set the scene. Tiled ones repeat a pattern.</span></div>
-        <div class="bggrid" id="bgGrid"></div>
-        <div class="toolrow"><label for="catSel">Toolbox category</label><select id="catSel" class="tbtn" aria-label="Toolbox category"></select><span class="tiny" id="catInfo"></span></div>
-        <div class="toolrow"><label>Shapes &amp; animals</label><span class="tiny">Click one, then click the canvas to stamp it — or drag it there.</span>
+        <div class="swatches" id="swatches" aria-label="154 colors"></div></div>
+        <div id="bgTools"><div class="toolrow"><label>Backgrounds</label><span class="tiny">Click to set the scene. Tiled ones repeat a pattern.</span></div>
+        <div class="bggrid" id="bgGrid"></div></div>
+        <div id="shapeTools"><div class="toolrow"><label id="shapeToolsLabel">Shapes &amp; animals</label><span class="tiny" id="shapeToolsHint">Click one, then click the canvas to stamp it — or drag it there.</span>
         <button class="tbtn" id="shapeAsTurtleBtn">Use selected as turtle</button><button class="tbtn" id="defaultTurtleBtn">Default turtle</button></div>
-        <div class="shapegrid" id="shapeGrid"></div>
+        <div class="shapegrid" id="shapeGrid"></div></div></div>
       </section>
 
-      <section class="card panel" id="listenerPanel" aria-label="Listener">
-        <div class="panel-head"><h2>Listener</h2><span class="tiny">Type one command and press Enter — it runs right away. ↑ recalls earlier commands. Try <strong>FD 80</strong>, <strong>SETPC "RED</strong>, or <strong>PRINT 7 * 6</strong>.</span>
-        <button class="tbtn" id="listenerPause">Pause</button><button class="tbtn" id="listenerStop">Stop</button><button class="tbtn" data-hide="listenerPanel">Hide</button></div>
-        <div class="listener-log" id="listenerLog" aria-live="polite">Listener ready. Type a command below.</div>
-        <div class="listener-row"><input id="listenerInput" aria-label="Listener command" placeholder='FD 80   ·   REPEAT 4 [ FD 60 RT 90 ]   ·   PRINT "HELLO' spellcheck="false" autocapitalize="off"><button class="btn run" id="listenerRun">Run ↵</button></div>
+      <section class="card panel" id="listenerPanel" data-panel="listener" data-about="Listener: type one command after the &gt; prompt and press Enter. Up Arrow recalls the last input. Pause is F4, Halt/Stop is F3." aria-label="Listener">
+        <div class="panel-head"><h2>Listener</h2><button class="head-btn" id="listenerPause" title="Pause (F4)">Pause</button><button class="head-btn" id="listenerStop" title="Halt / Stop (F3)">Halt</button></div>
+        <div class="listener-body"><div class="listener-log" id="listenerLog" aria-live="polite"></div>
+        <div class="listener-row"><span class="listener-prompt" aria-hidden="true">&gt;</span><input id="listenerInput" aria-label="Listener command" placeholder='FD 80' spellcheck="false" autocapitalize="off"><button class="btn run" id="listenerRun" title="Run Listener command (Enter)">Run ↵</button></div></div>
       </section>
 
-      <section class="card panel" id="helpPanel" aria-label="Help">
-        <div class="panel-head"><h2>Help — command finder</h2><span class="tiny">Search any command. Click a card to drop it into your program.</span>
-        <button class="tbtn" data-hide="helpPanel">Hide</button></div>
-        <input class="help-search" id="helpSearch" type="search" placeholder="Search commands… try: fill, repeat, color, random">
+      <section class="card panel" id="helpPanel" data-panel="help" data-about="Help: search commands and properties, browse Home, Commands, and Properties, and click an entry to insert it into the Editor." aria-label="Help">
+        <div class="panel-head"><h2>Help</h2></div>
+        <div class="help-tools"><button class="tbtn on" id="helpHome" title="Help Home">Home</button><button class="tbtn" id="helpCommands" title="Help Commands">Commands</button><button class="tbtn" id="helpProperties" title="Help Properties">Properties</button><button class="tbtn" id="helpPrev" title="Previous Help page" aria-label="Previous Help page">‹</button><button class="tbtn" id="helpNext" title="Next Help page" aria-label="Next Help page">›</button><input class="help-search" id="helpSearch" type="search" placeholder="Search Help…" aria-label="Search Help"></div>
         <div class="help-grid" id="helpGrid"></div>
       </section>
 
@@ -256,6 +452,112 @@
     </section>
   </main>
 
+  <section class="card panel floating hidden-panel" id="blocksPanel" data-panel="blocks" data-about="Blocks: click a block to insert its Logo code into the Editor, or drag it there." aria-label="Blocks">
+    <div class="panel-head"><h2>Blocks</h2></div>
+    <div class="blocks-body">
+      <div class="block-tabs" id="blockTabs">
+        <button class="tbtn on" data-block-tab="beginner">Beginner</button>
+        <button class="tbtn" data-block-tab="logo">Logo</button>
+        <button class="tbtn" id="blocksClear" title="Clear inserted Blocks list">Clear list</button>
+      </div>
+      <p class="tiny">Click a block to add its Logo code to the Editor, or drag it into the Editor.</p>
+      <div class="block-palette" id="blockPalette"></div>
+      <p class="tiny" id="blocksStatus">No blocks inserted yet.</p>
+    </div>
+  </section>
+
+  <div class="modal" id="saveModal" role="dialog" aria-label="Save">
+    <div class="modal-box"><h2>Save</h2><p class="tiny">Choose what to save. Editor contents also save directly with Cmd/Ctrl+S.</p>
+      <div class="choice-list">
+        <button data-save-kind="editor"><strong>Editor contents (.lgo)</strong><span>The program in the Editor.</span></button>
+        <button data-save-kind="workspace"><strong>Workspace (.json)</strong><span>Program, drawing, background, turtle, and widgets.</span></button>
+        <button data-save-kind="environment"><strong>Environment (.json)</strong><span>Workspace plus layout and settings.</span></button>
+        <button data-save-kind="drawing"><strong>Drawing image (.png)</strong><span>The Graphics picture.</span></button>
+        <button data-save-kind="blocks"><strong>Blocks (.txt)</strong><span>Logo code inserted from Blocks.</span></button>
+        <button data-save-kind="files"><strong>~FILES bundle (.json)</strong><span>Program and drawing together.</span></button>
+      </div><button class="tbtn" data-close="saveModal">Cancel</button>
+    </div>
+  </div>
+
+  <div class="modal" id="layoutModal" role="dialog" aria-label="Select Layout">
+    <div class="modal-box"><h2>Select Layout</h2>
+      <div class="choice-list">
+        <button data-layout="all"><strong>Studio 2×2</strong><span>Graphics top-left, Editor top-right, Listener bottom-left, Help bottom-right.</span></button>
+        <button data-layout="basic"><strong>Basic</strong><span>Graphics + Listener.</span></button>
+        <button data-layout="edit"><strong>Edit</strong><span>Graphics + Editor + Listener.</span></button>
+        <button data-layout="toolbox"><strong>Toolbox</strong><span>Graphics + Editor with the floating Toolbox.</span></button>
+        <button data-layout="missions"><strong>Missions</strong><span>Graphics, Editor, Missions, and Command guide.</span></button>
+        <button data-layout="everything"><strong>Everything</strong><span>All panels, including the Command guide.</span></button>
+      </div><button class="tbtn" data-close="layoutModal">Cancel</button>
+    </div>
+  </div>
+
+  <div class="modal" id="hotkeysModal" role="dialog" aria-label="Hot Keys">
+    <div class="modal-box"><h2>Hot Keys</h2>
+      <table class="hotkey-table"><tbody>
+        <tr><td>Load</td><td>Shift+Cmd/Ctrl+O</td></tr>
+        <tr><td>Save</td><td>Shift+Cmd/Ctrl+S</td></tr>
+        <tr><td>Save Editor contents</td><td>Cmd/Ctrl+S</td></tr>
+        <tr><td>Print</td><td>Cmd/Ctrl+P</td></tr>
+        <tr><td>Undo Drawing</td><td>Cmd/Ctrl+Z</td></tr>
+        <tr><td>Redo Drawing</td><td>Shift+Cmd/Ctrl+Z</td></tr>
+        <tr><td>Cut / Copy / Paste</td><td>Cmd/Ctrl+X / C / V</td></tr>
+        <tr><td>Select All</td><td>Cmd/Ctrl+A</td></tr>
+        <tr><td>Recall Last Input (Listener)</td><td>Up Arrow</td></tr>
+        <tr><td>Define / Run Editor</td><td>Cmd/Ctrl+D</td></tr>
+        <tr><td>Find / Find Next</td><td>Cmd/Ctrl+F / Cmd/Ctrl+G</td></tr>
+        <tr><td>Increase / Decrease Font Size</td><td>Ctrl++ / Ctrl+-</td></tr>
+        <tr><td>Pause / Stop</td><td>F4 / F3</td></tr>
+        <tr><td>New Procedure</td><td>Shift+Ctrl+N</td></tr>
+        <tr><td>Settings</td><td>Ctrl+Alt+S</td></tr>
+        <tr><td>Next / Previous Panel</td><td>Ctrl+Right / Ctrl+Left</td></tr>
+        <tr><td>Help</td><td>F1</td></tr>
+        <tr><td>Panel Help</td><td>Shift+Ctrl+F1</td></tr>
+        <tr><td>Hot Keys</td><td>Shift+F1</td></tr>
+      </tbody></table>
+      <div class="toolrow"><button class="btn run" data-close="hotkeysModal">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="settingsModal" role="dialog" aria-label="Settings">
+    <div class="modal-box"><h2>Settings</h2>
+      <div class="setting-row"><span><strong>Show grid</strong><br><span class="tiny">Grid lines on the Graphics canvas.</span></span><input type="checkbox" id="settingGrid" checked></div>
+      <div class="setting-row"><span><strong>Autosave</strong><br><span class="tiny">Restore program and drawing in this browser.</span></span><input type="checkbox" id="settingAutosave" checked></div>
+      <div class="setting-row"><span><strong>Editor font size</strong><br><span class="tiny">Also Ctrl++ and Ctrl+-.</span></span><span><button class="tbtn" id="settingFontDown">−</button> <strong id="settingFontSize">15</strong> <button class="tbtn" id="settingFontUp">+</button></span></div>
+      <label class="tiny" for="settingSpeed">Turtle speed</label>
+      <select id="settingSpeed"><option value="0">Instant</option><option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option><option value="4">Very fast</option></select>
+      <div class="toolrow"><button class="btn run" data-close="settingsModal">Done</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="voiceModal" role="dialog" aria-label="Select Voice">
+    <div class="modal-box"><h2>Select Voice</h2><p class="tiny">Voice used by SAY.</p>
+      <select id="voiceSelect" aria-label="Voice"></select>
+      <div class="toolrow"><button class="tbtn" id="voiceTest">Test voice</button><button class="btn run" data-close="voiceModal">Done</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="inspectModal" role="dialog" aria-label="Edit workspace">
+    <div class="modal-box"><h2 id="inspectTitle">Edit Procedures</h2><div class="choice-list" id="inspectList"></div>
+      <button class="tbtn" data-close="inspectModal">Close</button>
+    </div>
+  </div>
+
+  <div class="modal" id="aboutModal" role="dialog" aria-label="About Logo Studio">
+    <div class="modal-box"><h2>About Logo Studio</h2>
+      <p>Write real Logo programs with procedures, variables, lists, math, color, and control structures. Use the Editor, Listener, Toolbox, Blocks, Help, and 25 Missions — then print your art fitted to US Letter.</p>
+      <p class="tiny">Runs entirely in the browser. Programs autosave in this browser; Save downloads .lgo, workspace, environment, and picture files.</p>
+      <div class="toolrow"><button class="btn run" data-close="aboutModal">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="resetModal" role="dialog" aria-label="Reset">
+    <div class="modal-box"><h2>Reset workspace?</h2>
+      <p>This clears the Editor, Graphics, Listener, widgets, and autosave in this browser. Save first if you want to keep the program or drawing.</p>
+      <div class="toolrow"><button class="btn" id="resetConfirm" style="background:#d63a2f;color:#fff">Reset</button><button class="tbtn" data-close="resetModal">Cancel</button></div>
+    </div>
+  </div>
+
   <div class="modal" id="shapeModal" role="dialog" aria-label="Shape Editor">
     <div class="modal-box">
       <h2>Shape Editor</h2>
@@ -299,12 +601,13 @@
     'use strict';
     const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d',{alpha:false});
     const code=document.getElementById('code'),statusEl=document.getElementById('status'),outputEl=document.getElementById('output'),gutter=document.getElementById('gutter');
-    function updateGutter(){if(!gutter)return;const count=code.value.split('\n').length;let nums='';for(let i=1;i<=count;i++)nums+=(i===1?'':'\n')+i;gutter.textContent=nums;gutter.scrollTop=code.scrollTop}
+    function updateGutter(){if(!gutter)return;const count=code.value.split('\n').length;let nums='';for(let i=1;i<=count;i++)nums+=(i===1?'':'\n')+i;gutter.textContent=nums;gutter.scrollTop=code.scrollTop;if(window.__editorReady&&typeof refreshEditor==='function')refreshEditor()}
     let width=0,height=0,dpr=1,runToken=0,callDepth=0,stepCount=0,lessonIndex=0;
     let scene=[],currentStroke=null,background='#fffaf0',gridVisible=true,boundaryMode='window';
     let framePending=false,dirty=true,tween=null,frameWaiters=[];
     let turtle=freshTurtle(),procedures=new Map(),globals=new Map(),startedAt=performance.now();
     let bgSpec=null,hideTurtleFlag=false,hideGridFlag=false,turtleShapeImg=null,turtleGlyph=null,paused=false,listenerEcho=false;
+    let selectedVoiceName='',autosaveEnabled=true,editorFontSize=15,definedProcedureNames=new Set(),widgets=[],blockProgram=[];
 
     const lessons=[
       {title:'Mission 1: Make a line',goal:'Move the turtle straight ahead. Change 120 to make the line longer or shorter.',hint:'FD is short for FORWARD.',code:'FD 120'},
@@ -541,14 +844,14 @@
 
     function resizeCanvas(){const rect=canvas.getBoundingClientRect(),nw=Math.round(rect.width),nh=Math.round(rect.height),nd=Math.min(devicePixelRatio||1,2);if(!nw||!nh||(nw===width&&nh===height&&nd===dpr))return;const oldW=width||nw,oldH=height||nh,rx=nw/oldW,ry=nh/oldH;width=nw;height=nh;dpr=nd;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);if(oldW&&oldH&&(rx!==1||ry!==1)){for(const o of scene){if(o.points)o.points.forEach(p=>{p.x*=rx;p.y*=ry});if('x'in o)o.x*=rx;if('y'in o)o.y*=ry;if(o.w&&o.kind==='image')o.w*=rx;if(o.h&&o.kind==='image')o.h*=ry}turtle.x*=rx;turtle.y*=ry;if(currentStroke)currentStroke.points.forEach(p=>{p.x*=rx;p.y*=ry})}markDirty()}
     function resetDrawing(full=false){runToken++;if(tween){const r=tween.resolve;tween=null;r()}scene=[];currentStroke=null;turtle=freshTurtle();boundaryMode='window';gridVisible=true;if(full)background='#fffaf0';markDirty()}
-    function writeOutput(text,inline=false){if(outputEl.textContent==='PRINT and SHOW results appear here.')outputEl.textContent='';outputEl.textContent+=text+(inline?'':'\n');outputEl.scrollTop=outputEl.scrollHeight;if(listenerEcho&&typeof lPrint==='function')lPrint(text)}
+    function writeOutput(text,inline=false){if(outputEl.textContent==='PRINT and SHOW results appear here.')outputEl.textContent='';outputEl.textContent+=text+(inline?'':'\n');outputEl.scrollTop=outputEl.scrollHeight;if(typeof lPrint==='function')lPrint(text)}
     function clearOutput(){outputEl.textContent=''}
-    function speak(text){if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}}
+    function speak(text){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=speechSynthesis.getVoices().find(x=>x.name===selectedVoiceName);if(v)u.voice=v;speechSynthesis.speak(u)}}
     function setStatus(msg,error=false){statusEl.textContent=msg;statusEl.classList.toggle('error',error)}
 
     async function runCode(){
       runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();const token=runToken;callDepth=0;stepCount=0;clearOutput();
-      if(typeof pushUndo==='function')pushUndo();try{const tokens=extractProcedures(code.value);if(!tokens.length&&procedures.size===0)throw new Error('Type a command first — try FD 100.');setStatus('Running…');if(!tokens.length&&procedures.has('MAIN'))await executeTokens(lex('MAIN'),globalEnv(),token);else await executeTokens(tokens,globalEnv(),token);finishStroke();markDirty();if(token===runToken)setStatus('Nice work! Your turtle finished the program.')}
+      if(typeof pushUndo==='function')pushUndo();try{const tokens=extractProcedures(code.value);if(typeof noteDefinitions==='function')noteDefinitions(code.value,true);if(!tokens.length&&procedures.size===0)throw new Error('Type a command first — try FD 100.');setStatus('Running…');if(!tokens.length&&procedures.has('MAIN'))await executeTokens(lex('MAIN'),globalEnv(),token);else await executeTokens(tokens,globalEnv(),token);finishStroke();markDirty();if(token===runToken)setStatus('Nice work! Your turtle finished the program.')}
       catch(e){if(e instanceof StopSignal){if(token===runToken)setStatus('Stopped. You can change the program and try again.')}else{setStatus(e.message||String(e),true);if(typeof highlightErrorLine==='function')highlightErrorLine(e.message||'');console.error(e)}}if(typeof autosave==='function')autosave()
     }
     function showLesson(index){lessonIndex=index;const l=lessons[index];document.getElementById('stepCount').textContent='Practice '+(index+1)+' of '+lessons.length;document.getElementById('lessonTitle').textContent=l.title;document.getElementById('lessonGoal').textContent=l.goal;document.getElementById('lessonHint').innerHTML='<strong>Hint:</strong> '+l.hint;document.getElementById('dots').innerHTML=lessons.map((_,i)=>'<span class="dot '+(i===index?'on':'')+'"></span>').join('');document.getElementById('prevLesson').disabled=index===0;document.getElementById('nextLesson').textContent=index===lessons.length-1?'Start over ↻':'Next →';code.value=l.code;updateGutter();resetDrawing();clearOutput();setStatus('Ready when you are!');if(typeof autosave==='function'&&window.__t1ready)autosave()}
@@ -571,7 +874,7 @@
     });
     /* ===== Tier 1: Toolbox, Listener, files, print, help, shape editor ===== */
     const $=id=>document.getElementById(id);
-    let tool='none',colorMode='pen',selColor='#0d9488',selColorName='Teal',selShape='star';
+    let tool='none',colorMode='pen',selColor='#0d9488',selColorName='Teal',selShape='star',pendingControl=null;
     let undoStack=[],redoStack=[],doodleStrokes=[];
     function snapshot(){return JSON.stringify({scene,background,bgSpec,turtle:{...turtle}})}
     function pushUndo(){try{undoStack.push(snapshot());if(undoStack.length>60)undoStack.shift();redoStack=[]}catch(e){}}
@@ -583,9 +886,10 @@
 
     /* 154 colors: 23 hues x 6 shades */
     function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
-    const HUES=[['Red',0],['Coral',12],['Orange',28],['Amber',42],['Gold',50],['Yellow',58],['Lime',82],['Green',125],['Emerald',152],['Teal',174],['Cyan',190],['Sky',202],['Blue',222],['Indigo',242],['Violet',262],['Purple',278],['Magenta',300],['Pink',328],['Rose',345],['Brown',24],['Olive',70],['Slate',210]];
-    const SHADES=[['Pale',85,88],['Light',80,70],['Soft',70,60],['Bright',85,52],['Deep',75,38],['Dark',65,26],['Midnight',55,15]];
-    const palette=[];
+    const HUES=[['Red',0],['Coral',12],['Orange',28],['Amber',42],['Gold',50],['Yellow',58],['Lime',82],['Green',125],['Emerald',152],['Teal',174],['Cyan',190],['Sky',202],['Blue',222],['Indigo',242],['Violet',262],['Purple',278],['Magenta',300],['Pink',328],['Rose',345],['Brown',24],['Olive',70],['Slate',210],['Gray',0]];
+    const SHADES=[['Pale',85,88],['Light',80,70],['Soft',70,60],['Bright',85,52],['Deep',75,38],['Dark',65,26]];
+    const BASIC_COLORS=[['Black','#000000'],['Blue','#0057b8'],['Green','#16a34a'],['Cyan','#00a7a7'],['Red','#dc2626'],['Magenta','#a855f7'],['Brown','#a16207'],['Light Gray','#d1d5db'],['Gray','#6b7280'],['Light Blue','#60a5fa'],['Lime','#22c55e'],['Aqua','#22d3ee'],['Light Red','#fb7185'],['Light Magenta','#e879f9'],['Yellow','#facc15'],['White','#ffffff']];
+    const palette=BASIC_COLORS.map(([name,hex],i)=>({name:i+' '+name,hex}));
     for(const [hn,h] of HUES)for(const [sn,s,l] of SHADES){const sat=hn==='Gray'?0:(hn==='Brown'||hn==='Olive'?Math.min(s,55):s);palette.push({name:sn+' '+hn,hex:hslHex(h,sat,l)})}
     const swWrap=$('swatches');
     palette.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c.hex;b.title=c.name+' '+c.hex;b.setAttribute('aria-label',c.name);b.draggable=true;
@@ -624,7 +928,21 @@
       {name:'Lavender',css:'linear-gradient(#ede9fe,#c4b5fd)',spec:{type:'grad',from:'#ede9fe',to:'#c4b5fd'}},
       {name:'Mint dots',css:'radial-gradient(circle at 10px 10px,#6ee7b7 6px,#ecfdf5 7px)',spec:{type:'tile',kind:'dots',a:'#6ee7b7',b:'#ecfdf5'}},
       {name:'Berry checker',css:'repeating-conic-gradient(#fbcfe8 0 25%,#fff 0 50%) 0 0/36px 36px',spec:{type:'tile',kind:'checker',a:'#fbcfe8',b:'#ffffff'}},
-      {name:'Night stars',css:'#111827',spec:{type:'tile',kind:'stars',a:'#ffffff',b:'#111827'}}
+      {name:'Night stars',css:'#111827',spec:{type:'tile',kind:'stars',a:'#ffffff',b:'#111827'}},
+      {name:'Peach',css:'linear-gradient(#ffedd5,#fdba74)',spec:{type:'grad',from:'#ffedd5',to:'#fdba74'}},
+      {name:'Forest',css:'linear-gradient(#dcfce7,#166534)',spec:{type:'grad',from:'#dcfce7',to:'#166534'}},
+      {name:'Berry',css:'linear-gradient(#fae8ff,#a21caf)',spec:{type:'grad',from:'#fae8ff',to:'#a21caf'}},
+      {name:'Sand',css:'linear-gradient(#fef9c3,#d6b25e)',spec:{type:'grad',from:'#fef9c3',to:'#d6b25e'}},
+      {name:'Arctic',css:'linear-gradient(#ffffff,#bae6fd)',spec:{type:'grad',from:'#ffffff',to:'#bae6fd'}},
+      {name:'Charcoal',css:'linear-gradient(#374151,#111827)',spec:{type:'grad',from:'#374151',to:'#111827'}},
+      {name:'Blue dots',css:'radial-gradient(circle at 10px 10px,#2563eb 6px,#dbeafe 7px)',spec:{type:'tile',kind:'dots',a:'#2563eb',b:'#dbeafe'}},
+      {name:'Pink dots',css:'radial-gradient(circle at 10px 10px,#ec4899 6px,#fdf2f8 7px)',spec:{type:'tile',kind:'dots',a:'#ec4899',b:'#fdf2f8'}},
+      {name:'Green checker',css:'repeating-conic-gradient(#bbf7d0 0 25%,#fff 0 50%) 0 0/36px 36px',spec:{type:'tile',kind:'checker',a:'#bbf7d0',b:'#ffffff'}},
+      {name:'Blue checker',css:'repeating-conic-gradient(#bfdbfe 0 25%,#fff 0 50%) 0 0/36px 36px',spec:{type:'tile',kind:'checker',a:'#bfdbfe',b:'#ffffff'}},
+      {name:'Gold stripes',css:'repeating-linear-gradient(45deg,#fde68a 0 18px,#fff 18px 36px)',spec:{type:'tile',kind:'stripes',a:'#fde68a',b:'#ffffff'}},
+      {name:'Teal stripes',css:'repeating-linear-gradient(45deg,#99f6e4 0 18px,#fff 18px 36px)',spec:{type:'tile',kind:'stripes',a:'#99f6e4',b:'#ffffff'}},
+      {name:'Graph paper',css:'repeating-linear-gradient(#fff 0 27px,#cbd5e1 27px 28px)',spec:{type:'tile',kind:'lines',a:'#cbd5e1',b:'#ffffff'}},
+      {name:'Purple stars',css:'#2e1065',spec:{type:'tile',kind:'stars',a:'#fde68a',b:'#2e1065'}}
     ];
     BGS.forEach(bg=>{const b=document.createElement('button');b.className='bgbtn';b.style.background=bg.css;b.textContent=bg.name;b.title='Background: '+bg.name;
       b.dataset.tile=bg.spec&&bg.spec.type==='tile'?'1':'0';b.onclick=()=>{pushUndo();bgSpec=bg.spec;if(!bg.spec)background='#fffaf0';markDirty();setStatus('Background: '+bg.name+'.');autosave()};
@@ -727,13 +1045,15 @@
       const p=canvasPos(e);
       if(tool==='brush'||tool==='eraser'){pushUndo();drawing={kind:'path',points:[{x:p.x,y:p.y}],color:tool==='eraser'?(bgSpec?'#ffffff':background):selColor,width:Number($('brushSize').value)*(tool==='eraser'?2:1),alpha:1,doodle:true};scene.push(drawing);canvas.setPointerCapture(e.pointerId);markDirty()}
       else if(tool==='fill'){floodFill(p.px,p.py,selColor)}
-      else if(tool==='stamp'){pushUndo();scene.push({kind:'shape',shape:selShapeName,x:p.x,y:p.y,size:26,color:selColor,alpha:1});markDirty();autosave()}
+      else if(tool==='stamp'){if(pendingControl){createWidget(pendingControl,p.px,p.py);pendingControl=null}else{pushUndo();scene.push({kind:'shape',shape:selShapeName,x:p.x,y:p.y,size:26,color:selColor,alpha:1});markDirty();autosave()}}
     });
     canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=canvasPos(e),last=drawing.points[drawing.points.length-1];if(Math.hypot(p.x-last.x,p.y-last.y)>2){drawing.points.push({x:p.x,y:p.y});markDirty()}});
     canvas.addEventListener('pointerup',()=>{if(drawing){if(drawing.color!==background)doodleStrokes.push(drawing);drawing=null;autosave();setStatus('Nice doodle! Undo is in the Toolbox if you want it back.')}});
     canvas.addEventListener('dragover',e=>e.preventDefault());
     canvas.addEventListener('drop',e=>{e.preventDefault();let d;try{d=JSON.parse(e.dataTransfer.getData('text/plain'))}catch(_){return}const p=canvasPos(e);
-      if(d.kind==='shape'){pushUndo();scene.push({kind:'shape',shape:d.shape,x:p.x,y:p.y,size:26,color:d.color||selColor,alpha:1});markDirty();autosave();return}
+      if(d.kind==='control'){createWidget(d.control,p.px,p.py);return}
+      if(d.kind==='shape'){if(Math.hypot(p.x-turtle.x,p.y-turtle.y)<38){turtleGlyph=d.shape;turtleShapeImg=null;turtle.visible=true;markDirty();autosave();setStatus('Turtle shape: '+d.shape+'.');return}
+        pushUndo();scene.push({kind:'shape',shape:d.shape,x:p.x,y:p.y,size:26,color:d.color||selColor,alpha:1});markDirty();autosave();return}
       if(d.kind==='color'){pickColor(d.hex,d.name,false);
         if(e.ctrlKey||e.metaKey){floodFill(p.px,p.py,d.hex)}
         else if(Math.hypot(p.x-turtle.x,p.y-turtle.y)<34){finishStroke();turtle.color=d.hex;markDirty();setStatus('Pen color: '+d.name+'.')}
@@ -769,9 +1089,9 @@
     function lPrint(text,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=text;lLog.appendChild(d);lLog.scrollTop=lLog.scrollHeight}
     async function runListener(){
       const src=lInput.value.trim();if(!src)return;
-      lHistory.unshift(src);lHistIdx=-1;lPrint('? '+src,'cmd');lInput.value='';
+      lHistory.unshift(src);lHistIdx=-1;lPrint('> '+src,'cmd');lInput.value='';
       runToken++;if(tween){const r=tween.resolve;tween=null;r()}finishStroke();const token=runToken;callDepth=0;stepCount=0;listenerEcho=true;
-      try{extractProcedures(code.value);const tokens=extractProcedures(src,true);
+      try{extractProcedures(code.value);if(typeof noteDefinitions==='function')noteDefinitions(code.value,false);const tokens=extractProcedures(src,true);if(typeof noteDefinitions==='function')noteDefinitions(src,true);
         if(tokens.length)await executeTokens(tokens,globalEnv(),token);
         finishStroke();markDirty();if(procedures.size&&/^TO\s/i.test(src))lPrint('Defined. Now try calling it!');
       }catch(e){if(!(e instanceof StopSignal))lPrint(e.message||String(e),'err')}
@@ -783,11 +1103,11 @@
       else if(e.key==='ArrowUp'){e.preventDefault();if(lHistIdx<lHistory.length-1){lHistIdx++;lInput.value=lHistory[lHistIdx]}}
       else if(e.key==='ArrowDown'){e.preventDefault();if(lHistIdx>0){lHistIdx--;lInput.value=lHistory[lHistIdx]}else{lHistIdx=-1;lInput.value=''}}
     });
-    function togglePause(){paused=!paused;const label=paused?'Continue':'Pause';$('pauseBtn').textContent=label;$('listenerPause').textContent=label;$('pauseBtn').classList.toggle('on',paused);
+    function togglePause(){paused=!paused;const label=paused?'Continue':'Pause';$('pauseBtn').title=label+' (F4)';$('pauseBtn').setAttribute('aria-label',label);$('listenerPause').textContent=label;$('listenerPause').classList.toggle('on',paused);$('pauseBtn').classList.toggle('on',paused);
       
       setStatus(paused?'Paused. Press Continue to keep going.':'Continuing…');markDirty()}
     $('pauseBtn').onclick=togglePause;$('listenerPause').onclick=togglePause;
-    const stopAll=()=>{runToken++;paused=false;$('pauseBtn').textContent='Pause';$('listenerPause').textContent='Pause';if(tween){const r=tween.resolve;tween=null;r()}finishStroke();markDirty();setStatus('Stopped. You can change the program and try again.')};
+    const stopAll=()=>{runToken++;paused=false;$('pauseBtn').title='Pause (F4)';$('pauseBtn').setAttribute('aria-label','Pause');$('pauseBtn').classList.remove('on');$('listenerPause').textContent='Pause';$('listenerPause').classList.remove('on');if(tween){const r=tween.resolve;tween=null;r()}finishStroke();markDirty();setStatus('Stopped. You can change the program and try again.')};
     $('listenerStop').onclick=stopAll;
 
     /* Help — searchable command reference */
@@ -818,14 +1138,51 @@
       ['DATE / TIME / MILLISECONDS','Clock reporters'],['COLORS','List of color names'],['CLEARTEXT','Clear the output area'],
       ['RUN [ FD 50 ]','Run a list as commands'],['TEST / IFT / IFF','Test once, branch later']
     ];
+    const PROPERTIES=[
+      ['PENCOLOR','Report the turtle pen color'],['BACKGROUND','Report the Graphics background color'],
+      ['WIDTH','Report the pen width'],['PEN','Report PENPAINT, PENERASE, or PENREVERSE'],
+      ['PENDOWN?','TRUE when the pen is down'],['SHOWN?','TRUE when the turtle is shown'],
+      ['OPACITY','Report pen opacity'],['SPEED','Report turtle speed'],['TURTLESIZE','Report turtle size'],
+      ['POS / XCOR / YCOR','Report turtle position'],['HEADING','Report turtle heading'],
+      ['COLORS','Report color names'],['BOUNDS','Report Graphics bounds'],
+      ['SETPC "RED','Set pen color property'],['SETBG "SKYBLUE','Set background property'],
+      ['SETWIDTH 5','Set pen width property'],['SETOPACITY 50','Set pen opacity property'],
+      ['SETSPEED 3','Set turtle speed property'],['SETTURTLESIZE 2','Set turtle size property']
+    ];
+    let helpMode='home',helpHistory=['home'],helpHistoryIndex=0;
+    function setHelpMode(mode,record=true){
+      helpMode=mode;
+      if(record&&helpHistory[helpHistoryIndex]!==mode){helpHistory=helpHistory.slice(0,helpHistoryIndex+1);helpHistory.push(mode);helpHistoryIndex=helpHistory.length-1}
+      $('helpHome').classList.toggle('on',mode==='home');
+      $('helpCommands').classList.toggle('on',mode==='commands');
+      $('helpProperties').classList.toggle('on',mode==='properties');
+      $('helpPrev').disabled=helpHistoryIndex<=0;$('helpNext').disabled=helpHistoryIndex>=helpHistory.length-1;
+      renderHelp($('helpSearch').value);
+    }
     function renderHelp(q){const grid=$('helpGrid');grid.innerHTML='';const needle=(q||'').toLowerCase();
-      HELP.filter(([c,d])=>!needle||c.toLowerCase().includes(needle)||d.toLowerCase().includes(needle)).forEach(([c,d])=>{
+      if(helpMode==='home'&&!needle){
+        grid.innerHTML='<div class="help-home"><h3>Logo Help</h3><p>Search for a command, browse Commands or Properties, and click an entry to insert it into the Editor.</p><p><strong>Manual</strong> · Workspace · Data · Program Flow · Turtles and Drawing · Widgets · Robots</p><div class="help-cats"></div></div>';
+        const cats=grid.querySelector('.help-cats');
+        [['Commands','commands'],['Properties','properties'],['Missions','missions'],['Toolbox','toolbox'],['Blocks','blocks'],['Hot Keys','hotkeys']].forEach(([label,mode])=>{
+          const b=document.createElement('button');b.className='tbtn';b.textContent=label;
+          b.onclick=()=>{if(mode==='missions')applyLayout('missions');else if(mode==='toolbox')toggleToolbox(true);else if(mode==='blocks')toggleBlocks(true);else if(mode==='hotkeys')$('hotkeysModal').classList.add('open');else setHelpMode(mode)};
+          cats.appendChild(b)});
+        return;
+      }
+      const source=helpMode==='properties'?PROPERTIES:HELP;
+      source.filter(([c,d])=>!needle||c.toLowerCase().includes(needle)||d.toLowerCase().includes(needle)).forEach(([c,d])=>{
         const b=document.createElement('button');b.className='help-item';b.innerHTML='<code></code><span></span>';
         b.querySelector('code').textContent=c;b.querySelector('span').textContent=d;
-        b.title='Insert into program';b.onclick=()=>{const a=code.selectionStart;code.setRangeText(c+'\n',a,code.selectionEnd,'end');updateGutter();autosave();code.focus();setStatus('Inserted '+c+' into your program.')};
+        b.title='Insert into program';b.onclick=()=>{showPanel('editorPanel');const a=code.selectionStart;code.setRangeText(c+'\n',a,code.selectionEnd,'end');updateGutter();autosave();code.focus();setStatus('Inserted '+c+' into your program.')};
         grid.appendChild(b)});
-      if(!grid.children.length)grid.innerHTML='<p class="tiny">No commands match — try “fill”, “color”, or “repeat”.</p>'}
-    $('helpSearch').addEventListener('input',e=>renderHelp(e.target.value));renderHelp('');
+      if(!grid.children.length)grid.innerHTML='<p class="tiny">No Help entries match — try “fill”, “color”, or “repeat”.</p>'}
+    $('helpSearch').addEventListener('input',e=>{if(e.target.value&&helpMode==='home')setHelpMode('commands');else renderHelp(e.target.value)});
+    $('helpHome').onclick=()=>setHelpMode('home');
+    $('helpCommands').onclick=()=>setHelpMode('commands');
+    $('helpProperties').onclick=()=>setHelpMode('properties');
+    $('helpPrev').onclick=()=>{if(helpHistoryIndex>0){helpHistoryIndex--;setHelpMode(helpHistory[helpHistoryIndex],false)}};
+    $('helpNext').onclick=()=>{if(helpHistoryIndex<helpHistory.length-1){helpHistoryIndex++;setHelpMode(helpHistory[helpHistoryIndex],false)}};
+    setHelpMode('home',false);
 
     /* Panels, views */
     document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const p=$(b.dataset.toggle);p.classList.toggle('hidden-panel');if(!p.classList.contains('hidden-panel'))p.scrollIntoView({behavior:'smooth',block:'nearest'})});
@@ -838,13 +1195,53 @@
       show($('toolboxPanel'),v==='all'||v==='toolbox');show($('listenerPanel'),v==='all'||v==='basic'||v==='edit');
       show($('helpPanel'),v==='all');setStatus('View: '+e.target.selectedOptions[0].text+'.')});
 
-    /* Files: save/load .lgo, picture PNG */
+    /* Files: Load, Save dialog, environment, Graphics picture */
     function download(name,href){const a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove()}
-    $('saveBtn').onclick=()=>{const blob=new Blob([code.value],{type:'text/plain'});download('my-logo-program.lgo',URL.createObjectURL(blob));setStatus('Saved my-logo-program.lgo — Load brings it back anytime.')};
+    function downloadText(name,text,type='text/plain'){download(name,URL.createObjectURL(new Blob([text],{type})))}
+    function saveEditorFile(){downloadText('my-logo-program.lgo',code.value);setStatus('Saved my-logo-program.lgo — Load brings it back anytime.')}
+    function workspaceData(kind){return{type:'logo-'+kind,version:1,code:code.value,lessonIndex,scene,background,bgSpec,
+      turtle:{x:turtle.x,y:turtle.y,heading:turtle.heading,color:turtle.color,width:turtle.width,visible:turtle.visible,speed:turtle.speed,size:turtle.size},
+      turtleGlyph,widgets,blockProgram,layout:$('viewSel').value,settings:{grid:gridVisible,autosave:autosaveEnabled,font:editorFontSize,voice:selectedVoiceName},printName:$('printName').value}}
+    function saveWorkspaceFile(kind){downloadText('my-logo-'+kind+'.json',JSON.stringify(workspaceData(kind),null,2),'application/json');setStatus('Saved my-logo-'+kind+'.json.')}
+    function restoreWorkspaceData(o){
+      if(!o||typeof o.code!=='string')throw new Error('That is not a Logo workspace or environment file.');
+      pushUndo();code.value=o.code;updateGutter();scene=o.scene||[];background=o.background||'#fffaf0';bgSpec=o.bgSpec||null;
+      if(o.turtle)Object.assign(turtle,o.turtle);turtleGlyph=o.turtleGlyph||null;widgets=o.widgets||[];blockProgram=o.blockProgram||[];
+      if(typeof renderWidgets==='function')renderWidgets();if(typeof updateBlocksStatus==='function')updateBlocksStatus();
+      if(o.settings){gridVisible=o.settings.grid!==false;autosaveEnabled=o.settings.autosave!==false;selectedVoiceName=o.settings.voice||'';
+        if(o.settings.font&&typeof setEditorFont==='function')setEditorFont(o.settings.font)}
+      if(o.printName)$('printName').value=o.printName;
+      if(o.layout&&typeof applyLayout==='function')applyLayout(o.layout);
+      finishStroke();markDirty();autosave();
+    }
+    function loadImageData(src,name){
+      const img=new Image();img.onload=()=>{pushUndo();const scale=Math.min((width*.82)/img.naturalWidth,(height*.82)/img.naturalHeight,1);
+        const w=Math.max(20,img.naturalWidth*scale),h=Math.max(20,img.naturalHeight*scale);
+        scene.push({kind:'image',src,x:-w/2,y:h/2,w,h,alpha:1});markDirty();autosave();setStatus('Loaded image '+(name||'')+' onto Graphics.')};
+      img.onerror=()=>setStatus('That image could not be loaded.',true);img.src=src;
+    }
     $('loadBtn').onclick=()=>$('fileInput').click();
-    $('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{pushUndo();code.value=t;updateGutter();autosave();setStatus('Loaded '+f.name+' — press Run!')});e.target.value=''});
+    $('loadImageBtn').onclick=()=>$('imageInput').click();
+    $('imageInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>loadImageData(r.result,f.name);r.readAsDataURL(f);e.target.value=''});
+    $('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
+      try{
+        if(f.type.startsWith('image/')){const r=new FileReader();r.onload=()=>loadImageData(r.result,f.name);r.readAsDataURL(f);return}
+        const t=await f.text();
+        if(f.name.toLowerCase().endsWith('.json')){restoreWorkspaceData(JSON.parse(t));setStatus('Loaded '+f.name+' — workspace restored.');return}
+        pushUndo();code.value=t;updateGutter();autosave();showPanel('editorPanel');code.focus();
+        setStatus('Loaded '+f.name+' — press Run (Cmd/Ctrl+D)!');
+      }catch(err){setStatus(err.message||'That file could not be loaded.',true)}});
     function cleanCanvasURL(){hideTurtleFlag=true;hideGridFlag=true;render();const url=canvas.toDataURL('image/png');hideTurtleFlag=hideGridFlag=false;markDirty();return url}
-    $('pngBtn').onclick=()=>{download('my-drawing.png',cleanCanvasURL());setStatus('Saved my-drawing.png.')};
+    $('pngBtn').onclick=()=>{download('my-drawing.png',cleanCanvasURL());setStatus('Saved Graphics as my-drawing.png.')};
+    $('saveEnvBtn').onclick=()=>saveWorkspaceFile('environment');
+    document.querySelectorAll('[data-save-kind]').forEach(b=>b.onclick=()=>{
+      const kind=b.dataset.saveKind;$('saveModal').classList.remove('open');
+      if(kind==='editor')saveEditorFile();
+      else if(kind==='workspace'||kind==='environment')saveWorkspaceFile(kind);
+      else if(kind==='drawing')$('pngBtn').click();
+      else if(kind==='blocks'){downloadText('my-logo-blocks.txt',blockProgram.join('\n')||'; No Blocks inserted yet.\n');setStatus('Saved Blocks code.')}
+      else if(kind==='files'){downloadText('logo-files.json',JSON.stringify({'~FILES':{'program.lgo':code.value,'drawing.png':cleanCanvasURL(),'blocks.txt':blockProgram.join('\n')}},null,2),'application/json');setStatus('Saved ~FILES bundle.')}
+    });
 
     /* Print-to-fit US Letter */
     let printOrient='portrait';
@@ -882,7 +1279,7 @@
 
     /* Shape Editor lite */
     const sCan=$('shapeCanvas'),sCtx=sCan.getContext('2d');let sDrawing=false,sErase=false;
-    $('shapeBtn').onclick=()=>$('shapeModal').classList.add('open');
+    /* Shape Editor opens from Tools > Shape Editor. */
     function sPos(e){const r=sCan.getBoundingClientRect();return{x:(e.clientX-r.left)*sCan.width/r.width,y:(e.clientY-r.top)*sCan.height/r.height}}
     sCan.addEventListener('pointerdown',e=>{sDrawing=true;sCan.setPointerCapture(e.pointerId);const p=sPos(e);sCtx.beginPath();sCtx.moveTo(p.x,p.y);sStroke(p)});
     sCan.addEventListener('pointermove',e=>{if(sDrawing)sStroke(sPos(e))});
@@ -920,16 +1317,17 @@
 
     /* Autosave + restore (this browser only) */
     let saveTimer=null;
-    function autosave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{
+    function autosave(){clearTimeout(saveTimer);if(!autosaveEnabled){const el=$('saveState');if(el)el.textContent='Autosave off';return}saveTimer=setTimeout(()=>{try{
       localStorage.setItem('logo-studio-autosave',JSON.stringify({code:code.value,lessonIndex,scene,background,bgSpec,
         turtle:{x:turtle.x,y:turtle.y,heading:turtle.heading,color:turtle.color,width:turtle.width,visible:turtle.visible},
-        turtleGlyph,printName:$('printName').value,savedAt:Date.now()}))}catch(e){}},350)}
+        turtleGlyph,widgets,blockProgram,settings:{grid:gridVisible,font:editorFontSize,voice:selectedVoiceName},printName:$('printName').value,savedAt:Date.now()}));const el=$('saveState');if(el)el.textContent='Autosaved in this browser'}catch(e){}},350)}
     code.addEventListener('input',autosave);
     function restoreAutosave(){try{const raw=localStorage.getItem('logo-studio-autosave');if(!raw)return false;
       const o=JSON.parse(raw);if(!o||typeof o.code!=='string')return false;
       showLesson(clamp(o.lessonIndex||0,0,lessons.length-1));
       code.value=o.code;updateGutter();scene=o.scene||[];background=o.background||'#fffaf0';bgSpec=o.bgSpec||null;
-      if(o.turtle)Object.assign(turtle,o.turtle);turtleGlyph=o.turtleGlyph||null;
+      if(o.turtle)Object.assign(turtle,o.turtle);turtleGlyph=o.turtleGlyph||null;widgets=o.widgets||[];blockProgram=o.blockProgram||[];
+      if(o.settings){gridVisible=o.settings.grid!==false;selectedVoiceName=o.settings.voice||'';if(o.settings.font)editorFontSize=o.settings.font}
       if(o.printName)$('printName').value=o.printName;
       finishStroke();markDirty();setStatus('Welcome back — your last program and drawing were restored from autosave.');
       return true}catch(e){return false}}
@@ -958,72 +1356,443 @@
       'Controls':[['button','ball','#0c8f73'],['slider','ring','#2563eb'],['checkbox','gem','#f8fafc'],['star button','star','#eab308'],['heart button','heart','#ec4899'],['bell button','bell','#f59e0b'],['play','gem','#16a34a'],['pause','gem','#64748b'],['home','house','#0d9488'],['sun','sun','#eab308'],['moon','moon','#334155'],['flag','leaf','#dc2626']]
     };
     const catSel=$('catSel');
-    ['Colors','Backgrounds','Tiled Backgrounds',...Object.keys(CATALOG)].forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;catSel.appendChild(o)});
-    catSel.value='Shapes';
+    ['Animals','Backgrounds','Birds','Cards','Colors','Controls','Dice','Juggling','Music','Other','Plants','Robots','Sealife','Shapes','Tiled Backgrounds','Vehicles']
+      .forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;catSel.appendChild(o)});
+    catSel.value='Colors';
     function renderCategory(){
       const cat=catSel.value,grid=$('shapeGrid');
-      $('catInfo').textContent=cat==='Colors'?'154 swatches above — drag to turtle (pen) or canvas (background).':
-        cat.includes('Background')?'Background choices above — click to set the scene.':
-        (CATALOG[cat]?CATALOG[cat].length+' sprites — click one, then click the canvas to stamp. Drag works too.':'');
+      $('colorTools').style.display=cat==='Colors'?'':'none';
+      $('bgTools').style.display=cat.includes('Background')?'':'none';
+      $('shapeTools').style.display=CATALOG[cat]?'':'none';
+      $('shapeToolsLabel').textContent=cat==='Controls'?'Controls':'Shapes & animals';
+      $('shapeToolsHint').textContent=cat==='Controls'?'Drag one onto Graphics to create a widget — or click one, then click Graphics.':'Click one, then click the canvas to stamp it — or drag it there.';
+      $('catInfo').textContent=cat==='Colors'?'154 colors, starting with the 16 basic numbered colors. Drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill.':
+        cat.includes('Background')?'16 choices — click to set the scene.':
+        cat==='Controls'?'12 controls — drag one onto Graphics to create a widget, or click one and then click Graphics.':
+        (CATALOG[cat]?CATALOG[cat].length+' items — drag to Graphics to stamp, or onto the turtle to assign its shape. Click, then click Graphics, also stamps.':'');
       [...$('bgGrid').children].forEach(el=>{el.style.display=(cat==='Tiled Backgrounds'&&el.dataset.tile!=='1')||(cat==='Backgrounds'&&el.dataset.tile==='1')?'none':''});
       if(!CATALOG[cat]){grid.innerHTML='';return}
       grid.innerHTML='';
       CATALOG[cat].forEach(([label,shape,color])=>{
-        const b=document.createElement('button');b.className='shapebtn';b.title='Stamp: '+label;b.setAttribute('aria-label','Stamp '+label);b.draggable=true;
+        const b=document.createElement('button');b.className='shapebtn';b.draggable=true;
+        b.title=(cat==='Controls'?'Create widget: ':'Stamp / assign: ')+label;b.setAttribute('aria-label',b.title);
         const cv=document.createElement('canvas');cv.width=cv.height=72;cv.style.width=cv.style.height='38px';
         const cc=cv.getContext('2d');cc.translate(36,36);drawShape(cc,shape,26,color);b.appendChild(cv);
         b.onclick=()=>{selShapeName=shape;selShape=label;selColor=color;$('selSwatch').style.background=color;
-          [...grid.children].forEach(x=>x.classList.toggle('sel',x===b));setTool('stamp')};
-        b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify({kind:'shape',shape,color}));
+          pendingControl=cat==='Controls'?label:null;
+          [...grid.children].forEach(x=>x.classList.toggle('sel',x===b));setTool('stamp');
+          if(pendingControl)setStatus('Click Graphics to place the '+label+' widget.')};
+        b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify(cat==='Controls'?{kind:'control',control:label}:{kind:'shape',shape,color}));
         grid.appendChild(b)});
     }
     catSel.addEventListener('change',renderCategory);renderCategory();
     /* drop with sprite color */
     const _origDrop=null;
-    /* Panel header controls: ? collapse maximize close */
+    /* ===== Terrapin-style shell: panels, menus, shortcuts, Blocks, widgets ===== */
+    const stageCard=$('graphicsPanel'),cheatCard=document.querySelector('.cheat');
+    const panelByName={graphics:stageCard,editor:codeCard,listener:$('listenerPanel'),help:$('helpPanel'),toolbox:$('toolboxPanel'),blocks:$('blocksPanel'),missions:lessonCard};
+    let lastPanel=codeCard;
+    function panelTitle(panel){return panel.querySelector('.panel-head h2,.code-head strong,.stage-head strong')?.textContent||panel.dataset.panel||'Panel'}
+    function updateMenuChecks(){
+      const state={graphics:!stageCard.classList.contains('hidden-panel'),listener:!$('listenerPanel').classList.contains('hidden-panel'),
+        help:!$('helpPanel').classList.contains('hidden-panel'),editor:!codeCard.classList.contains('hidden-panel'),
+        toolbox:!$('toolboxPanel').classList.contains('hidden-panel'),blocks:!$('blocksPanel').classList.contains('hidden-panel'),
+        iconbar:!$('iconToolbar').classList.contains('hidden-bar')};
+      document.querySelectorAll('[data-check]').forEach(el=>el.textContent=state[el.dataset.check]?'✓':'');
+      $('toolboxBtn').classList.toggle('on',state.toolbox);$('helpBtn').classList.toggle('on',state.help);
+      $('tbEditor').classList.toggle('on',state.editor);
+    }
+    function focusPanel(panel){
+      if(!panel||panel.classList.contains('hidden-panel'))return;
+      document.querySelectorAll('.panel-focus').forEach(el=>el.classList.remove('panel-focus'));
+      panel.classList.add('panel-focus');lastPanel=panel;
+      const target=panel===codeCard?code:panel===$('listenerPanel')?lInput:panel===$('helpPanel')?$('helpSearch'):
+        panel===$('toolboxPanel')?catSel:panel.querySelector('button,input,select,textarea');
+      if(target)target.focus({preventScroll:true});
+    }
+    function showPanel(id){const panel=$(id);if(panel){panel.classList.remove('hidden-panel','collapsed');updateMenuChecks();requestAnimationFrame(()=>{resizeCanvas();markDirty()})}return panel}
+    function togglePanel(panel,force){
+      const show=force!==undefined?force:panel.classList.contains('hidden-panel');
+      panel.classList.toggle('hidden-panel',!show);if(show)panel.classList.remove('collapsed');
+      updateMenuChecks();requestAnimationFrame(()=>{resizeCanvas();markDirty();if(show)focusPanel(panel)});
+      return show;
+    }
+    function toggleToolbox(force){return togglePanel($('toolboxPanel'),force)}
+    function toggleBlocks(force){return togglePanel($('blocksPanel'),force)}
     function addPanelControls(panel,head,title){
       if(!panel||!head||head.dataset.ctl)return;head.dataset.ctl='1';
-      const mk=(label,tip,fn)=>{const b=document.createElement('button');b.className='pctl';b.textContent=label;b.title=tip;b.setAttribute('aria-label',tip+' '+title);b.onclick=fn;head.appendChild(b);return b};
-      mk('?','About this panel',()=>{setStatus(title+': '+(panel.querySelector('.tiny')?.textContent||''));$('helpPanel').classList.remove('hidden-panel')});
-      mk('▾','Collapse or expand',()=>panel.classList.toggle('collapsed'));
-      mk('⛶','Maximize or restore',()=>panel.classList.toggle('maxed'));
-      mk('✕','Close panel',()=>panel.classList.add('hidden-panel'));
+      const mk=(label,tip,fn)=>{const b=document.createElement('button');b.className='pctl';b.textContent=label;b.title=tip;b.setAttribute('aria-label',tip+' '+title);
+        b.onclick=e=>{e.stopPropagation();fn(b)};head.appendChild(b);return b};
+      mk('?','Panel Help',()=>panelHelp(panel));
+      mk('▾','Collapse or expand',b=>{panel.classList.toggle('collapsed');b.textContent=panel.classList.contains('collapsed')?'▸':'▾';requestAnimationFrame(resizeCanvas)});
+      mk('⛶','Maximize or restore',()=>{panel.classList.toggle('maxed');requestAnimationFrame(()=>{resizeCanvas();markDirty()})});
+      mk('✕','Close panel',()=>togglePanel(panel,false));
+      head.addEventListener('pointerdown',()=>{lastPanel=panel;
+        document.querySelectorAll('.panel-focus').forEach(el=>el.classList.remove('panel-focus'));panel.classList.add('panel-focus')});
     }
-    document.querySelectorAll('.panel').forEach(p=>addPanelControls(p,p.querySelector('.panel-head'),p.querySelector('h2')?.textContent||'Panel'));
-    const stageCard=document.querySelector('.stage-card');
-    const stageHead=document.createElement('div');stageHead.className='stage-head';
-    stageHead.innerHTML='<strong>Graphics</strong><span class="tiny">Turtle canvas — doodle tools live in the Toolbox</span>';
+    const stageHead=document.createElement('div');stageHead.className='stage-head';stageHead.innerHTML='<strong>Graphics</strong>';
     stageCard.insertBefore(stageHead,stageCard.firstChild);
     addPanelControls(stageCard,stageHead,'Graphics');
     addPanelControls(codeCard,codeCard.querySelector('.code-head'),'Editor');
-    /* Toolbox floats like a palette */
-    document.querySelectorAll('[data-toggle="toolboxPanel"]').forEach(b=>b.addEventListener('click',()=>$('toolboxPanel').classList.toggle('floating')));
-    /* Toolbar wiring */
-    $('tbEditor').onclick=()=>{codeCard.classList.remove('hidden-panel');code.focus();codeCard.scrollIntoView({behavior:'smooth',block:'nearest'})};$('tbUndo').onclick=doUndo;$('tbRedo').onclick=doRedo;$('tbStop').onclick=stopAll;
-    $('editorSave').onclick=()=>$('saveBtn').click();
-    $('btBtn').onclick=async()=>{
-      if(!navigator.bluetooth){setStatus('Bluetooth robots (Bee-Bot / Blue-Bot style) need Chrome with Web Bluetooth — this browser does not offer it. Robot control is Tier 3; everything else works right here.',true);return}
-      try{setStatus('Looking for a Bluetooth robot…');const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
-        setStatus('Found “'+(dev.name||'device')+'”. Robot driving commands arrive in Tier 3 — for now the turtle on screen is yours to command.')}
-      catch(e){setStatus('No Bluetooth device chosen — that is fine, the on-screen turtle is ready.')}};
-    $('quitBtn').onclick=()=>{autosave();setStatus('Saved! Your program and drawing are autosaved in this browser — close the tab whenever you like, they will be here when you return. Bye for now!')};
-    /* Views incl. 2x2 studio default */
-    function applyView(v){
+    document.querySelectorAll('.panel').forEach(p=>addPanelControls(p,p.querySelector('.panel-head'),panelTitle(p)));
+    function panelHelp(panel){
+      showPanel('helpPanel');setHelpMode('home');
+      setStatus(panelTitle(panel)+': '+(panel.dataset.about||''));
+      if(typeof lPrint==='function')lPrint(panelTitle(panel)+': '+(panel.dataset.about||''),'note');
+    }
+
+    /* Layouts */
+    function applyLayout(v){
       const show=(el,on)=>el&&el.classList.toggle('hidden-panel',!on);
+      document.body.dataset.view=v;$('viewSel').value=v;
+      show(stageCard,true);
       show(lessonCard,v==='missions'||v==='everything');
       show(codeCard,v!=='basic');
       show($('toolboxPanel'),v==='toolbox'||v==='everything');
-      show($('listenerPanel'),v!=='missions'&&v!=='toolbox');
+      show($('blocksPanel'),false);
+      show($('listenerPanel'),v==='all'||v==='basic'||v==='edit'||v==='everything');
       show($('helpPanel'),v==='all'||v==='everything');
-      if(v==='toolbox')$('toolboxPanel').classList.add('floating');else $('toolboxPanel').classList.remove('floating');
-      resizeCanvas();markDirty();
+      show(cheatCard,v==='missions'||v==='everything');
+      if(v==='missions'&&cheatCard)cheatCard.open=false;
+      document.querySelectorAll('.maxed').forEach(el=>el.classList.remove('maxed'));
+      updateMenuChecks();requestAnimationFrame(()=>{resizeCanvas();markDirty()});
     }
-    $('viewSel').addEventListener('change',e=>{applyView(e.target.value);setStatus('View: '+e.target.selectedOptions[0].text+'.')});
-    applyView('all');
+    function applyView(v){applyLayout(v)}
+    $('viewSel').addEventListener('change',e=>applyLayout(e.target.value));
+    document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{$('layoutModal').classList.remove('open');applyLayout(b.dataset.layout);
+      setStatus('Layout: '+b.querySelector('strong').textContent+'.')});
+    function resetLayout(){
+      $('iconToolbar').classList.remove('hidden-bar');
+      document.querySelectorAll('.collapsed,.maxed').forEach(el=>el.classList.remove('collapsed','maxed'));
+      applyLayout('all');setStatus('Layout reset: Graphics, Editor, Listener, Help.');
+    }
 
-    pickColor(selColor,selColorName,false);window.__t1ready=true;
+    /* Editor syntax highlighting + current line */
+    const highlightEl=$('codeHighlight'),currentLineEl=$('currentLine');
+    const KEYWORDS=new Set(['TO','END','REPEAT','IF','IFELSE','FOR','FOREACH','WHILE','UNTIL','DO.WHILE','DO.UNTIL','TEST','IFTRUE','IFFALSE','IFT','IFF','STOP','OUTPUT','OP','MAKE','LOCAL','LMAKE','RUN','AND','OR','NOT','TRUE','FALSE']);
+    const COMMANDS=new Set(['FD','FORWARD','BK','BACK','RT','RIGHT','LT','LEFT','PU','PENUP','PD','PENDOWN','HT','HIDETURTLE','ST','SHOWTURTLE','CS','CLEARSCREEN','CLEAN','HOME','SETXY','SETPOS','SETX','SETY','SETH','SETHEADING','SETPC','SETPENCOLOR','SETBG','SETBACKGROUND','SETW','SETWIDTH','SETPENSIZE','FILL','ARC','CIRCLE','DOT','STAMP','STAMPOVAL','STAMPRECT','TT','TURTLETEXT','LABEL','PRINT','SHOW','TYPE','SAY','WAIT','RANDOM','PICK','ITEM','FIRST','LAST','COUNT','SUM','PRODUCT','MIN','MAX','SQRT','SIN','COS','TAN','PI','GRIDON','GRIDOFF','WRAP','FENCE','WINDOW']);
+    function escapeHtml(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+    function highlightCode(src){
+      return src.split('\n').map(line=>{
+        const comment=line.indexOf(';');let body=comment>=0?line.slice(0,comment):line;const tail=comment>=0?line.slice(comment):'';
+        body=body.replace(/("[^\s\[\]()]+|:[A-Za-z_][\w.?!]*|-?\d+(?:\.\d+)?|\[|\]|\(|\)|[A-Za-z_][\w.?!]*)/g,token=>{
+          const up=token.toUpperCase();let cls='';
+          if(token.startsWith('"'))cls='tok-str';else if(token.startsWith(':'))cls='tok-var';
+          else if(/^-?\d/.test(token))cls='tok-num';else if('[]()'.includes(token))cls='tok-br';
+          else if(KEYWORDS.has(up))cls='tok-kw';else if(COMMANDS.has(up)||procedures.has(canon(up)))cls='tok-cmd';
+          return cls?'<span class="'+cls+'">'+escapeHtml(token)+'</span>':escapeHtml(token);
+        });
+        return body+(tail?'<span class="tok-com">'+escapeHtml(tail)+'</span>':'');
+      }).join('\n')+'\n';
+    }
+    function refreshEditor(){
+      if(!highlightEl)return;
+      highlightEl.innerHTML=highlightCode(code.value);
+      highlightEl.scrollTop=code.scrollTop;highlightEl.scrollLeft=code.scrollLeft;
+      const line=code.value.slice(0,code.selectionStart).split('\n').length-1;
+      const lh=editorFontSize*1.55;
+      currentLineEl.style.top=(10+line*lh-code.scrollTop)+'px';
+      currentLineEl.style.height=lh+'px';
+    }
+    window.__editorReady=true;
+    code.addEventListener('input',refreshEditor);
+    code.addEventListener('scroll',refreshEditor);
+    code.addEventListener('click',refreshEditor);
+    code.addEventListener('keyup',refreshEditor);
+    code.addEventListener('drop',e=>{
+      const text=e.dataTransfer.getData('text/plain');if(!text||text.startsWith('{'))return;
+      e.preventDefault();insertIntoEditor(text);
+    });
+    function insertIntoEditor(text){
+      showPanel('editorPanel');const a=code.selectionStart;
+      const prefix=a>0&&!code.value.slice(0,a).endsWith('\n')?'\n':'';
+      code.setRangeText(prefix+text+'\n',a,code.selectionEnd,'end');
+      updateGutter();autosave();code.focus();refreshEditor();
+    }
+    function setEditorFont(size){
+      editorFontSize=clamp(Math.round(size),11,24);
+      document.documentElement.style.setProperty('--editor-font',editorFontSize+'px');
+      const el=$('settingFontSize');if(el)el.textContent=editorFontSize;
+      updateGutter();refreshEditor();autosave();
+    }
 
-    new ResizeObserver(()=>resizeCanvas()).observe(canvas);resizeCanvas();if(!restoreAutosave())showLesson(0);
+    /* Procedure definition messages, Listener style */
+    function noteDefinitions(src,announce){
+      const names=[...String(src).matchAll(/^\s*TO\s+([^\s]+)/gim)].map(m=>canon(m[1]));
+      for(const name of names){
+        if(announce&&definedProcedureNames.has(name)&&typeof lPrint==='function')lPrint(name+' redefined','note');
+        definedProcedureNames.add(name);
+      }
+      return names;
+    }
+
+    /* Widgets created from Toolbox Controls */
+    function widgetLabel(kind){return kind.replace(/\b\w/g,c=>c.toUpperCase())}
+    function createWidget(kind,px,py){
+      const wrap=canvas.parentElement.getBoundingClientRect();
+      const w={id:'w'+Date.now().toString(36)+Math.floor(Math.random()*999),kind,
+        x:clamp(px/wrap.width*100,4,96),y:clamp(py/wrap.height*100,5,95),value:kind==='slider'?50:kind==='checkbox'?false:''};
+      widgets.push(w);renderWidgets();autosave();setStatus('Created '+kind+' widget on Graphics. Drag it to move; right-click removes it.');
+      return w;
+    }
+    function renderWidgets(){
+      const layer=$('widgetLayer');layer.innerHTML='';
+      for(const w of widgets){
+        let el;
+        if(w.kind==='slider'){
+          el=document.createElement('label');el.className='logo-widget';
+          el.innerHTML='<span>Slider</span><input type="range" min="0" max="100" aria-label="Slider widget"><strong></strong>';
+          const input=el.querySelector('input'),val=el.querySelector('strong');input.value=w.value;val.textContent=w.value;
+          input.oninput=()=>{w.value=Number(input.value);val.textContent=w.value;globals.set('SLIDER',w.value);autosave()};
+        }else if(w.kind==='checkbox'){
+          el=document.createElement('label');el.className='logo-widget';
+          el.innerHTML='<input type="checkbox" aria-label="Checkbox widget"><span>Checkbox</span>';
+          const input=el.querySelector('input');input.checked=!!w.value;
+          input.onchange=()=>{w.value=input.checked;globals.set('CHECKBOX',input.checked);autosave()};
+        }else{
+          el=document.createElement('button');el.className='logo-widget';el.textContent=widgetLabel(w.kind);
+          el.onclick=()=>{
+            if(w.kind==='play')runCode();
+            else if(w.kind==='pause')togglePause();
+            else if(w.kind==='home'){lInput.value='HOME';runListener()}
+            else if(w.kind==='sun'){background='#fff7cc';bgSpec=null;markDirty();autosave()}
+            else if(w.kind==='moon'){background='#1e293b';bgSpec=null;markDirty();autosave()}
+            else{globals.set('WIDGET',w.kind.toUpperCase());setStatus(widgetLabel(w.kind)+' widget clicked.');if(typeof lPrint==='function')lPrint(widgetLabel(w.kind)+' clicked','note')}
+          };
+        }
+        el.style.left=w.x+'%';el.style.top=w.y+'%';el.title=widgetLabel(w.kind)+' widget — drag to move, right-click to remove';
+        el.addEventListener('pointerdown',e=>{
+          if(e.target.matches('input'))return;
+          const wrap=canvas.parentElement.getBoundingClientRect(),startX=e.clientX,startY=e.clientY,ox=w.x,oy=w.y;let moved=false;
+          const move=ev=>{if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>4)moved=true;
+            w.x=clamp(ox+(ev.clientX-startX)/wrap.width*100,3,97);w.y=clamp(oy+(ev.clientY-startY)/wrap.height*100,4,96);
+            el.style.left=w.x+'%';el.style.top=w.y+'%'};
+          const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);if(moved)autosave()};
+          addEventListener('pointermove',move);addEventListener('pointerup',up);
+        });
+        el.addEventListener('contextmenu',e=>{e.preventDefault();widgets=widgets.filter(x=>x!==w);renderWidgets();autosave();setStatus('Widget removed.')});
+        layer.appendChild(el);
+      }
+    }
+
+    /* Blocks */
+    const BLOCK_SETS={
+      beginner:[['Forward 50','FD 50','#2563eb'],['Back 50','BK 50','#2563eb'],['Right 90','RT 90','#7c3aed'],['Left 90','LT 90','#7c3aed'],
+        ['Repeat 4','REPEAT 4 [ FD 60 RT 90 ]','#d97706'],['Pen up','PU','#64748b'],['Pen down','PD','#64748b'],['Home','HOME','#0f766e'],
+        ['Clear','CS','#dc2626'],['Print Hello','PRINT "HELLO','#0891b2'],['Say Hello','SAY [HELLO]','#db2777']],
+      logo:[['Square','REPEAT 4 [ FD 80 RT 90 ]','#2563eb'],['Star','REPEAT 5 [ FD 120 RT 144 ]','#d97706'],
+        ['Set pen red','SETPC "RED','#dc2626'],['Set background sky','SETBG "SKYBLUE','#0284c7'],['Set width 5','SETW 5','#475569'],
+        ['Circle','CIRCLE 50','#7c3aed'],['Fill','FILL','#db2777'],['Random color','SETPC PICK [RED ORANGE GOLD GREEN BLUE PURPLE]','#9333ea'],
+        ['Procedure','TO SHAPE :SIZE\n  REPEAT 4 [ FD :SIZE RT 90 ]\nEND','#0f766e'],['If','IF :SIZE > 50 [ SETPC "RED ]','#b45309']]
+    };
+    function updateBlocksStatus(){$('blocksStatus').textContent=blockProgram.length?blockProgram.length+' block(s) inserted. Save > Blocks downloads their code.':'No blocks inserted yet.'}
+    function renderBlocks(tab){
+      document.querySelectorAll('[data-block-tab]').forEach(b=>b.classList.toggle('on',b.dataset.blockTab===tab));
+      const pal=$('blockPalette');pal.innerHTML='';
+      BLOCK_SETS[tab].forEach(([label,snippet,color])=>{
+        const b=document.createElement('button');b.className='logo-block';b.textContent=label;b.style.background=color;b.draggable=true;
+        b.title='Insert: '+snippet.replace(/\n/g,' ');
+        b.onclick=()=>{insertIntoEditor(snippet);blockProgram.push(snippet);updateBlocksStatus();autosave();setStatus('Inserted block: '+label+'.')};
+        b.ondragstart=e=>e.dataTransfer.setData('text/plain',snippet);
+        pal.appendChild(b);
+      });
+    }
+    document.querySelectorAll('[data-block-tab]').forEach(b=>b.onclick=()=>renderBlocks(b.dataset.blockTab));
+    $('blocksClear').onclick=()=>{blockProgram=[];updateBlocksStatus();autosave()};
+    renderBlocks('beginner');updateBlocksStatus();
+
+    /* Menus */
+    const menus=[...document.querySelectorAll('.menu')];
+    function closeMenus(){menus.forEach(m=>{m.classList.remove('open');m.querySelector('.menu-btn').setAttribute('aria-expanded','false')})}
+    menus.forEach(menu=>{
+      const btn=menu.querySelector('.menu-btn');
+      btn.onclick=e=>{e.stopPropagation();const open=menu.classList.contains('open');closeMenus();
+        if(!open){menu.classList.add('open');btn.setAttribute('aria-expanded','true');updateMenuChecks()}};
+      btn.onmouseenter=()=>{if(menus.some(m=>m.classList.contains('open'))&&!menu.classList.contains('open'))btn.click()};
+    });
+    document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
+    document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));
+
+    function activeEditable(){
+      const el=document.activeElement;
+      return el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT')?el:code;
+    }
+    async function clipboardAction(action){
+      const el=activeEditable();el.focus();
+      try{
+        if(action==='cut'||action==='copy'){
+          const text=el.value.slice(el.selectionStart,el.selectionEnd);
+          if(text)await navigator.clipboard.writeText(text);
+          if(action==='cut'&&text){el.setRangeText('',el.selectionStart,el.selectionEnd,'end');el.dispatchEvent(new Event('input',{bubbles:true}))}
+        }else if(action==='paste'){
+          const text=await navigator.clipboard.readText();
+          el.setRangeText(text,el.selectionStart,el.selectionEnd,'end');el.dispatchEvent(new Event('input',{bubbles:true}));
+        }else if(action==='select-all'){el.select()}
+      }catch(e){document.execCommand(action==='select-all'?'selectAll':action)}
+      if(el===code){updateGutter();refreshEditor()}
+    }
+    function newProcedure(){
+      showPanel('editorPanel');
+      let n=1;while(new RegExp('^\\s*TO\\s+PROCEDURE'+n+'\\b','im').test(code.value))n++;
+      const name='PROCEDURE'+n;
+      insertIntoEditor('TO '+name+'\n  \nEND');
+      const pos=code.value.lastIndexOf(name);code.focus();code.setSelectionRange(pos,pos+name.length);refreshEditor();
+      setStatus('New Procedure '+name+' — rename it, add commands, then Define with Cmd/Ctrl+D.');
+    }
+    function openInspect(kind){
+      const list=$('inspectList');list.innerHTML='';
+      const add=(title,detail,fn)=>{const b=document.createElement('button');b.innerHTML='<strong></strong><span></span>';
+        b.querySelector('strong').textContent=title;b.querySelector('span').textContent=detail;b.onclick=fn||(()=>{});list.appendChild(b)};
+      if(kind==='procedures'){
+        $('inspectTitle').textContent='Edit Procedures';
+        const names=[...code.value.matchAll(/^\s*TO\s+([^\s]+)(.*)$/gim)];
+        if(!names.length)add('No procedures yet','Tools > New Procedure creates one.');
+        names.forEach(m=>add(m[1].toUpperCase(),'Inputs:'+(m[2]||' none')+' — click to jump to it in the Editor',()=>{
+          $('inspectModal').classList.remove('open');showPanel('editorPanel');const pos=code.value.indexOf(m[0]);
+          code.focus();code.setSelectionRange(pos,pos+m[0].length);code.scrollTop=Math.max(0,(code.value.slice(0,pos).split('\n').length-2)*editorFontSize*1.55);refreshEditor()}));
+      }else if(kind==='names'){
+        $('inspectTitle').textContent='Edit Names';
+        const entries=[...globals.entries()].filter(([k])=>k!=='__env');
+        if(!entries.length)add('No names yet','MAKE "SIZE 80 creates a name.');
+        entries.forEach(([k,v])=>add(k,display(v),()=>{insertIntoEditor('MAKE "'+k+' '+display(v));$('inspectModal').classList.remove('open')}));
+      }else{
+        $('inspectTitle').textContent='Edit Properties';
+        [['Pen color',turtle.color,'SETPC "RED'],['Background',background,'SETBG "SKYBLUE'],['Pen width',turtle.width,'SETW 5'],
+         ['Pen down',turtle.pen,'PD'],['Turtle shown',turtle.visible,'ST'],['Position','['+Math.round(turtle.x)+' '+Math.round(turtle.y)+']','SETPOS [0 0]'],
+         ['Heading',Math.round(turtle.heading),'SETH 0'],['Speed',turtle.speed,'SETSPEED 1'],['Turtle size',turtle.size,'SETTURTLESIZE 1']]
+          .forEach(([k,v,snippet])=>add(k,String(v)+' — click to insert '+snippet,()=>{insertIntoEditor(snippet);$('inspectModal').classList.remove('open')}));
+      }
+      $('inspectModal').classList.add('open');
+    }
+    function populateVoices(){
+      const sel=$('voiceSelect');const voices='speechSynthesis'in window?speechSynthesis.getVoices():[];
+      sel.innerHTML='';
+      const def=document.createElement('option');def.value='';def.textContent='Default voice';sel.appendChild(def);
+      voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+      sel.value=selectedVoiceName;
+    }
+    if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=populateVoices;
+    $('voiceSelect').onchange=e=>{selectedVoiceName=e.target.value;autosave()};
+    $('voiceTest').onclick=()=>speak('Hello from Logo Studio');
+    function syncSettings(){
+      $('settingGrid').checked=gridVisible;$('settingAutosave').checked=autosaveEnabled;
+      $('settingFontSize').textContent=editorFontSize;$('settingSpeed').value=String(turtle.speed);
+    }
+    $('settingGrid').onchange=e=>{gridVisible=e.target.checked;markDirty();autosave()};
+    $('settingAutosave').onchange=e=>{autosaveEnabled=e.target.checked;if(autosaveEnabled)autosave();else $('saveState').textContent='Autosave off'};
+    $('settingFontUp').onclick=()=>setEditorFont(editorFontSize+1);
+    $('settingFontDown').onclick=()=>setEditorFont(editorFontSize-1);
+    $('settingSpeed').onchange=e=>{turtle.speed=Number(e.target.value);autosave();setStatus('Turtle speed: '+e.target.selectedOptions[0].text+'.')};
+
+    function cyclePanel(dir){
+      const order=[stageCard,codeCard,$('listenerPanel'),$('helpPanel'),$('toolboxPanel'),$('blocksPanel'),lessonCard]
+        .filter(p=>!p.classList.contains('hidden-panel'));
+      if(!order.length)return;
+      let i=order.indexOf(lastPanel);if(i<0)i=0;
+      focusPanel(order[(i+dir+order.length)%order.length]);
+      setStatus('Panel: '+panelTitle(lastPanel)+'.');
+    }
+    const actions={
+      'load':()=>$('loadBtn').click(),
+      'save-dialog':()=>$('saveModal').classList.add('open'),
+      'print':()=>$('printBtn').click(),
+      'reset':()=>$('resetModal').classList.add('open'),
+      'undo':doUndo,'redo':doRedo,
+      'cut':()=>clipboardAction('cut'),'copy':()=>clipboardAction('copy'),'paste':()=>clipboardAction('paste'),
+      'select-all':()=>clipboardAction('select-all'),
+      'recall':()=>{showPanel('listenerPanel');lInput.focus();
+        if(lHistory.length){lHistIdx=0;lInput.value=lHistory[0]}},
+      'define':()=>runCode(),
+      'find':()=>{showPanel('editorPanel');openFind()},
+      'find-next':()=>{showPanel('editorPanel');if(!findBar.classList.contains('open'))openFind();findNext()},
+      'font-up':()=>setEditorFont(editorFontSize+1),
+      'font-down':()=>setEditorFont(editorFontSize-1),
+      'pause':togglePause,'stop':stopAll,
+      'new-procedure':newProcedure,
+      'edit-procedures':()=>openInspect('procedures'),
+      'edit-names':()=>openInspect('names'),
+      'edit-properties':()=>openInspect('properties'),
+      'voice':()=>{populateVoices();$('voiceModal').classList.add('open')},
+      'shape-editor':()=>$('shapeModal').classList.add('open'),
+      'settings':()=>{syncSettings();$('settingsModal').classList.add('open')},
+      'next-panel':()=>cyclePanel(1),'prev-panel':()=>cyclePanel(-1),
+      'toggle-graphics':()=>togglePanel(stageCard),
+      'toggle-listener':()=>togglePanel($('listenerPanel')),
+      'toggle-help':()=>togglePanel($('helpPanel')),
+      'toggle-editor':()=>togglePanel(codeCard),
+      'toggle-toolbox':()=>toggleToolbox(),
+      'toggle-blocks':()=>toggleBlocks(),
+      'toggle-iconbar':()=>{$('iconToolbar').classList.toggle('hidden-bar');updateMenuChecks();requestAnimationFrame(resizeCanvas)},
+      'select-layout':()=>$('layoutModal').classList.add('open'),
+      'reset-layout':resetLayout,
+      'help':()=>{showPanel('helpPanel');focusPanel($('helpPanel'))},
+      'panel-help':()=>panelHelp(lastPanel||codeCard),
+      'hotkeys':()=>$('hotkeysModal').classList.add('open'),
+      'about':()=>$('aboutModal').classList.add('open')
+    };
+    document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{closeMenus();const fn=actions[b.dataset.action];if(fn)fn()});
+    $('resetConfirm').onclick=()=>{
+      $('resetModal').classList.remove('open');stopAll();pushUndo();
+      code.value='';updateGutter();scene=[];widgets=[];blockProgram=[];background='#fffaf0';bgSpec=null;
+      turtle=freshTurtle();turtleGlyph=null;turtleShapeImg=null;definedProcedureNames.clear();
+      lLog.innerHTML='';renderWidgets();updateBlocksStatus();clearOutput();
+      try{localStorage.removeItem('logo-studio-autosave')}catch(e){}
+      resetLayout();markDirty();setStatus('Workspace reset. Type FD 100 in the Listener or Editor to begin.');
+    };
+
+    /* Icon toolbar wiring */
+    $('tbEditor').onclick=()=>togglePanel(codeCard);
+    $('toolboxBtn').onclick=()=>toggleToolbox();
+    $('helpBtn').onclick=()=>togglePanel($('helpPanel'));
+    $('layoutBtn').onclick=()=>$('layoutModal').classList.add('open');
+    $('closeToolbarBtn').onclick=()=>{$('iconToolbar').classList.add('hidden-bar');updateMenuChecks();requestAnimationFrame(resizeCanvas)};
+    $('tbUndo').onclick=doUndo;$('tbRedo').onclick=doRedo;$('tbStop').onclick=stopAll;
+    $('editorSave').onclick=saveEditorFile;
+    $('btBtn').onclick=async()=>{
+      if(!navigator.bluetooth){setStatus('Bluetooth robots need Chrome with Web Bluetooth — this browser does not offer it. The on-screen turtle is ready.',true);return}
+      try{setStatus('Looking for a Bluetooth robot…');const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
+        setStatus('Found “'+(dev.name||'device')+'”. Robot driving is not enabled yet — the on-screen turtle is yours to command.')}
+      catch(e){setStatus('No Bluetooth device chosen — that is fine, the on-screen turtle is ready.')}};
+    $('quitBtn').onclick=()=>{autosave();setStatus('Saved! Your program and drawing are autosaved in this browser — close the tab whenever you like, they will be here when you return. Bye for now!')};
+
+    /* Exact hot keys */
+    document.addEventListener('keydown',e=>{
+      const key=e.key.toLowerCase(),mod=e.metaKey||e.ctrlKey;
+      const inText=/TEXTAREA|INPUT|SELECT/.test(document.activeElement?.tagName||'');
+      if(e.key==='Escape'){closeMenus();document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));return}
+      if(e.key==='F1'){e.preventDefault();
+        if(e.shiftKey&&e.ctrlKey)actions['panel-help']();
+        else if(e.shiftKey)actions['hotkeys']();
+        else actions['help']();return}
+      if(e.key==='F3'){e.preventDefault();stopAll();return}
+      if(e.key==='F4'){e.preventDefault();togglePause();return}
+      if(e.ctrlKey&&e.altKey&&key==='s'){e.preventDefault();actions['settings']();return}
+      if(e.ctrlKey&&e.shiftKey&&key==='n'){e.preventDefault();newProcedure();return}
+      if(e.ctrlKey&&e.key==='ArrowRight'){e.preventDefault();cyclePanel(1);return}
+      if(e.ctrlKey&&e.key==='ArrowLeft'){e.preventDefault();cyclePanel(-1);return}
+      if(e.ctrlKey&&!e.metaKey&&(e.key==='+'||e.key==='=')){e.preventDefault();setEditorFont(editorFontSize+1);return}
+      if(e.ctrlKey&&!e.metaKey&&e.key==='-'){e.preventDefault();setEditorFont(editorFontSize-1);return}
+      if(!mod)return;
+      if(e.shiftKey&&key==='o'){e.preventDefault();actions['load']();return}
+      if(e.shiftKey&&key==='s'){e.preventDefault();actions['save-dialog']();return}
+      if(e.shiftKey&&key==='z'){if(!inText){e.preventDefault();doRedo()}return}
+      if(key==='s'){e.preventDefault();saveEditorFile();return}
+      if(key==='d'){e.preventDefault();runCode();return}
+      if(key==='p'){e.preventDefault();$('printBtn').click();return}
+      if(key==='f'){e.preventDefault();actions['find']();return}
+      if(key==='g'){e.preventDefault();actions['find-next']();return}
+      if(key==='z'&&!inText){e.preventDefault();doUndo();return}
+      if(key==='a'&&!inText){e.preventDefault();showPanel('editorPanel');code.focus();code.select();return}
+      /* Cmd/Ctrl+X/C/V keep native text behavior in Editor/Listener. */
+    },true);
+
+    pickColor(selColor,selColorName,false);
+    applyLayout('all');
+    new ResizeObserver(()=>resizeCanvas()).observe(canvas);resizeCanvas();
+    if(!restoreAutosave())showLesson(0);
+    setEditorFont(editorFontSize);renderWidgets();updateBlocksStatus();updateMenuChecks();refreshEditor();
+    if(typeof lPrint==='function')lPrint('Listener ready. Type a command after the > prompt.','note');
+    window.__t1ready=true;
   try{if(location.hash==='#windmill'){var wi=lessons.findIndex(function(l){return /windmill/i.test(l.title)});if(wi>0)showLesson(wi);}}catch(e){}
   })();
   </script>
