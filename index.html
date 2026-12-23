@@ -187,7 +187,10 @@
     .editor-foot .status.error{color:#a63b27;background:transparent}
     .editor-foot .btn{min-height:34px;border-radius:5px;padding:6px 18px;font-weight:700}
     #clear{background:var(--red);color:#fff}#clear:hover{background:#b92d24}
-    #editorSave{background:#e8eef2;color:var(--ink);border:1px solid #a9bcc9}
+    #editorSave,#editorShare,#backToMine{background:#e8eef2;color:var(--ink);border:1px solid #a9bcc9}
+    #editorShare:hover,#backToMine:hover{background:#fff}
+    .share-link{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem}
+    .editor-foot .btn{white-space:nowrap}
     #run{background:var(--blue);color:#fff}#run:hover{background:var(--blue-dark)}
     .output-wrap{display:none}
     .listener-body{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
@@ -327,6 +330,7 @@
       <div class="menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">File</button><div class="menu-list" role="menu">
         <button data-action="load"><span class="mi-check"></span><span class="mi-label">Load…</span><span class="mi-key">Shift+Cmd/Ctrl+O</span></button>
         <button data-action="save-dialog"><span class="mi-check"></span><span class="mi-label">Save…</span><span class="mi-key">Shift+Cmd/Ctrl+S</span></button>
+        <button data-action="share-program"><span class="mi-check"></span><span class="mi-label">Share Program Link…</span><span class="mi-key"></span></button>
         <button data-action="print"><span class="mi-check"></span><span class="mi-label">Print…</span><span class="mi-key">Cmd/Ctrl+P</span></button>
         <div class="menu-sep"></div>
         <button data-action="reset"><span class="mi-check"></span><span class="mi-label">Reset…</span><span class="mi-key"></span></button>
@@ -435,7 +439,7 @@
           <div class="code-head"><strong>Editor</strong></div>
           <label for="code" class="tiny" style="position:absolute;left:-9999px">Logo program</label>
           <div class="editor-shell"><div class="gutter" id="gutter" aria-hidden="true">1</div><div class="editor-wrap"><div id="currentLine" aria-hidden="true"></div><pre id="codeHighlight" aria-hidden="true"></pre><textarea id="code" aria-label="Logo program" spellcheck="false" autocapitalize="off"></textarea></div></div>
-          <div class="editor-foot"><p class="status" id="status" role="status">Ready when you are!</p><button class="btn" id="clear" title="Erase the Graphics drawing">Erase</button><button class="btn" id="editorSave" title="Save Editor contents (Cmd/Ctrl+S)">Save</button><button class="btn run" id="run" title="Define and Run (Cmd/Ctrl+D)">Run</button><button id="stop" hidden>Stop</button></div>
+          <div class="editor-foot"><p class="status" id="status" role="status">Ready when you are!</p><button class="btn" id="clear" title="Erase the Graphics drawing">Erase</button><button class="btn" id="editorSave" title="Save Editor contents (Cmd/Ctrl+S)">Save</button><button class="btn" id="editorShare" title="Copy a link that opens this program in the Editor">Share program</button><button class="btn run" id="run" title="Define and Run (Cmd/Ctrl+D)">Run</button><button id="stop" hidden>Stop</button></div>
           <div class="output-wrap"><div class="output-head"><span>Logo output</span><button id="clearOutput" type="button">Clear output</button></div><pre class="output" id="output" aria-live="polite">PRINT and SHOW results appear here.</pre></div>
         </section>
       </div>
@@ -1394,7 +1398,14 @@
 
     /* Autosave + restore (this browser only) */
     let saveTimer=null;
-    function autosave(){clearTimeout(saveTimer);if(!autosaveEnabled){const el=$('saveState');if(el)el.textContent='Autosave off';return}saveTimer=setTimeout(()=>{try{
+    function autosave(){clearTimeout(saveTimer);
+      /* A program opened from a share link must not overwrite this browser's own
+         autosave until the visitor edits it (then it becomes their copy). */
+      if(window.__shareGuardCode!=null){
+        if(code.value===window.__shareGuardCode){const el=$('saveState');if(el)el.textContent='Shared program — your autosave is untouched';return}
+        window.__shareGuardCode=null;
+      }
+      if(!autosaveEnabled){const el=$('saveState');if(el)el.textContent='Autosave off';return}saveTimer=setTimeout(()=>{try{
       localStorage.setItem('logo-studio-autosave',JSON.stringify({code:code.value,lessonIndex,scene,background,bgSpec,
         turtle:{x:turtle.x,y:turtle.y,heading:turtle.heading,color:turtle.color,width:turtle.width,visible:turtle.visible},
         turtleGlyph,widgets,blockProgram,settings:{grid:gridVisible,font:editorFontSize,voice:selectedVoiceName},printName:$('printName').value,savedAt:Date.now()}));const el=$('saveState');if(el)el.textContent='Autosaved in this browser'}catch(e){}},350)}
@@ -1772,6 +1783,7 @@
     const actions={
       'load':()=>$('loadBtn').click(),
       'save-dialog':()=>$('saveModal').classList.add('open'),
+      'share-program':()=>{if(window.__shareProgram)window.__shareProgram()},
       'print':()=>$('printBtn').click(),
       'reset':()=>$('resetModal').classList.add('open'),
       'undo':doUndo,'redo':doRedo,
@@ -2005,7 +2017,7 @@
       const b=m.querySelector('.menu-btn');if(b)b.setAttribute('aria-expanded','false')})}
     /* Exact menus */
     const MENU_DEF=[
-      ['File',[['Load…','Shift+⌘O','load'],['Save…','Shift+⌘S','save-dialog'],['Print…','⌘P','print'],'-',['Reset…','','reset'],['Quit','','quit']]],
+      ['File',[['Load…','Shift+⌘O','load'],['Save…','Shift+⌘S','save-dialog'],['Share Program Link…','','share-program'],['Print…','⌘P','print'],'-',['Reset…','','reset'],['Quit','','quit']]],
       ['Edit',[['Undo Edit','⌘Z','undo-edit'],['Redo Edit','Shift+⌘Z','redo-edit'],['Undo Drawing','⌥⌘Z','undo-drawing'],['Redo Drawing','Shift+⌥⌘Z','redo-drawing'],'-',
         ['Cut','⌘X','cut'],['Copy','⌘C','copy'],['Paste','⌘V','paste'],['Select All','⌘A','select-all'],'-',
         ['Recall Last Command','⌥R','recall'],['Define','⌘D','define'],['Find/Replace…','⌘F','find'],'-',
@@ -2021,7 +2033,8 @@
       ['Help',[['Help','F1','help'],['Panel Help','Shift+⌃F1','panel-help'],['Hot Keys','Shift+F1','hotkeys'],'-',['About Logo Studio','','about']]]
     ];
     const P_ACTIONS={
-      'load':()=>openLoadDialog(),'save-dialog':()=>openSaveDialog(),'print':()=>$('printBtn').click(),'reset':()=>$('resetModal').classList.add('open'),
+      'load':()=>openLoadDialog(),'save-dialog':()=>openSaveDialog(),'share-program':()=>{if(window.__shareProgram)window.__shareProgram()},
+      'print':()=>$('printBtn').click(),'reset':()=>$('resetModal').classList.add('open'),
       'quit':()=>quitLogo(),'undo-edit':()=>undoEdit(false),'redo-edit':()=>undoEdit(true),'undo-drawing':doUndo,'redo-drawing':doRedo,
       'cut':()=>clipboardAction('cut'),'copy':()=>clipboardAction('copy'),'paste':()=>clipboardAction('paste'),'select-all':()=>clipboardAction('select-all'),
       'recall':()=>{showPanel('listenerPanel');lInput.focus();if(lHistory.length){lHistIdx=0;lInput.value=lHistory[0]}},
@@ -2878,6 +2891,199 @@
         if(d&&d.name)P.shapeName=d.name}catch(_){}},true);
       enhanceWidgets();
     })();
+    /* ===== Shareable program links =====
+       "Share program" (Editor footer / File menu) copies a link with the whole
+       Editor program encoded in the URL fragment (#p=...), so it works on any
+       static host and from file:// with no server or account. Opening such a
+       link loads the program into the Editor WITHOUT running it, and the
+       visitor's own autosave/My Files stay untouched until they edit the
+       shared program (see the guard in autosave()). */
+    (function initShareLinks(){
+      const MAX_LINK=8000; /* longer links risk being cut off by chat/email apps */
+      let sharedActive=false,sharedCode=null,prevProgram=null,sharing=false;
+
+      const backBtn=document.createElement('button');
+      backBtn.className='btn';backBtn.id='backToMine';backBtn.textContent='Back to my program';
+      backBtn.title='Put your own autosaved program back in the Editor';backBtn.hidden=true;
+      const shareBtn=$('editorShare');
+      if(shareBtn&&shareBtn.parentElement)shareBtn.parentElement.insertBefore(backBtn,shareBtn);
+
+      function bytesToB64url(bytes){
+        let bin='';const CHUNK=0x8000;
+        for(let i=0;i<bytes.length;i+=CHUNK)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CHUNK));
+        return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      }
+      function b64urlToBytes(s){
+        const b64=s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4);
+        const bin=atob(b64),bytes=new Uint8Array(bin.length);
+        for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        return bytes;
+      }
+      async function pipeBytes(bytes,transform){
+        const stream=new Response(bytes).body.pipeThrough(transform);
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      }
+      async function encodeShare(name,codeText){
+        const json=JSON.stringify({v:1,n:name,c:codeText});
+        const bytes=new TextEncoder().encode(json);
+        /* Small programs stay uncompressed for maximum browser compatibility;
+           longer ones deflate when the browser supports it. */
+        if(bytes.length>1200&&typeof CompressionStream==='function'){
+          try{
+            const squeezed=await pipeBytes(bytes,new CompressionStream('deflate-raw'));
+            if(squeezed.length<bytes.length)return 'z.'+bytesToB64url(squeezed);
+          }catch(e){/* fall through to plain encoding */}
+        }
+        return 'r.'+bytesToB64url(bytes);
+      }
+      async function decodeShare(payload){
+        const kind=payload.slice(0,2),data=payload.slice(2);
+        let bytes=b64urlToBytes(data);
+        if(kind==='z.'){
+          if(typeof DecompressionStream!=='function')throw new Error('This browser cannot unpack compressed share links.');
+          bytes=await pipeBytes(bytes,new DecompressionStream('deflate-raw'));
+        }else if(kind!=='r.')throw new Error('Unknown share link format.');
+        const obj=JSON.parse(new TextDecoder().decode(bytes));
+        if(!obj||typeof obj.c!=='string'||obj.c.length>200000)throw new Error('That share link does not hold a program.');
+        let name=String(obj.n||'shared-program.lgo').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').trim().slice(0,80);
+        if(!name)name='shared-program.lgo';
+        if(!/\.lgo$/i.test(name))name+='.lgo';
+        return {name:name,code:obj.c};
+      }
+      function sharePayloadFromHash(){
+        const h=location.hash||'';
+        if(!h.startsWith('#p='))return null;
+        const m=h.match(/^#p=([zr]\.[A-Za-z0-9_-]+)$/);
+        return m?m[1]:'invalid';
+      }
+      async function copyText(text){
+        try{
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+            await navigator.clipboard.writeText(text);return true;
+          }
+        }catch(e){/* fall through to the older copy path */}
+        try{
+          const ta=document.createElement('textarea');
+          ta.value=text;ta.setAttribute('readonly','');
+          ta.style.position='fixed';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();
+          const ok=document.execCommand('copy');ta.remove();return ok;
+        }catch(e){return false}
+      }
+      function openShareDialog(url,tooLong){
+        const m=ensureModal('shareModal','Share program'),box=m.querySelector('.modal-box');
+        box.innerHTML='<h2>Share program</h2>'+
+          '<p class="tiny">Anyone who opens this link gets this program loaded in their Editor, ready to run. '+
+          'Their own saved programs stay untouched.</p>'+
+          (tooLong?'<p class="tiny" style="color:#a63b27;font-weight:700">This program is long, so the link is '+
+            url.length.toLocaleString()+' characters — some chat and email apps may cut it off. '+
+            'Saving a .lgo file (⌘S) and sending that is safer for big programs.</p>':'')+
+          '<label class="tiny" for="shareLinkText">Program link</label>'+
+          '<input type="text" id="shareLinkText" class="share-link" readonly value="">'+
+          '<p class="tiny" id="shareNote" role="status"></p>'+
+          '<div class="toolrow"><button class="btn run" id="shareCopy">Copy link</button>'+
+          '<button class="tbtn" id="shareSaveFile">Save .lgo instead</button>'+
+          '<button class="tbtn" id="shareClose">Close</button></div>';
+        const input=box.querySelector('#shareLinkText');input.value=url;
+        const note=box.querySelector('#shareNote');
+        box.querySelector('#shareCopy').onclick=async()=>{
+          if(await copyText(url)){note.textContent='Link copied — send it to a friend!';setStatus('Link copied — send it to a friend; it opens with this program loaded.')}
+          else{input.focus();input.select();note.textContent='Copy did not work here — select the link above and copy it by hand.'}
+        };
+        box.querySelector('#shareSaveFile').onclick=()=>{m.classList.remove('open');saveEditorFile()};
+        box.querySelector('#shareClose').onclick=()=>m.classList.remove('open');
+        m.classList.add('open');input.focus();input.select();
+      }
+      async function shareProgram(){
+        if(sharing)return;
+        if(!code.value.trim()){
+          setStatus('Write a program in the Editor first, then share it.',true);return;
+        }
+        sharing=true;
+        try{
+          const name=(P.fileName&&P.fileName!=='untitled.lgo')?P.fileName:'shared-program.lgo';
+          const payload=await encodeShare(name,code.value);
+          const url=location.href.split('#')[0]+'#p='+payload;
+          if(url.length>MAX_LINK){
+            openShareDialog(url,true);
+            setStatus('That program makes a very long link — a .lgo file (⌘S) may travel better.',true);
+            return;
+          }
+          if(await copyText(url)){
+            setStatus('Link copied — send it to a friend; it opens with “'+name+'” loaded, ready to Run (⌘D).');
+            lPrint('Share link copied for '+name+'. Anyone opening it gets the program in their Editor (not run automatically).','note');
+          }else{
+            openShareDialog(url,false);
+          }
+        }catch(e){
+          setStatus('Could not make a share link here — Save (⌘S) sends the .lgo file instead.',true);
+        }finally{sharing=false}
+      }
+      function loadSharedProgram(shared,fromHashChange){
+        let hadAutosave=false;
+        try{hadAutosave=!!localStorage.getItem('logo-studio-autosave')}catch(e){}
+        prevProgram={code:code.value,fileName:P.fileName,savedCode:P.savedCode};
+        sharedActive=true;sharedCode=shared.code;
+        window.__shareGuardCode=shared.code;
+        code.value=shared.code;
+        P.fileName=shared.name;P.savedCode=''; /* unsaved in this workspace: Save stays available */
+        updateGutter();refreshEditor();showPanel('editorPanel');refreshEditorChrome();
+        autosave(); /* clears any pending autosave; the guard keeps the old one intact */
+        const canGoBack=prevProgram.code.trim()&&prevProgram.code!==shared.code&&(fromHashChange||hadAutosave);
+        backBtn.hidden=!canGoBack;
+        const msg='Opened shared program “'+shared.name+'” — press Run (⌘D) to run it. '+
+          'Your own autosaved program is untouched; edit this one to make it your copy, or Save it to keep it.';
+        setStatus(msg);lPrint(msg,'note');
+      }
+      backBtn.onclick=()=>{
+        if(!prevProgram)return;
+        code.value=prevProgram.code;P.fileName=prevProgram.fileName;P.savedCode=prevProgram.savedCode;
+        window.__shareGuardCode=null;sharedActive=false;sharedCode=null;backBtn.hidden=true;
+        try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}
+        updateGutter();refreshEditor();refreshEditorChrome();
+        setStatus('Back to your own program.');lPrint('Back to your own program.','note');
+      };
+      code.addEventListener('input',()=>{
+        if(sharedActive&&code.value!==sharedCode){
+          sharedActive=false;backBtn.hidden=true;
+          setStatus('This is your copy now — autosave is on, and Save (⌘S) keeps it as a file.');
+        }
+      });
+      function askOpenShared(shared){
+        const m=ensureModal('shareOpenModal','Open shared program'),box=m.querySelector('.modal-box');
+        box.innerHTML='<h2>Open shared program?</h2>'+
+          '<p>This link holds the program “<strong id="shareOpenName"></strong>”. Opening it puts it in the Editor '+
+          '(it does not run by itself). Your current program stays in autosave until you edit the shared one.</p>'+
+          '<div class="toolrow"><button class="btn run" id="shareOpenYes">Open shared program</button>'+
+          '<button class="tbtn" id="shareOpenNo">Keep my program</button></div>';
+        box.querySelector('#shareOpenName').textContent=shared.name;
+        box.querySelector('#shareOpenYes').onclick=()=>{m.classList.remove('open');loadSharedProgram(shared,true)};
+        box.querySelector('#shareOpenNo').onclick=()=>{
+          m.classList.remove('open');
+          try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}
+          setStatus('Kept your program — the shared link was not opened.');
+        };
+        m.classList.add('open');
+      }
+      async function handleShareHash(fromHashChange){
+        const payload=sharePayloadFromHash();
+        if(!payload)return;
+        try{
+          if(payload==='invalid')throw new Error('Malformed share link.');
+          const shared=await decodeShare(payload);
+          if(fromHashChange&&shared.code!==code.value&&code.value.trim())askOpenShared(shared);
+          else loadSharedProgram(shared,fromHashChange);
+        }catch(e){
+          const msg='That share link could not be read — your own program is unchanged. Ask for the link again, or a .lgo file.';
+          setStatus(msg,true);lPrint(msg,'err');
+        }
+      }
+      window.addEventListener('hashchange',()=>handleShareHash(true));
+      if(shareBtn)shareBtn.onclick=shareProgram;
+      window.__shareProgram=shareProgram;
+      handleShareHash(false);
+    })();
+
     /* ===== Draggable panel dividers (Graphics|Editor, Listener|Help, top|bottom) =====
        The standard 2x2 grid is 3 columns (20/50/30): Graphics | Editor spans cols 2-3,
        Listener spans cols 1-2 | Help. Dragging the top divider trades col1<->col2 so the
