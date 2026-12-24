@@ -6,8 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <link rel="icon" href="data:," />
-  <meta name="description" content="TurtleDoodle is a free, independent Logo turtle-coding studio for kids: type commands, draw with the turtle, use Blocks and the Toolbox, and share programs by link." />
+  <meta name="description" content="Free Logo programming in your browser — type FD 100, REPEAT and TO to draw with the turtle. No sign-up, no ads, no tracking; works on Chromebooks and tablets." />
+  <link rel="canonical" href="https://shrvn.github.io/logo-interpreter/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TurtleDoodle" />
+  <meta property="og:title" content="TurtleDoodle — Free Logo Turtle Coding for Kids" />
+  <meta property="og:description" content="Free Logo programming in your browser — type FD 100, REPEAT and TO to draw with the turtle. No sign-up, no ads, no tracking; works on Chromebooks and tablets." />
+  <meta property="og:url" content="https://shrvn.github.io/logo-interpreter/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="TurtleDoodle — Free Logo Turtle Coding for Kids" />
+  <meta name="twitter:description" content="Free Logo programming in your browser — type FD 100, REPEAT and TO to draw with the turtle. No sign-up, no ads, no tracking; works on Chromebooks and tablets." />
   <title>TurtleDoodle — Free Logo Turtle Coding for Kids</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TurtleDoodle",
+    "url": "https://shrvn.github.io/logo-interpreter/",
+    "description": "Free Logo programming in your browser — type FD 100, REPEAT and TO to draw with the turtle. No sign-up, no ads, no tracking; works on Chromebooks and tablets.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <style>
     :root{
       --ink:#17324d;--muted:#587084;--paper:#fffdf7;--panel:#fff;--green:#0c8f73;
@@ -323,10 +347,52 @@
     body.splitter-dragging-v,body.splitter-dragging-v *{cursor:col-resize!important}
     body.splitter-dragging-h,body.splitter-dragging-h *{cursor:row-resize!important}
     @media(max-width:820px){.splitter{display:none!important}}
+
+    /* ===== Landing / learn section below the studio =====
+       The studio keeps its exact 100dvh layout at the top; the page now
+       scrolls past it to crawlable guide content. */
+    html{height:auto;scroll-behavior:smooth}
+    body{height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .learn{background:#f4f7f9;border-top:1px solid #aebfca;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+    .learn-inner{width:min(1180px,94vw);margin:0 auto;padding:44px 0 30px}
+    .learn h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;max-width:760px}
+    .learn h2{font-size:1.55rem;margin:38px 0 10px;line-height:1.2}
+    .learn h3{font-size:1.08rem;margin:0 0 6px}
+    .learn p{line-height:1.55;color:#33475a;margin:0 0 12px;max-width:820px}
+    .learn .lede{font-size:1.12rem}
+    .learn code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#e7edf1;padding:1px 5px;border-radius:4px;font-size:.92em}
+    .learn a{color:#0f4f94;font-weight:700}
+    .learn .facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+    .learn .facts li{background:#fff;border:1px solid #b9c6cf;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem;color:#075b4b}
+    .learn .goal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+    .learn .goal-card,.learn .example-card{background:#fff;border:1px solid #b9c6cf;border-radius:8px;padding:18px;box-shadow:0 1px 4px rgba(25,45,60,.10)}
+    .learn .goal-card p{margin-bottom:10px}
+    .learn .example-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;margin-top:14px}
+    .learn .example-card{display:flex;flex-direction:column}
+    .learn .example-card p{font-size:.95rem}
+    .learn .example-card pre{flex:1;margin:4px 0 14px;background:#132d40;color:#e8f4ec;border-radius:6px;padding:12px 14px;overflow:auto;font:600 .88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+    .learn .remix-btn{align-self:flex-start;border:1px solid #0f4f94;background:var(--blue);color:#fff;border-radius:5px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:.95rem}
+    .learn .remix-btn:hover{background:var(--blue-dark)}
+    .learn .remix-btn:focus-visible,.learn a:focus-visible,.learn summary:focus-visible{outline:3px solid #8fc1e9;outline-offset:2px}
+    .learn .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 4px;padding:0;list-style:none}
+    .learn .stages li{background:#fff;border:1px solid #b9c6cf;border-radius:8px;padding:16px 18px;line-height:1.5;color:#33475a}
+    .learn .stages strong{display:block;color:var(--ink);margin-bottom:4px}
+    .learn ul.plain{line-height:1.6;color:#33475a;max-width:820px;padding-left:22px;margin:0 0 12px}
+    .learn .faq details{background:#fff;border:1px solid #b9c6cf;border-radius:8px;margin:0 0 10px;padding:0 18px}
+    .learn .faq summary{padding:14px 0;font-size:1.02rem;font-weight:800}
+    .learn .faq details p{padding-bottom:14px;margin:0}
+    .learn footer{border-top:1px solid #cfdbe3;margin-top:40px;padding-top:18px;color:#5d6f7c;font-size:.92rem;line-height:1.55}
+    .learn footer p{color:#5d6f7c}
+    @media(max-width:820px){
+      .learn .example-card pre{font-size:.78rem;padding:10px 11px}
+      .learn-inner{padding:32px 0 24px}
+      .learn .goal-grid,.learn .stages{grid-template-columns:1fr}
+    }
   </style>
 </head>
 <body>
-  <main class="app">
+  <main class="app" id="studio">
     <nav class="menubar" aria-label="Main menu">
       <span class="brandmark" aria-label="TurtleDoodle"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="18" rx="10" ry="8" fill="#159947"/><circle cx="16" cy="7" r="4.5" fill="#22c55e"/><path d="M7 14 3 10M25 14l4-4M8 24l-4 4M24 24l4 4" stroke="#087f5b" stroke-width="3" stroke-linecap="round"/></svg>TurtleDoodle</span>
       <div class="menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">File</button><div class="menu-list" role="menu">
@@ -446,7 +512,7 @@
         </section>
       </div>
 
-      <section class="card panel floating hidden-panel" id="toolboxPanel" data-panel="toolbox" data-about="Toolbox: choose a category. Drag a color to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill. Drag shapes to stamp or assign to the turtle; drag controls to create widgets." aria-label="Toolbox">
+      <section class="card panel floating hidden-panel" id="toolboxPanel" data-panel="toolbox" data-about="Toolbox: choose a category. Drag a color to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill. Drag shapes to stamp or assign to the turtle; drag buttons and sliders to create widgets." aria-label="Toolbox">
         <div class="panel-head"><h2>Toolbox</h2></div><div class="toolbox-body">
         <div class="toolbox-cat"><label for="catSel">Category</label><select id="catSel" aria-label="Toolbox category"></select></div>
         <p class="tiny" id="catInfo"></p>
@@ -462,12 +528,12 @@
           <span class="selcolor"><i id="selSwatch"></i><span id="selColorName">Teal</span></span>
           <span class="seg" id="colorModeSeg"><button data-mode="pen" class="on">Set pen</button><button data-mode="fill">Fill area</button><button data-mode="bg">Set background</button></span>
           <label>Any color <input type="color" id="customColor" value="#0d9488"></label>
-          <span class="tiny">154 colors — hover for the name, click to use, drag onto the canvas.</span>
+          <span class="tiny">Lots of colors — drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill.</span>
         </div>
-        <div class="swatches" id="swatches" aria-label="154 colors"></div></div>
-        <div id="bgTools"><div class="toolrow"><label>Backgrounds</label><span class="tiny">Click to set the scene. Tiled ones repeat a pattern.</span></div>
+        <div class="swatches" id="swatches" aria-label="Colors"></div></div>
+        <div id="bgTools"><div class="toolrow"><label>Scenes</label><span class="tiny">Click to set the scene. Tiled ones repeat a pattern.</span></div>
         <div class="bggrid" id="bgGrid"></div></div>
-        <div id="shapeTools"><div class="toolrow"><label id="shapeToolsLabel">Shapes &amp; animals</label><span class="tiny" id="shapeToolsHint">Click one, then click the canvas to stamp it — or drag it there.</span>
+        <div id="shapeTools"><div class="toolrow"><label id="shapeToolsLabel">Shapes</label><span class="tiny" id="shapeToolsHint">Click one, then click the canvas to stamp it — or drag it there.</span>
         <button class="tbtn" id="shapeAsTurtleBtn">Use selected as turtle</button><button class="tbtn" id="defaultTurtleBtn">Default turtle</button></div>
         <div class="shapegrid" id="shapeGrid"></div></div></div>
       </section>
@@ -480,7 +546,7 @@
 
       <section class="card panel" id="helpPanel" data-panel="help" data-about="Help: search commands and properties, browse Home, Commands, and Properties, and click an entry to insert it into the Editor." aria-label="Help">
         <div class="panel-head"><h2>Help</h2></div>
-        <div class="help-tools"><button class="tbtn on" id="helpHome" title="Help Home">Home</button><button class="tbtn" id="helpCommands" title="Help Commands">Commands</button><button class="tbtn" id="helpProperties" title="Help Properties">Properties</button><button class="tbtn" id="helpPrev" title="Previous Help page" aria-label="Previous Help page">‹</button><button class="tbtn" id="helpNext" title="Next Help page" aria-label="Next Help page">›</button><input class="help-search" id="helpSearch" type="search" placeholder="Search Help…" aria-label="Search Help"></div>
+        <div class="help-tools"><button class="tbtn on" id="helpHome" title="Help home — start here">Home</button><button class="tbtn" id="helpCommands" title="Help Commands">Commands</button><button class="tbtn" id="helpProperties" title="Help Properties">Properties</button><button class="tbtn" id="helpPrev" title="Previous Help page" aria-label="Previous Help page">‹</button><button class="tbtn" id="helpNext" title="Next Help page" aria-label="Next Help page">›</button><input class="help-search" id="helpSearch" type="search" placeholder="Search Help…" aria-label="Search Help"></div>
         <div class="help-grid" id="helpGrid"></div>
       </section>
 
@@ -492,7 +558,7 @@
           <div class="command"><code>RT 90 · LT 90</code><span>RIGHT / LEFT. Turn in degrees.</span></div>
           <div class="command"><code>SETXY [40 80] · SETPOS [40 80]</code><span>SETPOS is another name for SETXY. Also SETX, SETY, SETH / SETHEADING, HOME.</span></div>
           <div class="command"><code>PU · PD · HT · ST</code><span>PENUP, PENDOWN, HIDETURTLE, SHOWTURTLE. PENPAINT and PENNORMAL restore paint mode.</span></div>
-          <div class="command"><code>SETPC "BLUE · SETPENCOLOR "BLUE</code><span>Set pen color by Logo color number, name, or [R G B]. SETPENCOLOUR works too.</span></div>
+          <div class="command"><code>SETPC "BLUE · SETPENCOLOR "BLUE</code><span>Pen color by name or [R G B]. SETPENCOLOUR works too.</span></div>
           <div class="command"><code>SETWIDTH 5 · SETPENSIZE 5</code><span>Also SETPENWIDTH, SETW, SETBG (or SETBACKGROUND), SETOPACITY, PENERASE, PENREVERSE.</span></div>
           <div class="command"><code>ARC 180 60 · CIRCLE 50</code><span>Draw an arc, or a full CIRCLE around the turtle. DOT, FILL, STAMPOVAL, STAMPRECT and TURTLETEXT (or LABEL) also work.</span></div>
           <div class="command"><code>CS · CLEAN · DRAW</code><span>Clear and home, clear only, or reset the whole drawing.</span></div>
@@ -530,6 +596,365 @@
     </section>
   </main>
 
+  <section class="learn" id="learn" aria-label="About TurtleDoodle">
+    <div class="learn-inner">
+      <h1>Free Logo Turtle Coding for Kids</h1>
+      <p class="lede">TurtleDoodle is a Logo programming studio that runs entirely in your web browser. Type a command like <code>FD 100</code> and the turtle walks forward, drawing as it goes. Loop with <code>REPEAT</code>, teach the turtle new tricks with <code>TO</code>, and build pictures out of geometry, color, and your own procedures — the classic turtle graphics way to learn to code.</p>
+      <p>There is nothing to install and no account to create. Open the page, write a program in the Editor, and press <strong>Run</strong> (Cmd/Ctrl+D). Programs autosave in your own browser, can be saved as <code>.lgo</code> files, and can be shared with a link that carries the whole program inside it.</p>
+      <ul class="facts">
+        <li>Free to use</li>
+        <li>No sign-up or login</li>
+        <li>No ads, no tracking</li>
+        <li>Works on Chromebooks, tablets, and computers</li>
+      </ul>
+
+      <h2>Start with your goal</h2>
+      <div class="goal-grid">
+        <article class="goal-card">
+          <h3>Students</h3>
+          <p>New to Logo? Work through the guided Missions in the studio, then open an example below, press Run, and change the numbers to make it yours.</p>
+          <a href="#examples">Browse the examples</a>
+        </article>
+        <article class="goal-card">
+          <h3>Teachers</h3>
+          <p>Run a whole class with no student accounts and no data collection. Send a starter program as a link, and collect finished work as printed drawings or <code>.lgo</code> files.</p>
+          <a href="#teachers">Using TurtleDoodle in class</a>
+        </article>
+        <article class="goal-card">
+          <h3>Parents</h3>
+          <p>Give your child a calm, ad-free place to practice the turtle coding they meet at school — at the kitchen table, on any device with a browser.</p>
+          <a href="#faq">Questions parents ask</a>
+        </article>
+      </div>
+
+      <h2 id="examples">Logo examples to open and remix</h2>
+      <p>Each program below is complete: open it in the Editor, press <strong>Run</strong> (Cmd/Ctrl+D), then change a size, a color, or a turn and run it again. Opening an example never overwrites your own autosaved program — edit the example to make it your copy, or use <em>Back to my program</em> in the Editor to return.</p>
+      <div class="example-grid">
+        <article class="example-card">
+          <h3>Draw a house</h3>
+          <p>A house built from two procedures: <code>WALLS</code> draws a square and <code>ROOF</code> draws a triangle. Procedures let one picture reuse shapes you already know how to draw.</p>
+          <pre>CS
+TO WALLS
+  REPEAT 4 [ FD 100 RT 90 ]
+END
+TO ROOF
+  RT 30
+  REPEAT 3 [ FD 100 RT 120 ]
+END
+PU SETXY [-50 -80] PD
+SETPC "BROWN
+SETWIDTH 4
+WALLS
+PU FD 100 PD
+SETPC "RED
+ROOF
+SETH 0
+PU SETXY [-15 -80] PD
+SETPC "NAVY
+REPEAT 2 [ FD 55 RT 90 FD 30 RT 90 ]
+PU SETXY [18 -25] PD
+SETPC "GOLD
+REPEAT 4 [ FD 28 RT 90 ]</pre>
+          <button class="remix-btn" type="button" data-example data-name="house.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Five-point star</h3>
+          <p>The famous star turn is 144 degrees: five long lines, five wide turns, and the turtle lands exactly where it started. Try <code>RT 72</code> instead and see what shape appears.</p>
+          <pre>CS
+PU SETXY [-75 25] PD
+SETPC "GOLD
+SETWIDTH 5
+REPEAT 5 [
+  FD 150
+  RT 144
+]</pre>
+          <button class="remix-btn" type="button" data-example data-name="star.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Flower petals</h3>
+          <p>One <code>PETAL</code> procedure, spun six times with 60-degree turns. When the turns add up to 360, the flower closes neatly around its center.</p>
+          <pre>CS
+TO PETAL
+  PU FD 40 PD
+  ARC 360 24
+  PU BK 40 PD
+END
+SETWIDTH 3
+SETPC "PINK
+REPEAT 6 [
+  PETAL
+  RT 60
+]
+SETPC "GOLD
+ARC 360 14
+FILL</pre>
+          <button class="remix-btn" type="button" data-example data-name="flower.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Square spiral</h3>
+          <p>A <code>FOR</code> loop counts upward, so every side of the spiral is longer than the one before. Halfway through, an <code>IF</code> test changes the pen color.</p>
+          <pre>CS
+SETPC "TEAL
+SETWIDTH 3
+FOR [I 8 140 8] [
+  IF :I &gt; 72 [ SETPC "CORAL ]
+  FD :I
+  RT 90
+]</pre>
+          <button class="remix-btn" type="button" data-example data-name="spiral.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Circle from tiny turns</h3>
+          <p>A circle is just a polygon with lots of sides: 36 short steps with a 10-degree turn each. The inner ring uses the <code>CIRCLE</code> shortcut for the same idea.</p>
+          <pre>CS
+PU SETXY [-69 0] PD
+SETPC "BLUE
+SETWIDTH 4
+REPEAT 36 [
+  FD 12
+  RT 10
+]
+PU SETXY [0 0] PD
+SETPC "TEAL
+CIRCLE 35</pre>
+          <button class="remix-btn" type="button" data-example data-name="circle.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Any polygon</h3>
+          <p><code>POLYGON</code> takes two inputs — how many sides, and how long each side is. The turn is always <code>360 / :SIDES</code>, so one procedure draws triangles, hexagons, and beyond.</p>
+          <pre>CS
+TO POLYGON :SIDES :SIZE
+  REPEAT :SIDES [
+    FD :SIZE
+    RT 360 / :SIDES
+  ]
+END
+PU SETXY [-40 -55] PD
+SETPC "PURPLE
+SETWIDTH 4
+POLYGON 6 65
+PU SETXY [80 -70] PD
+SETPC "TEAL
+POLYGON 8 24</pre>
+          <button class="remix-btn" type="button" data-example data-name="polygon.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Rocket ship</h3>
+          <p>One <code>BODY</code> procedure traces the outline, then <code>SETXY</code> carries the turtle to exactly the right spots for the window, fins, and flame.</p>
+          <pre>CS
+TO BODY
+  FD 90
+  RT 31 FD 58
+  RT 118 FD 58
+  RT 31 FD 90
+  RT 90 FD 60
+END
+SETWIDTH 4
+SETPC "RED
+PU SETXY [-30 -60] PD
+BODY
+PU SETXY [0 5] PD
+SETPC "BLUE
+CIRCLE 16
+FILL
+PU SETXY [-30 -25] PD
+SETPC "ORANGE
+SETH 219 FD 45
+SETH 90 FD 28
+SETH 0 FD 35
+PU SETXY [30 -25] PD
+SETH 141 FD 45
+SETH 270 FD 28
+SETH 0 FD 35
+PU SETXY [-16 -60] PD
+SETPC "GOLD
+SETH 155 FD 39
+LT 130 FD 39</pre>
+          <button class="remix-btn" type="button" data-example data-name="rocket.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Castle with two towers</h3>
+          <p>The same <code>TOWER</code> procedure draws tall towers and a low middle wall — only the width and height inputs change. Inputs are how one procedure does many jobs.</p>
+          <pre>CS
+TO TOWER :W :H
+  REPEAT 2 [ FD :H RT 90 FD :W RT 90 ]
+END
+TO BUMP
+  REPEAT 4 [ FD 14 RT 90 ]
+END
+SETWIDTH 4
+SETPC "GRAY
+PU SETXY [-95 -70] PD
+TOWER 45 130
+PU SETXY [50 -70] PD
+TOWER 45 130
+PU SETXY [-50 -70] PD
+TOWER 100 85
+SETPC "NAVY
+PU SETXY [-95 60] PD
+BUMP
+PU SETXY [-64 60] PD
+BUMP
+PU SETXY [50 60] PD
+BUMP
+PU SETXY [81 60] PD
+BUMP
+PU SETXY [-18 -70] PD
+SETPC "BROWN
+REPEAT 2 [ FD 50 RT 90 FD 36 RT 90 ]
+PU SETXY [0 2] PD
+SETPC "GOLD
+CIRCLE 10
+FILL</pre>
+          <button class="remix-btn" type="button" data-example data-name="castle.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Your initials</h3>
+          <p>Block letters are turtle paths. <code>SETH</code> aims the turtle like a compass — 0 is up, 90 is right, 180 is down — so each stroke goes exactly where you point it. Remix this into your own initials.</p>
+          <pre>CS
+SETWIDTH 6
+SETPC "TEAL
+PU SETXY [-80 55] PD
+SETH 90 FD 70
+PU SETXY [-45 55] PD
+SETH 180 FD 105
+PU SETXY [5 -50] PD
+SETPC "CORAL
+SETH 0 FD 105
+SETH 140 FD 69
+SETH 223 FD 66</pre>
+          <button class="remix-btn" type="button" data-example data-name="initials.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Patchwork quilt</h3>
+          <p><code>PATCH</code> takes a color as its input, and <code>ROW</code> stitches three patches together. Three rows make a nine-patch quilt — try your own color pattern.</p>
+          <pre>CS
+TO PATCH :COLOR
+  SETPC :COLOR
+  REPEAT 4 [ FD 42 RT 90 ]
+END
+TO ROW :A :B :C
+  PATCH :A
+  PU RT 90 FD 52 LT 90 PD
+  PATCH :B
+  PU RT 90 FD 52 LT 90 PD
+  PATCH :C
+END
+SETWIDTH 4
+PU SETXY [-78 -78] PD
+ROW "RED "GOLD "TEAL
+PU SETXY [-78 -26] PD
+ROW "TEAL "PURPLE "RED
+PU SETXY [-78 26] PD
+ROW "GOLD "TEAL "PURPLE</pre>
+          <button class="remix-btn" type="button" data-example data-name="quilt.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Snowflake</h3>
+          <p>One <code>ARM</code> with little side branches, repeated six times around the center. Symmetry does the hard work: draw one branch well and the snowflake draws itself.</p>
+          <pre>CS
+TO ARM
+  REPEAT 3 [
+    FD 26
+    LT 45 FD 18 BK 18
+    RT 90 FD 18 BK 18
+    LT 45
+  ]
+  BK 78
+END
+SETPC "BLUE
+SETWIDTH 3
+REPEAT 6 [
+  ARM
+  RT 60
+]</pre>
+          <button class="remix-btn" type="button" data-example data-name="snowflake.lgo">Open &amp; remix</button>
+        </article>
+        <article class="example-card">
+          <h3>Rainbow bands</h3>
+          <p>The same half-circle arc, drawn six times with a smaller radius and a new color each time. A rainbow is one shape repeated with changing numbers.</p>
+          <pre>CS
+SETWIDTH 12
+PU SETXY [0 -65] SETH 90 PD
+SETPC "RED
+ARC 180 105
+SETPC "ORANGE
+ARC 180 91
+SETPC "GOLD
+ARC 180 77
+SETPC "GREEN
+ARC 180 63
+SETPC "BLUE
+ARC 180 49
+SETPC "PURPLE
+ARC 180 35
+PU SETXY [-105 -65] PD
+SETPC "GRAY
+SETWIDTH 3
+CIRCLE 18
+PU SETXY [105 -65] PD
+CIRCLE 18</pre>
+          <button class="remix-btn" type="button" data-example data-name="rainbow.lgo">Open &amp; remix</button>
+        </article>
+      </div>
+
+      <h2 id="missions">Guided Missions</h2>
+      <p>Twenty-five Missions plus a bonus challenge: the Missions panel in the studio walks new programmers from a first line to procedures that report answers. Each mission loads its program into the Editor with a goal and a hint; Back and Next move through them at the student's own pace.</p>
+      <ul class="stages">
+        <li><strong>First steps</strong> Moving and turning the turtle, <code>REPEAT</code> loops, pen colors and widths, and a first five-point star.</li>
+        <li><strong>Building with procedures</strong> Teaching the turtle new commands with <code>TO</code>, inputs and variables, lists of colors, recursion, and pictures assembled from reusable parts — a house, a windmill, a quilt.</li>
+        <li><strong>Deciding and surprising</strong> Counting loops with <code>FOR</code>, choices with <code>IF</code>, random starfields and flowers, and reporter procedures that hand numbers back with <code>OUTPUT</code>.</li>
+      </ul>
+      <p>Younger students can start with Blocks, which inserts real Logo code into the Editor block by block, and the Toolbox drags colors, scenes, and shapes straight onto the drawing.</p>
+
+      <h2 id="teachers">For teachers</h2>
+      <p>TurtleDoodle was made for classrooms where the lesson should start in seconds, not after a sign-up flow.</p>
+      <ul class="plain">
+        <li><strong>No accounts, no student data.</strong> There is no login, no roster, and nothing for students to type their name into. Programs live in the browser on the device being used.</li>
+        <li><strong>Runs on school hardware.</strong> It works in the browser on Chromebooks, tablets, and classroom computers — nothing to install, and no license code to manage.</li>
+        <li><strong>Share links for assignments.</strong> Write a starter program, choose <em>Share program</em>, and send the link. It opens with your program loaded in the student's Editor, ready to run; their own saved work stays untouched until they edit.</li>
+        <li><strong>Printables and files.</strong> Print the drawing from the File menu, save it as a picture, or save the program as a <code>.lgo</code> file to hand in or reopen later.</li>
+        <li><strong>Keyboard-first when it helps.</strong> Run is Cmd/Ctrl+D, Save is Cmd/Ctrl+S, and the Listener accepts one command at a time for quick experiments.</li>
+      </ul>
+
+      <h2 id="privacy">Privacy, in short</h2>
+      <p>TurtleDoodle collects nothing: no accounts, no analytics, no advertising, no cookies, and no uploads. Programs, settings, and layout are stored only in the visitor's own browser, and a share link carries its program inside the link itself rather than on a server. As with any website, the hosting provider logs visitor IP addresses to deliver and secure the site. The full policy is in <a href="https://github.com/shrvn/logo-interpreter/blob/main/PRIVACY.md">PRIVACY.md</a> in the project repository.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is Logo?</summary>
+          <p>Logo is a programming language created in the 1960s for learning. Its best-known idea is turtle graphics: you give commands to a turtle — forward, turn, pen up, pen down — and it draws as it moves. Because the turtle's position and heading make angles and distances visible, Logo is a gentle first language for geometry and for ideas like loops, variables, and procedures.</p>
+        </details>
+        <details>
+          <summary>Is TurtleDoodle free?</summary>
+          <p>Yes. TurtleDoodle is free to use in the browser, with no paid tier and no license code. The source code is open source under the Apache License 2.0, so schools can also host their own copy.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>No. There is no sign-up or login. Your program autosaves in your own browser on your device, and you can save <code>.lgo</code> files or share links whenever you want a copy that travels.</p>
+        </details>
+        <details>
+          <summary>Does it work on Chromebooks?</summary>
+          <p>Yes. TurtleDoodle runs in a modern web browser, so it works on Chromebooks, tablets, and Windows, Mac, and Linux computers. Nothing needs to be installed.</p>
+        </details>
+        <details>
+          <summary>Can students share programs?</summary>
+          <p>Yes. The <em>Share program</em> button copies a link with the whole program encoded inside it. Anyone who opens the link gets the program loaded in their Editor — it does not run until they press Run, and their own autosaved work is not overwritten. Students should not put personal information in shared code, since anyone with the link can read it.</p>
+        </details>
+        <details>
+          <summary>Is TurtleDoodle affiliated with other Logo software?</summary>
+          <p>No. TurtleDoodle is an independent educational project. It is not affiliated with, sponsored, or endorsed by any other Logo software provider. It uses the classic Logo command names so that skills learned here transfer to other Logo environments, and vice versa.</p>
+        </details>
+      </div>
+
+      <footer>
+        <p>TurtleDoodle is an independent educational project, not affiliated with, sponsored, or endorsed by any other Logo software provider. Logo is a programming language created in the 1960s.</p>
+        <p>Free and open source under the Apache License 2.0 — code, privacy policy, and issue tracker live in the <a href="https://github.com/shrvn/logo-interpreter">project repository</a>. <a href="#studio">Back to the studio</a></p>
+      </footer>
+    </div>
+  </section>
+
   <section class="card panel floating hidden-panel" id="blocksPanel" data-panel="blocks" data-about="Blocks: click a block to insert its Logo code into the Editor, or drag it there." aria-label="Blocks">
     <div class="panel-head"><h2>Blocks</h2></div>
     <div class="blocks-body">
@@ -552,7 +977,7 @@
         <button data-save-kind="environment"><strong>Environment (.json)</strong><span>Workspace plus layout and settings.</span></button>
         <button data-save-kind="drawing"><strong>Drawing image (.png)</strong><span>The Graphics picture.</span></button>
         <button data-save-kind="blocks"><strong>Blocks (.txt)</strong><span>Logo code inserted from Blocks.</span></button>
-        <button data-save-kind="files"><strong>~FILES bundle (.json)</strong><span>Program and drawing together.</span></button>
+        <button data-save-kind="files"><strong>Everything bundle (.json)</strong><span>Program and drawing together.</span></button>
       </div><button class="tbtn" data-close="saveModal">Cancel</button>
     </div>
   </div>
@@ -599,10 +1024,10 @@
 
   <div class="modal" id="settingsModal" role="dialog" aria-label="Settings">
     <div class="modal-box"><h2>Settings</h2>
-      <div class="setting-row"><span><strong>Show grid</strong><br><span class="tiny">Grid lines on the Graphics canvas.</span></span><input type="checkbox" id="settingGrid" checked></div>
-      <div class="setting-row"><span><strong>Autosave</strong><br><span class="tiny">Restore program and drawing in this browser.</span></span><input type="checkbox" id="settingAutosave" checked></div>
-      <div class="setting-row"><span><strong>Editor font size</strong><br><span class="tiny">Also Ctrl++ and Ctrl+-.</span></span><span><button class="tbtn" id="settingFontDown">−</button> <strong id="settingFontSize">15</strong> <button class="tbtn" id="settingFontUp">+</button></span></div>
-      <label class="tiny" for="settingSpeed">Turtle speed</label>
+      <div class="setting-row"><span><strong>Show the drawing grid</strong><br><span class="tiny">Grid lines on the Graphics canvas.</span></span><input type="checkbox" id="settingGrid" checked></div>
+      <div class="setting-row"><span><strong>Remember my work</strong><br><span class="tiny">Restore program and drawing in this browser.</span></span><input type="checkbox" id="settingAutosave" checked></div>
+      <div class="setting-row"><span><strong>Editor letter size</strong><br><span class="tiny">Also Ctrl++ and Ctrl+-.</span></span><span><button class="tbtn" id="settingFontDown">−</button> <strong id="settingFontSize">15</strong> <button class="tbtn" id="settingFontUp">+</button></span></div>
+      <label class="tiny" for="settingSpeed">How fast the turtle moves</label>
       <select id="settingSpeed"><option value="0">Instant</option><option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option><option value="4">Very fast</option></select>
       <div class="toolrow"><button class="btn run" data-close="settingsModal">Done</button></div>
     </div>
@@ -623,7 +1048,7 @@
 
   <div class="modal" id="aboutModal" role="dialog" aria-label="About TurtleDoodle">
     <div class="modal-box"><h2>About TurtleDoodle</h2>
-      <p>Write real Logo programs with procedures, variables, lists, math, color, and control structures. Use the Editor, Listener, Toolbox, Blocks, Help, and 25 Missions — then print your art fitted to US Letter.</p>
+      <p>Write real Logo programs with procedures, variables, lists, math, color, and control structures. Use the Editor, Listener, Toolbox, Blocks, Help, and 25 Missions plus a bonus challenge — then print your art fitted to US Letter.</p>
       <p class="tiny">Runs entirely in the browser. Programs autosave in this browser; Save downloads .lgo, workspace, environment, and picture files.</p>
       <p class="tiny">TurtleDoodle is an independent educational project. Logo is a programming language created in the 1960s; TurtleDoodle is not affiliated with, sponsored, or endorsed by any other Logo software provider.</p>
       <div class="toolrow"><button class="btn run" data-close="aboutModal">Close</button></div>
@@ -697,7 +1122,7 @@
       {title:'Mission 6: Flower with lists',goal:'Use FOREACH to draw petals in several colors.',hint:'The question mark is the current item in FOREACH. PETAL tiptoes out from the middle, draws a round petal, and tiptoes back.',code:'TO PETAL\n  PU FD 38 PD\n  ARC 360 22\n  PU BK 38 PD\nEND\n\nPU SETXY [0 5] PD\nSETWIDTH 3\nFOREACH [RED ORANGE PURPLE BLUE] [\n  SETPC ?\n  PETAL\n  RT 90\n]\nSETPC "GOLD\nARC 360 12\nFILL'},
       {title:'Mission 7: Recursive spiral',goal:'A procedure can call itself with a smaller input.',hint:'STOP ends the procedure when the size gets too small.',code:'TO SPIRAL :SIZE\n  IF :SIZE < 5 [ STOP ]\n  FD :SIZE\n  RT 91\n  SPIRAL :SIZE - 2\nEND\n\nSPIRAL 110'},
       {title:'Mission 8: Ferris wheel',goal:'Build a Ferris wheel from reusable RIM, CABIN, and WHEEL procedures.',hint:'WHEEL calls CABIN once at the end of each spoke.',code:'TO RIM :R\n  REPEAT 72 [ FD PI * :R / 36 LT 5 ]\nEND\n\nTO CABIN :S\n  REPEAT 4 [ FD :S RT 90 ]\nEND\n\nTO WHEEL :R :SPOKES\n  PU SETY 0 - :R SETH 90 PD\n  RIM :R\n  PU HOME SETH 0 PD\n  REPEAT :SPOKES [\n    FD :R\n    CABIN 18\n    BK :R\n    RT 360 / :SPOKES\n  ]\nEND\n\nSETPC "TEAL\nSETWIDTH 3\nWHEEL 105 12'},
-      {title:'Mission 9: Windmill',goal:'Build a windmill: a stand, a round hub, and 4 blades. Each blade has a thin rectangular handle from the hub, a rectangle sail, and grid lines inside the sail. Teach the turtle a new trick called BLADE, then use it 4 times.',hint:'RT 45 aims the turtle at the first corner. Each RT 90 spins it to the next blade.',code:'CS\nPU BK 46 PD\nBK 90\nRT 90 FD 70 BK 140 FD 70\nPU HOME\nRT 90 BK 46 LT 90\nPD\nREPEAT 36 [ FD 8 RT 10 ]\nPU RT 90 FD 46 LT 90 PD\nTO BLADE\n  REPEAT 2 [ FD 50 RT 90 FD 10 RT 90 ]\n  PU FD 50 PD\n  REPEAT 2 [ FD 70 RT 90 FD 40 RT 90 ]\n  REPEAT 6 [ FD 10 RT 90 FD 40 BK 40 LT 90 ]\n  FD 10\n  REPEAT 3 [ RT 90 FD 10 LT 90 BK 70 FD 70 ]\n  PU LT 90 FD 30 RT 90 BK 120 PD\nEND\nRT 45\nBLADE RT 90 BLADE RT 90 BLADE RT 90 BLADE'},
+      {title:'Mission 9: Windmill',goal:'Build a windmill: a stand, a round hub, and 4 blades. Teach the turtle a new trick called BLADE, then use it 4 times.',hint:'BLADE draws one sail and comes back to the hub. RT 90 spins the turtle to the next blade.',code:'TO BLADE\n  FD 70\n  RT 90\n  FD 24\n  RT 90\n  FD 70\n  RT 90\n  FD 24\n  RT 90\nEND\n\nCS\nSETPC "BROWN\nSETWIDTH 4\nPU SETXY [-41 -95] PD\nRT 20\nFD 120\nPU SETXY [41 -95] PD\nLT 40\nFD 120\nPU SETXY [-23 -45] PD\nSETH 90\nFD 46\nPU SETXY [0 20] PD\nSETPC "GOLD\nARC 360 14\nFILL\nPU SETXY [0 20] PD\nSETH 45\nSETPC "TEAL\nSETWIDTH 3\nREPEAT 4 [\n  BLADE\n  RT 90\n]'},
       {title:'Mission 10: Build a house',goal:'A picture can be built from procedures you already know: a SQUARE for the walls, a TRIANGLE for the roof, and pen-up travel to carry the turtle to where the door goes.',hint:'The door is just a small brown SQUARE. Change FD 55 in HOUSE to slide the door left or right.',code:'TO SQUARE :SIZE\n  REPEAT 4 [ FD :SIZE RT 90 ]\nEND\n\nTO TRIANGLE :SIZE\n  REPEAT 3 [ FD :SIZE RT 120 ]\nEND\n\nTO HOUSE\n  SQUARE 90\n  PU FD 90 RT 90 FD 90 LT 180 PD\n  TRIANGLE 90\n  PU FD 55 LT 90 FD 90 RT 180 PD\n  SETPC "BROWN\n  SQUARE 25\nEND\n\nPU SETXY [-45 -80] PD\nSETPC "TEAL\nSETWIDTH 3\nHOUSE'},
       {title:'Mission 11: Block letters',goal:'Write FUN in big block letters! Each letter is its own procedure, and after each letter the turtle needs a SPACE so the letters march in a row instead of piling up.',hint:'SPACE is the new trick: pen up, step sideways, pen down. Change FD 55 in SPACE to spread the letters out or squeeze them together.',code:'TO F\n  FD 60\n  RT 90 FD 35 BK 35\n  RT 90 FD 30\n  LT 90 FD 28 BK 28\n  RT 90 FD 30\n  SETH 0\nEND\n\nTO U\n  PU FD 60 PD\n  BK 60\n  RT 90 FD 40\n  LT 90 FD 60\n  PU SETH 180 FD 60 SETH 270 FD 40 SETH 0 PD\nEND\n\nTO N\n  FD 60\n  SETH 150 FD 69\n  SETH 0 FD 60\n  PU SETH 180 FD 60 SETH 270 FD 35 SETH 0 PD\nEND\n\nTO SPACE\n  PU SETH 90 FD 55 SETH 0 PD\nEND\n\nPU SETXY [-85 -30] PD\nSETPC "BLUE\nSETWIDTH 4\nF SPACE U SPACE N'},
       {title:'Mission 12: Staircase',goal:'This REPEAT pattern does not spin in place like a square — each repetition climbs one step and moves the turtle along, so the pattern travels across the canvas.',hint:'One step is FD 25 RT 90 FD 25 LT 90. Change the 6 to climb more steps, or change the 25s to make giant steps.',code:'PU SETXY [-140 -100] PD\nSETPC "PURPLE\nSETWIDTH 4\nREPEAT 6 [\n  FD 25\n  RT 90\n  FD 25\n  LT 90\n]\nSETPC "GOLD\nCIRCLE 8\nFILL'},
@@ -968,12 +1393,12 @@
     $('undoBtn').onclick=doUndo;$('redoBtn').onclick=doRedo;
     document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/TEXTAREA|INPUT/.test(document.activeElement.tagName)){e.preventDefault();e.shiftKey?doRedo():doUndo()}});
 
-    /* 154 colors: 23 hues x 6 shades */
+    /* Color palette */
     function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
     const HUES=[['Red',0],['Coral',12],['Orange',28],['Amber',42],['Gold',50],['Yellow',58],['Lime',82],['Green',125],['Emerald',152],['Teal',174],['Cyan',190],['Sky',202],['Blue',222],['Indigo',242],['Violet',262],['Purple',278],['Magenta',300],['Pink',328],['Rose',345],['Brown',24],['Olive',70],['Slate',210],['Gray',0]];
     const SHADES=[['Pale',85,88],['Light',80,70],['Soft',70,60],['Bright',85,52],['Deep',75,38],['Dark',65,26]];
     const BASIC_COLORS=[['Black','#000000'],['Blue','#0057b8'],['Green','#16a34a'],['Cyan','#00a7a7'],['Red','#dc2626'],['Magenta','#a855f7'],['Brown','#a16207'],['Light Gray','#d1d5db'],['Gray','#6b7280'],['Light Blue','#60a5fa'],['Lime','#22c55e'],['Aqua','#22d3ee'],['Light Red','#fb7185'],['Light Magenta','#e879f9'],['Yellow','#facc15'],['White','#ffffff']];
-    const palette=BASIC_COLORS.map(([name,hex],i)=>({name:i+' '+name,hex}));
+    const palette=BASIC_COLORS.map(([name,hex])=>({name,hex}));
     for(const [hn,h] of HUES)for(const [sn,s,l] of SHADES){const sat=hn==='Gray'?0:(hn==='Brown'||hn==='Olive'?Math.min(s,55):s);palette.push({name:sn+' '+hn,hex:hslHex(h,sat,l)})}
     const swWrap=$('swatches');
     palette.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c.hex;b.title=c.name+' '+c.hex;b.setAttribute('aria-label',c.name);b.draggable=true;
@@ -994,7 +1419,7 @@
       setStatus({none:'Move mode — run code to draw, or pick a doodle tool.',brush:'Brush ready — draw right on the canvas!',fill:'Fill bucket — click an area to flood-fill it with '+selColorName+'.',stamp:'Stamp ready — click the canvas to place '+selShape+'.',eraser:'Eraser — rub out parts of the drawing.'}[t])}
     $('toolSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.tool)});
 
-    /* Backgrounds + tiled backgrounds */
+    /* Scenes, including tiled ones that repeat */
     const BGS=[
       {name:'White',css:'#ffffff',spec:null},{name:'Sky',css:'linear-gradient(#7dd3fc,#e0f2fe)',spec:{type:'grad',from:'#7dd3fc',to:'#e0f2fe'}},
       {name:'Sunset',css:'linear-gradient(#f97316,#fde68a)',spec:{type:'grad',from:'#f97316',to:'#fde68a'}},
@@ -1028,7 +1453,7 @@
       {name:'Graph paper',css:'repeating-linear-gradient(#fff 0 27px,#cbd5e1 27px 28px)',spec:{type:'tile',kind:'lines',a:'#cbd5e1',b:'#ffffff'}},
       {name:'Purple stars',css:'#2e1065',spec:{type:'tile',kind:'stars',a:'#fde68a',b:'#2e1065'}}
     ];
-    BGS.forEach(bg=>{const b=document.createElement('button');b.className='bgbtn';b.style.background=bg.css;b.textContent=bg.name;b.title='Background: '+bg.name;
+    BGS.forEach(bg=>{const b=document.createElement('button');b.className='bgbtn';b.style.background=bg.css;const tiled=bg.spec&&bg.spec.type==='tile';b.textContent=bg.name+(tiled?' · tiled':'');b.title='Scene: '+bg.name+(tiled?' (tiled — repeats)':'');
       b.dataset.tile=bg.spec&&bg.spec.type==='tile'?'1':'0';b.onclick=()=>{pushUndo();bgSpec=bg.spec;if(!bg.spec)background='#ffffff';markDirty();setStatus('Background: '+bg.name+'.');autosave()};
       $('bgGrid').appendChild(b)});
     function drawBackground(){
@@ -1044,7 +1469,7 @@
       }
     }
 
-    /* Shapes & animals stamps — all drawn with code, no image files */
+    /* Picture stamps — all drawn with code, no image files */
     const SHAPES=['star','heart','flower','sun','moon','tree','house','rocket','fish','butterfly','turtle','cat','frog','apple','balloon','crown','car','plane','ball','leaf','gem','bell','anchor','icecream'];
     let selShapeName='star';
     function shapePath(c,name,s){
@@ -1200,7 +1625,7 @@
       ['PU / PD','PENUP / PENDOWN — lift or drop the pen'],['HT / ST','HIDETURTLE / SHOWTURTLE'],['HOME','Back to the center, facing up'],
       ['CS','CLEARSCREEN — clear and go home'],['CLEAN','Clear the drawing, turtle stays put'],['SETXY [40 80]','Jump to a position (SETPOS works too)'],
       ['SETX 40 / SETY 80','Move only sideways / only up-down'],['SETH 90','SETHEADING — face a direction (0=up, 90=right)'],
-      ['SETPC "RED','Set pen color by name, number, or [R G B]'],['SETBG "SKYBLUE','Set background color'],['SETWIDTH 5','Pen thickness (SETW too)'],
+      ['SETPC "RED / SETPC [255 0 0]','Pen color by name or [R G B]'],['SETBG "SKYBLUE','Set background color'],['SETWIDTH 5','Pen thickness (SETW too)'],
       ['SETOPACITY 50','Make the pen see-through (0–100)'],['PENERASE / PENPAINT','Erase mode / back to painting'],['FILL','Flood-fill the closed shape at the turtle'],
       ['ARC 180 60','Draw part of a circle'],['CIRCLE 50','Full circle around the turtle'],['DOT 20','A filled dot'],
       ['STAMPOVAL 60 40','Stamp an oval (add "TRUE to fill)'],['STAMPRECT 60 40','Stamp a rectangle'],['STAMP','Stamp a copy of the turtle'],
@@ -1245,7 +1670,7 @@
     }
     function renderHelp(q){const grid=$('helpGrid');grid.innerHTML='';const needle=(q||'').toLowerCase();
       if(helpMode==='home'&&!needle){
-        grid.innerHTML='<div class="help-home"><h3>TurtleDoodle Help</h3><p>Search for a command, browse Commands or Properties, and click an entry to insert it into the Editor.</p><p><strong>Manual</strong> · Workspace · Data · Program Flow · Turtles and Drawing · Widgets · Robots</p><div class="help-cats"></div></div>';
+        grid.innerHTML='<div class="help-home"><h3>TurtleDoodle Help</h3><p>Search for a command, browse Commands or Properties, and click an entry to insert it into the Editor.</p><p><strong>Start here</strong> · Your panels · Words, lists &amp; numbers · Loops &amp; decisions · Drawing with the turtle · Buttons &amp; sliders · Robot blocks</p><div class="help-cats"></div></div>';
         const cats=grid.querySelector('.help-cats');
         [['Commands','commands'],['Properties','properties'],['Missions','missions'],['Toolbox','toolbox'],['Blocks','blocks'],['Hot Keys','hotkeys']].forEach(([label,mode])=>{
           const b=document.createElement('button');b.className='tbtn';b.textContent=label;
@@ -1324,7 +1749,7 @@
       else if(kind==='workspace'||kind==='environment')saveWorkspaceFile(kind);
       else if(kind==='drawing')$('pngBtn').click();
       else if(kind==='blocks'){downloadText('my-logo-blocks.txt',blockProgram.join('\n')||'; No Blocks inserted yet.\n');setStatus('Saved Blocks code.')}
-      else if(kind==='files'){downloadText('logo-files.json',JSON.stringify({'~FILES':{'program.lgo':code.value,'drawing.png':cleanCanvasURL(),'blocks.txt':blockProgram.join('\n')}},null,2),'application/json');setStatus('Saved ~FILES bundle.')}
+      else if(kind==='files'){downloadText('my-logo-everything.json',JSON.stringify({'everything':{'program.lgo':code.value,'drawing.png':cleanCanvasURL(),'blocks.txt':blockProgram.join('\n')}},null,2),'application/json');setStatus('Saved Everything bundle.')}
     });
 
     /* Print-to-fit US Letter */
@@ -1423,7 +1848,7 @@
       finishStroke();markDirty();setStatus('Welcome back — your last program and drawing were restored from autosave.');
       return true}catch(e){return false}}
 
-    /* Toolbox categories (16) with original code-drawn sprites */
+    /* Toolbox picture sets with original code-drawn sprites (grouped for display in rebuildCatalog) */
     const CATALOG={
       'Shapes':[...SHAPES.map(n=>[n,n,'#0d9488']),
         ...[3,4,5,6,7,8,9,10,11,12].map(n=>[n+'-gon','poly'+n,'#2563eb']),
@@ -1438,42 +1863,42 @@
       'Cards':[['heart','heart','#dc2626'],['diamond','gem','#dc2626'],['spade','leaf','#111827'],['club','flower','#111827'],['star card','star','#eab308'],['crown card','crown','#eab308']],
       'Dice':[1,2,3,4,5,6].map(n=>['dice '+n,'dice','#f8fafc']),
       'Juggling':[['ball','ball','#dc2626'],['ball','ball','#2563eb'],['ball','ball','#eab308'],['pin','bell','#f97316'],['ring','ring','#a855f7'],['club','bell','#16a34a']],
-      'Music':[['note','note','#17324d'],['note','note','#a855f7'],['drum','ball','#dc2626'],['bell','bell','#eab308'],['guitar','leaf','#b45309'],['trumpet','bell','#f59e0b']],
-      'Other':[['star','star','#eab308'],['heart','heart','#ec4899'],['balloon','balloon','#38bdf8'],['crown','crown','#eab308'],['gem','gem','#22d3ee'],['bell','bell','#f59e0b'],['anchor','anchor','#64748b'],['ice cream','icecream','#f9a8d4'],['apple','apple','#dc2626'],['key','ring','#eab308'],['gift','house','#a855f7'],['flag','leaf','#dc2626'],['magnet','moon','#dc2626'],['clock','ball','#f8fafc'],['umbrella','moon','#38bdf8'],['kite','gem','#f97316']],
-      'Plants':[['tree','tree','#16a34a'],['pine','tree','#166534'],['flower','flower','#ec4899'],['tulip','flower','#dc2626'],['sunflower','flower','#eab308'],['leaf','leaf','#22c55e'],['cactus','tree','#15803d'],['mushroom','moon','#dc2626'],['apple tree','tree','#65a30d'],['palm','tree','#059669']],
-      'Robots':[['robot','robot','#94a3b8'],['robot','robot','#38bdf8'],['robot','robot','#f97316'],['rocket bot','rocket','#a855f7'],['gear','sun','#64748b'],['antenna','note','#17324d']],
+      'Tunes':[['note','note','#17324d'],['note','note','#a855f7'],['drum','ball','#dc2626'],['bell','bell','#eab308'],['guitar','leaf','#b45309'],['trumpet','bell','#f59e0b']],
+      'Odds & ends':[['star','star','#eab308'],['heart','heart','#ec4899'],['balloon','balloon','#38bdf8'],['crown','crown','#eab308'],['gem','gem','#22d3ee'],['bell','bell','#f59e0b'],['anchor','anchor','#64748b'],['ice cream','icecream','#f9a8d4'],['apple','apple','#dc2626'],['key','ring','#eab308'],['gift','house','#a855f7'],['flag','leaf','#dc2626'],['magnet','moon','#dc2626'],['clock','ball','#f8fafc'],['umbrella','moon','#38bdf8'],['kite','gem','#f97316'],['puzzle','gem','#0ea5e9']],
+      'Nature':[['tree','tree','#16a34a'],['pine','tree','#166534'],['flower','flower','#ec4899'],['tulip','flower','#dc2626'],['sunflower','flower','#eab308'],['leaf','leaf','#22c55e'],['cactus','tree','#15803d'],['mushroom','moon','#dc2626'],['apple tree','tree','#65a30d'],['palm','tree','#059669']],
+      'Bots & machines':[['robot','robot','#94a3b8'],['robot','robot','#38bdf8'],['robot','robot','#f97316'],['rocket bot','rocket','#a855f7'],['gear','sun','#64748b'],['antenna','note','#17324d']],
       'Sealife':[['fish','fish','#38bdf8'],['goldfish','fish','#f97316'],['octopus','frog','#a855f7'],['crab','frog','#dc2626'],['whale','fish','#2563eb'],['shark','fish','#64748b'],['seahorse','leaf','#eab308'],['starfish','star','#fb923c'],['shell','moon','#f9a8d4'],['turtle','turtle','#16a34a']],
-      'Vehicles':[['car','car','#dc2626'],['bus','car','#eab308'],['truck','car','#2563eb'],['plane','plane','#38bdf8'],['rocket','rocket','#a855f7'],['boat','anchor','#0ea5e9'],['train','car','#16a34a'],['bike','ring','#17324d']],
-      'Controls':[['button','ball','#0c8f73'],['slider','ring','#2563eb'],['checkbox','gem','#f8fafc'],['star button','star','#eab308'],['heart button','heart','#ec4899'],['bell button','bell','#f59e0b'],['play','gem','#16a34a'],['pause','gem','#64748b'],['home','house','#0d9488'],['sun','sun','#eab308'],['moon','moon','#334155'],['flag','leaf','#dc2626']]
+      'Things that go':[['car','car','#dc2626'],['bus','car','#eab308'],['truck','car','#2563eb'],['plane','plane','#38bdf8'],['rocket','rocket','#a855f7'],['boat','anchor','#0ea5e9'],['train','car','#16a34a'],['bike','ring','#17324d']],
+      'Buttons & sliders':[['button','ball','#0c8f73'],['slider','ring','#2563eb'],['checkbox','gem','#f8fafc'],['textbox','gem','#0891b2'],['star button','star','#eab308'],['heart button','heart','#ec4899'],['bell button','bell','#f59e0b'],['play','gem','#16a34a'],['pause','gem','#64748b'],['home','house','#0d9488'],['sun','sun','#eab308'],['moon','moon','#334155'],['flag','leaf','#dc2626']]
     };
     const catSel=$('catSel');
-    ['Animals','Backgrounds','Birds','Cards','Colors','Controls','Dice','Juggling','Music','Other','Plants','Robots','Sealife','Shapes','Tiled Backgrounds','Vehicles']
+    ['Colors','Scenes','Critters','Nature','Things that go','Bots & machines','Playtime','Tunes','Shapes','Buttons & sliders','Odds & ends']
       .forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;catSel.appendChild(o)});
     catSel.value='Colors';
     function renderCategory(){
       const cat=catSel.value,grid=$('shapeGrid');
       $('colorTools').style.display=cat==='Colors'?'':'none';
-      $('bgTools').style.display=cat.includes('Background')?'':'none';
+      $('bgTools').style.display=cat==='Scenes'?'':'none';
       $('shapeTools').style.display=CATALOG[cat]?'':'none';
-      $('shapeToolsLabel').textContent=cat==='Controls'?'Controls':'Shapes & animals';
-      $('shapeToolsHint').textContent=cat==='Controls'?'Drag one onto Graphics to create a widget — or click one, then click Graphics.':'Click one, then click the canvas to stamp it — or drag it there.';
-      $('catInfo').textContent=cat==='Colors'?'154 colors, starting with the 16 basic numbered colors. Drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill.':
-        cat.includes('Background')?'16 choices — click to set the scene.':
-        cat==='Controls'?'12 controls — drag one onto Graphics to create a widget, or click one and then click Graphics.':
-        (CATALOG[cat]?CATALOG[cat].length+' items — drag to Graphics to stamp, or onto the turtle to assign its shape. Click, then click Graphics, also stamps.':'');
-      [...$('bgGrid').children].forEach(el=>{el.style.display=(cat==='Tiled Backgrounds'&&el.dataset.tile!=='1')||(cat==='Backgrounds'&&el.dataset.tile==='1')?'none':''});
+      $('shapeToolsLabel').textContent=cat;
+      $('shapeToolsHint').textContent=cat==='Buttons & sliders'?'Drag one onto Graphics to create a widget — or click one, then click Graphics.':'Click one, then click the canvas to stamp it — or drag it there.';
+      $('catInfo').textContent=cat==='Colors'?'Lots of colors — drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill.':
+        cat==='Scenes'?'Click to set the scene. Tiled ones repeat a pattern.':
+        cat==='Buttons & sliders'?'Drag one onto Graphics to create a widget, or click one and then click Graphics.':
+        (CATALOG[cat]?'Drag to Graphics to stamp, or onto the turtle to assign its shape. Click, then click Graphics, also stamps.':'');
+      [...$('bgGrid').children].forEach(el=>{el.style.display=''});
       if(!CATALOG[cat]){grid.innerHTML='';return}
       grid.innerHTML='';
       CATALOG[cat].forEach(([label,shape,color])=>{
         const b=document.createElement('button');b.className='shapebtn';b.draggable=true;
-        b.title=(cat==='Controls'?'Create widget: ':'Stamp / assign: ')+label;b.setAttribute('aria-label',b.title);
+        b.title=(cat==='Buttons & sliders'?'Create widget: ':'Stamp / assign: ')+label;b.setAttribute('aria-label',b.title);
         const cv=document.createElement('canvas');cv.width=cv.height=72;cv.style.width=cv.style.height='38px';
         const cc=cv.getContext('2d');cc.translate(36,36);drawShape(cc,shape,26,color);b.appendChild(cv);
         b.onclick=()=>{selShapeName=shape;selShape=label;selColor=color;$('selSwatch').style.background=color;
-          pendingControl=cat==='Controls'?label:null;
+          pendingControl=cat==='Buttons & sliders'?label:null;
           [...grid.children].forEach(x=>x.classList.toggle('sel',x===b));setTool('stamp');
           if(pendingControl)setStatus('Click Graphics to place the '+label+' widget.')};
-        b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify(cat==='Controls'?{kind:'control',control:label}:{kind:'shape',shape,color}));
+        b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify(cat==='Buttons & sliders'?{kind:'control',control:label}:{kind:'shape',shape,color}));
         grid.appendChild(b)});
     }
     catSel.addEventListener('change',renderCategory);renderCategory();
@@ -1617,7 +2042,7 @@
       return names;
     }
 
-    /* Widgets created from Toolbox Controls */
+    /* Widgets created from Buttons & sliders */
     function widgetLabel(kind){return kind.replace(/\b\w/g,c=>c.toUpperCase())}
     function createWidget(kind,px,py){
       const wrap=canvas.parentElement.getBoundingClientRect();
@@ -1890,7 +2315,7 @@
     /* ===== Menus, dialogs, Toolbox names, and commands ===== */
     const P={fileName:'untitled.lgo',savedCode:null,settings:null,mouse:{x:0,y:0,down:false},lastKey:'',extraTurtles:new Map(),activeTurtles:[0],shapeName:'TURTLE',fillColor:null,fillPattern:null,props:{}};
     window.__fillColor=null;window.__fillPattern=null;
-    const SETTING_DEFS=[['showTurtle','Show turtle',true],['wrap','Wrap drawing',false],['confirmQuit','Confirm on quit',false],['beep','Beep on error',false],['lineNumbers','Show line numbers',true],['syntax','Syntax highlighting',true],['autoIndent','Auto-indent',true],['grid','Show grid',true],['snap','Snap to grid',false],['trace','Trace procedures',false],['verbose','Verbose errors',false]];
+    const SETTING_DEFS=[['showTurtle','Keep the turtle visible',true],['wrap','Wrap around the edges',false],['confirmQuit','Ask before quitting',false],['beep','Play a sound on mistakes',false],['lineNumbers','Number the Editor lines',true],['syntax','Color the code words',true],['autoIndent','Indent new lines for me',true],['grid','Show the drawing grid',true],['snap','Snap drawing to the grid',false],['trace','Show procedure calls in the Listener',false],['verbose','Extra hints with error messages',false]];
     function loadSettings(){let s={};try{s=JSON.parse(localStorage.getItem('logo-settings')||'{}')}catch(e){}
       P.settings={};SETTING_DEFS.forEach(([k,,d])=>P.settings[k]=s[k]!==undefined?s[k]:d);
       P.settings.speed=s.speed!==undefined?s.speed:1;P.settings.penWidth=s.penWidth||4;P.settings.font=s.font||editorFontSize;
@@ -1948,7 +2373,7 @@
     });
 
     /* Toolbar tooltips: full sentences */
-    const TOOLTIPS={loadBtn:'Load a program, workspace, or picture from My Files, the Examples, or your computer.',saveEnvBtn:'Save the whole environment — program, drawing, layout, and settings — to a file.',loadImageBtn:'Load a picture from your computer onto the Graphics canvas.',pngBtn:'Save the Graphics drawing as a PNG picture.',printBtn:'Print the Graphics drawing, fitted to a US Letter page (Command-P).',tbUndo:'Undo the last change to the drawing (Option-Command-Z).',tbRedo:'Redo the drawing change you just undid (Shift-Option-Command-Z).',pauseBtn:'Pause the running program; press again to continue (F4).',tbStop:'Stop the running program right away (F3).',tbEditor:'Show or hide the Editor panel.',toolboxBtn:'Show or hide the Toolbox of colors, shapes, backgrounds, and controls.',btBtn:'Connect to a nearby Bluetooth robot.',helpBtn:'Show or hide the Help panel (F1).',layoutBtn:'Choose how the panels are arranged on the screen.',quitBtn:'Quit TurtleDoodle. Your work is autosaved in this browser.',closeToolbarBtn:'Close the icon toolbar. The Window menu brings it back.'};
+    const TOOLTIPS={loadBtn:'Load a program saved in this browser, a starter program, or a file from your computer.',saveEnvBtn:'Save the whole environment — program, drawing, layout, and settings — to a file.',loadImageBtn:'Load a picture from your computer onto the Graphics canvas.',pngBtn:'Save the Graphics drawing as a PNG picture.',printBtn:'Print the Graphics drawing, fitted to a US Letter page (Command-P).',tbUndo:'Undo the last change to the drawing (Option-Command-Z).',tbRedo:'Redo the drawing change you just undid (Shift-Option-Command-Z).',pauseBtn:'Pause the running program; press again to continue (F4).',tbStop:'Stop the running program right away (F3).',tbEditor:'Show or hide the Editor panel.',toolboxBtn:'Show or hide the Toolbox of colors, scenes, shapes, and buttons & sliders.',btBtn:'Connect to a nearby Bluetooth robot.',helpBtn:'Show or hide the Help panel (F1).',layoutBtn:'Choose how the panels are arranged on the screen.',quitBtn:'Quit TurtleDoodle. Your work is autosaved in this browser.',closeToolbarBtn:'Close the icon toolbar. The Window menu brings it back.'};
     Object.entries(TOOLTIPS).forEach(([id,t])=>{const el=$(id);if(el)el.title=t});
 
     /* Layouts (Basic / Vertical / Standard / Blocks / Custom + kept extras) */
@@ -2120,7 +2545,7 @@
     canvas.addEventListener('pointerdown',e=>{const p=canvasPos(e);P.mouse.x=Math.round(p.x);P.mouse.y=Math.round(p.y);P.mouse.down=true});
     window.addEventListener('pointerup',()=>P.mouse.down=false);
 
-    /* My Files library + Examples + Load/Save dialogs */
+    /* Programs saved in this browser + starter programs + Load/Save dialogs */
     function myFiles(){try{return JSON.parse(localStorage.getItem('logo-my-files')||'{}')}catch(e){return{}}}
     function storeMyFile(name,text){const f=myFiles();f[name]=text;try{localStorage.setItem('logo-my-files',JSON.stringify(f))}catch(e){}}
     const EXAMPLES=[
@@ -2144,18 +2569,18 @@
     function openLoadDialog(){
       const m=ensureModal('loadModal','Load');const box=m.querySelector('.modal-box');box.classList.add('wide');
       const files=myFiles(),names=Object.keys(files).sort();
-      box.innerHTML='<h2>Load</h2><h3>My Files</h3><div class="file-list" id="myFilesList"></div>'+
-        '<h3>Examples</h3><div class="file-list" id="examplesList"></div>'+
-        '<div class="toolrow"><button class="btn run" id="loadFromComputer">Load from Computer…</button>'+
+      box.innerHTML='<h2>Load</h2><h3>Saved in this browser</h3><div class="file-list" id="myFilesList"></div>'+
+        '<h3>Starter programs</h3><div class="file-list" id="examplesList"></div>'+
+        '<div class="toolrow"><button class="btn run" id="loadFromComputer">Open a file…</button>'+
         '<button class="tbtn" id="loadCancel">Cancel</button></div>';
       const mf=box.querySelector('#myFilesList');
-      if(!names.length)mf.innerHTML='<div class="empty">No saved programs yet — Save puts programs here.</div>';
+      if(!names.length)mf.innerHTML='<div class="empty">Nothing saved in this browser yet — Save puts programs here.</div>';
       names.forEach(n=>{const b=document.createElement('button');
         b.innerHTML='<span></span><span class="tiny">Load</span>';b.querySelector('span').textContent=n;
         b.onclick=()=>{m.classList.remove('open');loadProgramText(n,files[n])};mf.appendChild(b)});
       const ex=box.querySelector('#examplesList');
       EXAMPLES.forEach(([n,text])=>{const b=document.createElement('button');
-        b.innerHTML='<span></span><span class="tiny">Example program</span>';b.querySelector('span').textContent=n+'.lgo';
+        b.innerHTML='<span></span><span class="tiny">Starter program</span>';b.querySelector('span').textContent=n+'.lgo';
         b.onclick=()=>{m.classList.remove('open');loadProgramText(n+'.lgo',text)};ex.appendChild(b)});
       box.querySelector('#loadFromComputer').onclick=()=>{m.classList.remove('open');$('fileInput').click()};
       box.querySelector('#loadCancel').onclick=()=>m.classList.remove('open');
@@ -2171,23 +2596,23 @@
         '<label class="tiny" for="saveKind">What to save</label><select id="saveKind">'+
         '<option value="editor">Editor contents (.lgo)</option><option value="workspace">Workspace (.json)</option>'+
         '<option value="environment">Environment (.json)</option><option value="drawing">Drawing image (.png)</option>'+
-        '<option value="blocks">Blocks (.txt)</option><option value="files">~FILES bundle (.json)</option></select>'+
-        '<div class="toolrow"><button class="btn run" id="saveToMyFiles">Save to My Files</button>'+
+        '<option value="blocks">Blocks (.txt)</option><option value="files">Everything bundle (.json)</option></select>'+
+        '<div class="toolrow"><button class="btn run" id="saveToMyFiles">Save in this browser</button>'+
         '<button class="btn" id="saveToComputer" style="background:#e8eef2;border:1px solid #a9bcc9">Save to Computer</button>'+
         '<button class="tbtn" id="saveCancel">Cancel</button></div>'+
-        '<p class="tiny">My Files live in this browser and appear in Load. Editor contents also save directly with ⌘S.</p>';
+        '<p class="tiny">Programs saved in this browser appear in Load under “Saved in this browser”. Editor contents also save directly with ⌘S.</p>';
       const nameEl=box.querySelector('#saveName');nameEl.value=P.fileName||'untitled.lgo';
       const cleanName=()=>{let n=nameEl.value.trim()||'untitled.lgo';if(!/\.[a-z0-9]+$/i.test(n))n+='.lgo';return n};
       box.querySelector('#saveToMyFiles').onclick=()=>{const n=cleanName();P.fileName=n;
         storeMyFile(n,code.value);P.savedCode=code.value;m.classList.remove('open');refreshEditorChrome();
-        setStatus('Saved '+n+' to My Files — Load > My Files brings it back.')};
+        setStatus('Saved '+n+' in this browser — Load > Saved in this browser brings it back.')};
       box.querySelector('#saveToComputer').onclick=()=>{const kind=box.querySelector('#saveKind').value;const n=cleanName();P.fileName=n;
         m.classList.remove('open');
         if(kind==='editor'){downloadText(n,code.value);P.savedCode=code.value}
         else if(kind==='workspace'||kind==='environment')saveWorkspaceFile(kind);
         else if(kind==='drawing')$('pngBtn').click();
         else if(kind==='blocks')downloadText('my-logo-blocks.txt',blockProgram.join('\n')||'; No Blocks inserted yet.\n');
-        else downloadText('logo-files.json',JSON.stringify({'~FILES':{'program.lgo':code.value,'drawing.png':cleanCanvasURL(),'blocks.txt':blockProgram.join('\n')}},null,2),'application/json');
+        else downloadText('my-logo-everything.json',JSON.stringify({'everything':{'program.lgo':code.value,'drawing.png':cleanCanvasURL(),'blocks.txt':blockProgram.join('\n')}},null,2),'application/json');
         refreshEditorChrome();setStatus('Saved '+n+' to your computer.')};
       box.querySelector('#saveCancel').onclick=()=>m.classList.remove('open');
       m.classList.add('open');nameEl.focus();nameEl.select();
@@ -2201,15 +2626,15 @@
       if(f&&!f.type.startsWith('image/')&&!f.name.toLowerCase().endsWith('.json')){
         P.fileName=f.name;setTimeout(()=>{P.savedCode=code.value;refreshEditorChrome()},60)}});
 
-    /* Settings: 11 checkboxes + 3 dropdowns, all functional */
+    /* Settings dialog, all functional */
     function syncSettings(){ /* overridden: rebuilds the dialog */
       const m=$('settingsModal'),box=m.querySelector('.modal-box');box.classList.add('wide');
       box.innerHTML='<h2>Settings</h2><div class="setting-grid" id="settingChecks"></div>'+
-        '<div class="toolrow" style="margin-top:12px"><label>Turtle speed <select id="setSpeed">'+
+        '<div class="toolrow" style="margin-top:12px"><label>How fast the turtle moves <select id="setSpeed">'+
         '<option value="0">Instant</option><option value="0.5">Slow</option><option value="1">Normal</option><option value="2">Fast</option><option value="4">Very fast</option></select></label>'+
-        '<label>Pen width <select id="setPenWidth">'+[1,2,3,4,5,6,8,10,14,20].map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label>'+
-        '<label>Font size <select id="setFont">'+[11,12,13,14,15,16,18,20,22,24].map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label></div>'+
-        '<div class="setting-row"><span><strong>Autosave</strong><br><span class="tiny">Restore program and drawing in this browser.</span></span><input type="checkbox" id="setAutosave"></div>'+
+        '<label>How thick the pen draws <select id="setPenWidth">'+[1,2,3,4,5,6,8,10,14,20].map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label>'+
+        '<label>Editor letter size <select id="setFont">'+[11,12,13,14,15,16,18,20,22,24].map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label></div>'+
+        '<div class="setting-row"><span><strong>Remember my work</strong><br><span class="tiny">Restore program and drawing in this browser.</span></span><input type="checkbox" id="setAutosave"></div>'+
         '<div class="toolrow"><button class="btn run" id="settingsDone">Done</button></div>';
       const wrap=box.querySelector('#settingChecks');
       SETTING_DEFS.forEach(([k,label])=>{
@@ -2221,7 +2646,7 @@
       const sp=box.querySelector('#setSpeed');sp.value=String(P.settings.speed);
       sp.onchange=()=>{P.settings.speed=Number(sp.value);applySettings()};
       const pw=box.querySelector('#setPenWidth');pw.value=String(P.settings.penWidth);
-      pw.onchange=()=>{P.settings.penWidth=Number(pw.value);applySettings();setStatus('Pen width: '+pw.value+'.')};
+      pw.onchange=()=>{P.settings.penWidth=Number(pw.value);applySettings();setStatus('Pen thickness: '+pw.value+'.')};
       const ft=box.querySelector('#setFont');ft.value=String(P.settings.font);
       ft.onchange=()=>{P.settings.font=Number(ft.value);applySettings()};
       const au=box.querySelector('#setAutosave');au.checked=P.settings.autosave;
@@ -2295,18 +2720,18 @@
       if(tb)tb.innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
     })();
 
-    /* Help: manual home, expanded Commands, click-to-insert kept */
+    /* Help home, expanded Commands, click-to-insert kept */
     function extraHelp(){return [
       ['SETSHAPE "BEAR','Give the turtle a Toolbox shape by name (BEAR, CAT, SKY…)'],
       ['SHAPE','Report the turtle shape name'],
       ['STAMP','Stamp a copy of the turtle shape on Graphics'],
-      ['SETPC 100 / SETBG 12','Colors by number, 0–137 (names and [R G B] work too)'],
+      ['SETBG "SKYBLUE / SETBG [135 206 235]','Background color by name or [R G B]'],
       ['SETFC "RED','Set the fill color used by FILL'],
       ['ELLIPSE 80 40','Draw an ellipse; add "TRUE to fill it'],
       ['SETPATTERN "DOTS','Fill pattern: DOTS, STRIPES, CHECKER, STARS, or NONE'],
       ['PENREVERSE','Pen reverses the colors it crosses (PENPAINT restores)'],
       ['DOT 20','A filled dot at the turtle'],
-      ['TELL [0 1]','Choose which turtles listen (WHO reports them)'],
+      ['TELL [0 1]','Pick which turtles obey next'],
       ['ASK [1] [ FD 50 ]','Tell turtle 1 to run a command list'],
       ['EACH [ FD 50 ]','Every turtle runs the list'],
       ['HATCH 1','Create turtle 1 (TURTLES lists them all)'],
@@ -2325,7 +2750,7 @@
       ['CHECKBOX "ON "TRUE','Put a checkbox widget on Graphics'],
       ['MOUSEX / MOUSEY / MOUSEPOS','Where is the mouse on Graphics?'],
       ['MOUSEDOWN? / KEY?','Is the mouse pressed? Last key pressed?'],
-      ['LOAD "NAME / SAVE "NAME','Load / save a program in My Files'],
+      ['LOAD "NAME / SAVE "NAME','Load / save a program saved in this browser'],
       ['LOADPICT / SAVEPICT','Load a picture / save Graphics as a picture'],
       ['PO "SQUARE / POALL','Print out a procedure definition'],
       ['TRACE "SQUARE / NOTRACE','Trace procedure calls in the Listener']
@@ -2334,7 +2759,7 @@
       const grid=$('helpGrid');if(!grid)return;grid.innerHTML='';
       const needle=(q||'').toLowerCase();
       const foot=$('helpFoot');if(foot)foot.firstElementChild.textContent=
-        helpMode==='home'?'Manual home':helpMode==='commands'?'Commands':'Properties';
+        helpMode==='home'?'Help home':helpMode==='commands'?'Commands':'Properties';
       if(helpMode==='home'&&!needle){
         grid.innerHTML='<div class="help-home"><h3>Welcome to TurtleDoodle</h3>'+
         '<p>Logo is a drawing language. You type commands, and the turtle obeys — '+
@@ -2342,26 +2767,26 @@
         '<p><code>TO HELLO</code><br><code>&nbsp;&nbsp;PRINT [HELLO, WORLD!]</code><br><code>END</code></p>'+
         '<p>Then type <code>HELLO</code> and press Enter. In the Editor, '+
         '<code>TO … END</code> teaches Logo a new command; Run (⌘D) defines it and runs MAIN.</p>'+
-        '<section><h4>Manual</h4><p>Search above, or browse Commands and Properties. '+
+        '<section><h4>Start here</h4><p>Search above, or browse Commands and Properties. '+
         'Click any entry to insert it into the Editor.</p></section>'+
-        '<section><h4>Workspace</h4><p>Graphics, Editor, Listener, and Help panels. '+
+        '<section><h4>Your panels</h4><p>Graphics, Editor, Listener, and Help panels. '+
         'Window menu shows and hides panels; F6 moves between them. Load and Save keep '+
-        'programs in My Files or as .lgo files on your computer.</p></section>'+
-        '<section><h4>Data</h4><p>Words, lists, and numbers: <code>MAKE "SIZE 80</code>, '+
+        'programs saved in this browser or as .lgo files on your computer.</p></section>'+
+        '<section><h4>Words, lists &amp; numbers</h4><p>Words, lists, and numbers: <code>MAKE "SIZE 80</code>, '+
         '<code>FIRST [A B C]</code>, <code>ITEM 2 [RED GOLD TEAL]</code>, <code>COUNT</code>, '+
         '<code>SORT</code>, <code>MAP</code>, and <code>FILTER</code>.</p></section>'+
-        '<section><h4>Program Flow</h4><p><code>REPEAT</code>, <code>IF</code>, <code>IFELSE</code>, '+
+        '<section><h4>Loops &amp; decisions</h4><p><code>REPEAT</code>, <code>IF</code>, <code>IFELSE</code>, '+
         '<code>FOR</code>, <code>FOREACH</code>, <code>WHILE</code>, <code>STOP</code>, '+
         '<code>OUTPUT</code>, <code>CATCH</code>/<code>THROW</code>, and recursion — a procedure that calls itself.</p></section>'+
-        '<section><h4>Turtles and Drawing</h4><p><code>FD</code>, <code>RT</code>, <code>PU</code>, '+
-        '<code>PD</code>, <code>SETPC</code> (color name or number 0–137), <code>SETBG</code>, '+
+        '<section><h4>Drawing with the turtle</h4><p><code>FD</code>, <code>RT</code>, <code>PU</code>, '+
+        '<code>PD</code>, <code>SETPC</code> (color name or [R G B]), <code>SETBG</code>, '+
         '<code>SETFC</code>, <code>FILL</code>, <code>SETPATTERN</code>, <code>SETSHAPE "BEAR</code>, '+
         '<code>STAMP</code>, and many turtles with <code>HATCH</code>, <code>TELL</code>, <code>ASK</code>, <code>EACH</code>. '+
-        'The Toolbox drags colors, shapes, and backgrounds right onto Graphics.</p></section>'+
-        '<section><h4>Widgets</h4><p>Drag Controls from the Toolbox, or use <code>BUTTON</code>, '+
+        'The Toolbox drags colors, scenes, and shapes right onto Graphics.</p></section>'+
+        '<section><h4>Buttons &amp; sliders</h4><p>Drag Buttons &amp; sliders from the Toolbox, or use <code>BUTTON</code>, '+
         '<code>SLIDER</code>, <code>TEXTBOX</code>, and <code>CHECKBOX</code> in code. '+
         '<code>MOUSEPOS</code> and <code>KEY?</code> report the mouse and keyboard.</p></section>'+
-        '<section><h4>Robots</h4><p>The Bluetooth toolbar button looks for nearby Bluetooth robots. '+
+        '<section><h4>Robot blocks</h4><p>The Bluetooth toolbar button looks for nearby Bluetooth robots. '+
         'Blocks has Robot Jr and Robot Pro tabs that write Logo code for robot-style movement.</p></section>'+
         '<section><p class="tiny">TurtleDoodle is an independent educational project. Logo is a programming language created in the 1960s; TurtleDoodle is not affiliated with, sponsored, or endorsed by any other Logo software provider.</p></section>'+
         '<div class="help-cats"></div></div>';
@@ -2375,7 +2800,7 @@
         return;
       }
       const source=helpMode==='properties'?PROPERTIES.concat(window.__studioReady?[
-        ['SHAPE','Report the turtle shape name'],['WHO','Report the turtles that are listening'],
+        ['SHAPE','Report the turtle shape name'],['WHO','Report which turtles TELL selected'],
         ['TURTLES','Report all turtle numbers'],['FC','Report the fill color'],
         ['MOUSEPOS','Report the mouse position on Graphics'],['KEY?','Report the last key pressed']
       ]:[]):HELP.concat(window.__studioReady?extraHelp():[]);
@@ -2397,7 +2822,7 @@
         helpPrev:'<path d="m20 5-10 11 10 11"/>',helpNext:'<path d="m12 5 10 11-10 11"/>'};
       Object.entries(icons).forEach(([id,path])=>{const b=$(id);if(!b)return;b.classList.add('help-icon');
         b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true">'+path+'</svg>'});
-      $('helpHome').title='Help Home — the manual contents';
+      $('helpHome').title='Help home — start here';
       $('helpCommands').title='Commands — every Logo command, click to insert';
       $('helpProperties').title='Properties — turtle and Graphics properties';
       $('helpPrev').title='Previous Help page';$('helpNext').title='Next Help page';
@@ -2409,30 +2834,26 @@
         const w=window.open(url,'_blank');if(!w)downloadText('logo-help.txt',text)};
       tools.insertBefore(open,tools.firstChild);
       const foot=document.createElement('div');foot.className='help-foot';foot.id='helpFoot';
-      foot.innerHTML='<span>Manual home</span><span>Click an entry to insert it</span>';
+      foot.innerHTML='<span>Help home</span><span>Click an entry to insert it</span>';
       $('helpPanel').appendChild(foot);
     })();
 
-    /* Toolbox: uppercase names, numbered colors, shape registry */
+    /* Toolbox: uppercase names and shape registry */
     const SHAPE_REGISTRY={};
     function rebuildCatalog(){
       const up=s=>String(s).toUpperCase().replace(/[^A-Z0-9]+/g,'');
       const item=(label,shape,color)=>[up(label),shape,color];
-      /* Shapes 72 */
       const extraShapes=[['HEXAGON','poly6','#2563eb'],['OCTAGON','poly8','#2563eb'],['PENTAGON','poly5','#7c3aed'],
         ['TRIANGLE','poly3','#dc2626'],['DIAMOND','gem','#22d3ee'],['CIRCLE','ball','#dc2626']];
-      CATALOG['Shapes']=CATALOG['Shapes'].map(([l,s,c])=>item(l,s,c)).concat(extraShapes).slice(0,72);
-      while(CATALOG['Shapes'].length<72)CATALOG['Shapes'].push(['STAR'+CATALOG['Shapes'].length,'star','#eab308']);
-      /* Animals 20 (BEAR etc.), Other 16, Controls 12, Sealife 10 */
-      ['Animals','Other','Controls','Sealife'].forEach(cat=>{
+      const dedupe=list=>{const seen=new Set();return list.filter(([label])=>!seen.has(label)&&seen.add(label))};
+      CATALOG['Shapes']=dedupe(CATALOG['Shapes'].map(([l,s,c])=>item(l,s,c)).concat(extraShapes));
+      ['Animals','Odds & ends','Buttons & sliders','Sealife','Nature'].forEach(cat=>{
         CATALOG[cat]=CATALOG[cat].map(([l,s,c])=>item(l,s,c))});
-      CATALOG['Plants']=CATALOG['Plants'].slice(0,9).map(([l,s,c])=>item(l,s,c));
-      /* Birds 14 */
       const birds=[['OWL','#92400e'],['PENGUIN','#1f2937'],['PARROT','#22c55e'],['DUCK','#eab308'],['FLAMINGO','#ec4899'],
         ['EAGLE','#78350f'],['ROBIN','#dc2626'],['BLUEBIRD','#2563eb'],['CARDINAL','#b91c1c'],['CHICK','#facc15'],
         ['PEACOCK','#0d9488'],['TOUCAN','#111827'],['SEAGULL','#e5e7eb'],['HUMMINGBIRD','#16a34a']];
       CATALOG['Birds']=birds.map(([n,c])=>[n,'bird',c]);
-      /* Cards 61: 52 playing cards + 9 picture cards */
+      /* Playing cards and picture cards */
       const suits=[['HEARTS','heart','#dc2626'],['DIAMONDS','gem','#dc2626'],['SPADES','leaf','#111827'],['CLUBS','flower','#111827']];
       const ranks=['ACE','2','3','4','5','6','7','8','9','10','JACK','QUEEN','KING'];
       CATALOG['Cards']=[];
@@ -2440,11 +2861,11 @@
       [['JOKER','star','#a855f7'],['STAR','star','#eab308'],['CROWN','crown','#eab308'],['MOON','moon','#334155'],
        ['SUN','sun','#eab308'],['HEART','heart','#ec4899'],['DIAMOND','gem','#22d3ee'],['SPADE','leaf','#111827'],
        ['CLUB','flower','#111827']].forEach(x=>CATALOG['Cards'].push(x));
-      /* Dice 24: six faces in four colors */
+      /* Dice faces in several colors */
       CATALOG['Dice']=[];
       [['RED','#dc2626'],['BLUE','#2563eb'],['GREEN','#16a34a'],['WHITE','#f8fafc']].forEach(([cn,c])=>{
         for(let n=1;n<=6;n++)CATALOG['Dice'].push(['DICE'+n+cn,'dice',c])});
-      /* Juggling 26 */
+      /* Juggling props */
       CATALOG['Juggling']=[];
       ['#dc2626','#f97316','#eab308','#16a34a','#2563eb','#a855f7','#ec4899','#0d9488'].forEach((c,i)=>{
         CATALOG['Juggling'].push(['BALL'+(i+1),'ball',c])});
@@ -2452,44 +2873,53 @@
         CATALOG['Juggling'].push(['PIN'+(i+1),'bell',c]);CATALOG['Juggling'].push(['RING'+(i+1),'ring',c])});
       ['#dc2626','#2563eb','#eab308','#16a34a','#a855f7','#ec4899'].forEach((c,i)=>{
         CATALOG['Juggling'].push(['CLUB'+(i+1),'bell',c])});
-      /* Music 30 */
-      CATALOG['Music']=[];
+      /* Instruments and notes */
+      CATALOG['Tunes']=[];
       const notes=['C','D','E','F','G','A','B'];
-      notes.forEach((n,i)=>{CATALOG['Music'].push(['NOTE'+n,'note',['#dc2626','#f97316','#eab308','#16a34a','#2563eb','#a855f7','#ec4899'][i]]);
-        CATALOG['Music'].push(['NOTE'+n+'HIGH','note','#17324d'])});
+      notes.forEach((n,i)=>{CATALOG['Tunes'].push(['NOTE'+n,'note',['#dc2626','#f97316','#eab308','#16a34a','#2563eb','#a855f7','#ec4899'][i]]);
+        CATALOG['Tunes'].push(['NOTE'+n+'HIGH','note','#17324d'])});
       [['DRUM','ball','#dc2626'],['BELL','bell','#eab308'],['GUITAR','leaf','#b45309'],['TRUMPET','bell','#f59e0b'],
        ['PIANO','house','#111827'],['VIOLIN','leaf','#92400e'],['FLUTE','note','#94a3b8'],['HARP','moon','#eab308'],
        ['XYLOPHONE','gem','#0d9488'],['MARACA','ball','#f97316'],['TAMBOURINE','ring','#a855f7'],['CYMBAL','ball','#facc15'],
-       ['BANJO','ball','#b45309'],['CELLO','leaf','#78350f'],['HORN','bell','#f59e0b'],['ORGAN','house','#475569']
-      ].forEach(x=>CATALOG['Music'].push(x));
-      /* Robots 22 */
-      CATALOG['Robots']=[];
+       ['BANJO','ball','#b45309'],['CELLO','leaf','#78350f'],['HORN','bell','#f59e0b'],['ORGAN','house','#475569'],['KAZOO','note','#0ea5e9']
+      ].forEach(x=>CATALOG['Tunes'].push(x));
+      /* Bots and machines */
+      CATALOG['Bots & machines']=[];
       ['#94a3b8','#38bdf8','#f97316','#a855f7','#16a34a','#dc2626','#eab308','#2563eb','#ec4899','#0d9488','#64748b','#facc15']
-        .forEach((c,i)=>CATALOG['Robots'].push(['ROBOT'+(i+1),'robot',c]));
+        .forEach((c,i)=>CATALOG['Bots & machines'].push(['ROBOT'+(i+1),'robot',c]));
       [['ROCKETBOT','rocket','#a855f7'],['GEAR','sun','#64748b'],['ANTENNA','note','#17324d'],['ROBOTJR','robot','#2563eb'],
-       ['ROBOTPRO','robot','#0d9488'],['BUZZBOT','ball','#eab308'],['DROID','robot','#94a3b8'],['CYBORG','robot','#475569'],
-       ['MECH','robot','#78350f'],['ANDROID','robot','#16a34a']].forEach(x=>CATALOG['Robots'].push(x));
-      /* Vehicles 14 */
-      CATALOG['Vehicles']=[['CAR','car','#dc2626'],['BUS','car','#eab308'],['TRUCK','car','#2563eb'],['PLANE','plane','#38bdf8'],
+       ['ROBOTPRO','robot','#0d9488'],['BUZZBOT','ball','#eab308'],['TINBOT','robot','#94a3b8'],['GEARHEAD','robot','#475569'],
+       ['MECH','robot','#78350f'],['BOLTBOT','robot','#16a34a'],['SPRINGBOT','robot','#f59e0b']].forEach(x=>CATALOG['Bots & machines'].push(x));
+      /* Things that go */
+      CATALOG['Things that go']=[['CAR','car','#dc2626'],['BUS','car','#eab308'],['TRUCK','car','#2563eb'],['PLANE','plane','#38bdf8'],
         ['ROCKET','rocket','#a855f7'],['BOAT','anchor','#0ea5e9'],['TRAIN','car','#16a34a'],['BIKE','ring','#17324d'],
         ['HELICOPTER','plane','#f97316'],['SHIP','anchor','#475569'],['TRACTOR','car','#16a34a'],['AMBULANCE','car','#f8fafc'],
-        ['FIRETRUCK','car','#b91c1c'],['BALLOON','balloon','#ec4899']];
+        ['FIRETRUCK','car','#b91c1c'],['BALLOON','balloon','#ec4899'],['SCOOTER','car','#0d9488']];
+      /* Regroup into TurtleDoodle's own Toolbox categories, in display order:
+         Colors, Scenes, Critters, Nature, Things that go, Bots & machines,
+         Playtime, Tunes, Shapes, Buttons & sliders, Odds & ends.
+         (Colors and Scenes are the swatch/scene tools, not picture sets.) */
+      CATALOG['Critters']=dedupe([...CATALOG['Animals'],...CATALOG['Birds'],...CATALOG['Sealife']]);
+      CATALOG['Playtime']=dedupe([...CATALOG['Cards'],...CATALOG['Dice'],...CATALOG['Juggling']]);
+      ['Animals','Birds','Sealife','Cards','Dice','Juggling']
+        .forEach(cat=>delete CATALOG[cat]);
       /* Registry for SETSHAPE "NAME */
       Object.values(CATALOG).flat().forEach(([label,shape,color])=>{
         if(!SHAPE_REGISTRY[label])SHAPE_REGISTRY[label]={shape,color}});
       SHAPES.forEach(s=>{SHAPE_REGISTRY[up(s)]={shape:s,color:'#0d9488'}});
       SHAPE_REGISTRY['TURTLE']={shape:'turtle',color:'#16a34a'};
-      /* Background names (SKY, CITY, …) */
+      /* Scene names (SKY, SUNSET, …); tiled scenes are tagged as repeating */
       document.querySelectorAll('#bgGrid .bgbtn').forEach((b,i)=>{
         const bg=BGS[i];if(!bg)return;const name=up(bg.name);
-        b.textContent=name;b.title='Background: '+name;
+        const tiled=bg.spec&&bg.spec.type==='tile';
+        b.textContent=name+(tiled?' · TILED':'');
+        b.title='Scene: '+name+(tiled?' (tiled — repeats)':'');
         SHAPE_REGISTRY[name]={background:bg}});
-      SHAPE_REGISTRY['CITY']={background:BGS.find(b=>b.name==='Meadow')||BGS[1]};
-      SHAPE_REGISTRY['BEACH']={background:BGS.find(b=>b.name==='Sand')||BGS[1]};
-      /* Numbered colors 0–137 + uppercase swatch names */
+      /* Numeric color lookup kept silently for programs that use it;
+         swatches show color names only */
       window.__numColors=palette.slice(0,138).map(c=>c.hex);
       [...swWrap.children].forEach((el,i)=>{const c=palette[i];if(!c)return;
-        const nm=i<138?i+' '+c.name.replace(/^\d+\s/,'').toUpperCase():c.name.toUpperCase();
+        const nm=c.name.toUpperCase();
         el.title=nm+' '+c.hex;el.setAttribute('aria-label',nm);
         el.onclick=()=>pickColor(c.hex,nm,true);
         el.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify({kind:'color',hex:c.hex,name:nm}))});
@@ -2499,32 +2929,32 @@
       if(!window.__studioReady)return;
       const cat=catSel.value,grid=$('shapeGrid');
       $('colorTools').style.display=cat==='Colors'?'':'none';
-      $('bgTools').style.display=cat.includes('Background')?'':'none';
+      $('bgTools').style.display=cat==='Scenes'?'':'none';
       $('shapeTools').style.display=CATALOG[cat]?'':'none';
-      $('shapeToolsLabel').textContent=cat==='Controls'?'CONTROLS':cat.toUpperCase();
-      $('shapeToolsHint').textContent=cat==='Controls'?'Drag one onto Graphics to create a widget — or click one, then click Graphics.':
+      $('shapeToolsLabel').textContent=cat.toUpperCase();
+      $('shapeToolsHint').textContent=cat==='Buttons & sliders'?'Drag one onto Graphics to create a widget — or click one, then click Graphics.':
         'Click one, then click the canvas to stamp it — or drag it there. In code: SETSHAPE "NAME, then STAMP.';
-      $('catInfo').textContent=cat==='Colors'?'154 colors, numbered 0–137 first. Drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill. SETPC 100 works too.':
-        cat.includes('Background')?'16 choices — click to set the scene. In code: SETSHAPE "SKY.':
-        cat==='Controls'?'12 controls — drag one onto Graphics to create a widget, or click one and then click Graphics.':
-        (CATALOG[cat]?CATALOG[cat].length+' items — drag to Graphics to stamp, or onto the turtle to assign its shape.':'');
-      [...$('bgGrid').children].forEach(el=>{el.style.display=(cat==='Tiled Backgrounds'&&el.dataset.tile!=='1')||(cat==='Backgrounds'&&el.dataset.tile==='1')?'none':''});
+      $('catInfo').textContent=cat==='Colors'?'Lots of colors — drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill.':
+        cat==='Scenes'?'Click to set the scene. Tiled ones repeat a pattern. In code: SETSHAPE "SKY.':
+        cat==='Buttons & sliders'?'Drag one onto Graphics to create a widget, or click one and then click Graphics.':
+        (CATALOG[cat]?'Drag to Graphics to stamp, or onto the turtle to assign its shape.':'');
+      [...$('bgGrid').children].forEach(el=>{el.style.display=''});
       if(!CATALOG[cat]){grid.innerHTML='';return}
       grid.innerHTML='';
       CATALOG[cat].forEach(([label,shape,color])=>{
         const b=document.createElement('button');b.className='shapebtn';b.draggable=true;
-        b.title=(cat==='Controls'?'Create widget: ':'Stamp / assign: ')+label;b.setAttribute('aria-label',b.title);
+        b.title=(cat==='Buttons & sliders'?'Create widget: ':'Stamp / assign: ')+label;b.setAttribute('aria-label',b.title);
         const cv=document.createElement('canvas');cv.width=cv.height=72;cv.style.width=cv.style.height='38px';
         const cc=cv.getContext('2d');cc.translate(36,36);drawShape(cc,shape,26,color);b.appendChild(cv);
         const cap=document.createElement('span');cap.textContent=label;
         cap.style.cssText='display:block;font-size:.52rem;font-weight:800;line-height:1;overflow:hidden';
         b.appendChild(cap);b.style.height='64px';
         b.onclick=()=>{selShapeName=shape;selShape=label;selColor=color;$('selSwatch').style.background=color;
-          P.shapeName=label;pendingControl=cat==='Controls'?label.toLowerCase():null;
+          P.shapeName=label;pendingControl=cat==='Buttons & sliders'?label.toLowerCase():null;
           [...grid.children].forEach(x=>x.classList.toggle('sel',x===b));setTool('stamp');
           if(pendingControl)setStatus('Click Graphics to place the '+label+' widget.')};
         b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify(
-          cat==='Controls'?{kind:'control',control:label.toLowerCase()}:{kind:'shape',shape,color,name:label}));
+          cat==='Buttons & sliders'?{kind:'control',control:label.toLowerCase()}:{kind:'shape',shape,color,name:label}));
         grid.appendChild(b)});
     }
 
@@ -2629,33 +3059,34 @@
 
     /* Blocks: Beginner / Logo / Robot Jr / Robot Pro */
     function blockSets(){return {
-      beginner:{'Moves':[['Forward 50','FD 50','#2563eb'],['Back 50','BK 50','#2563eb'],['Right turn','RT 90','#7c3aed'],['Left turn','LT 90','#7c3aed'],['Home','HOME','#0f766e']],
-        'Draw':[['Pen up','PU','#64748b'],['Pen down','PD','#64748b'],['Clear','CS','#dc2626'],['Repeat 4','REPEAT 4 [ FD 60 RT 90 ]','#d97706']],
-        'Output':[['Print Hello','PRINT "HELLO','#0891b2'],['Say Hello','SAY [HELLO]','#db2777']]},
-      logo:{'Moves':[['Forward','FD 80','#2563eb'],['Back','BK 40','#2563eb'],['Right','RT 90','#7c3aed'],['Left','LT 90','#7c3aed'],['Set position','SETPOS [40 80]','#2563eb']],
-        'Looks':[['Set pen red','SETPC "RED','#dc2626'],['Background sky','SETBG "SKYBLUE','#0284c7'],['Pen width','SETW 5','#475569'],['Shape bear','SETSHAPE "BEAR','#92400e'],['Stamp','STAMP','#db2777']],
-        'Draw':[['Square','REPEAT 4 [ FD 80 RT 90 ]','#2563eb'],['Circle','CIRCLE 50','#7c3aed'],['Ellipse','ELLIPSE 80 40 "TRUE','#7c3aed'],['Rectangle','STAMPRECT 80 50 "TRUE','#2563eb'],['Fill','FILL','#db2777']],
-        'Sound':[['Say','SAY [HELLO]','#db2777'],['Wait','WAIT 500','#64748b']],
-        'Events':[['Button','BUTTON "GO [GO] [FD 50]','#0f766e'],['Mouse pos','PRINT MOUSEPOS','#0891b2']],
-        'Flow':[['Repeat','REPEAT 6 [ FD 60 RT 60 ]','#d97706'],['If','IF :SIZE > 50 [ SETPC "RED ]','#b45309'],['Procedure','TO SHAPE :SIZE\n  REPEAT 4 [ FD :SIZE RT 90 ]\nEND','#0f766e']],
-        'Math':[['Random color','SETPC PICK [RED ORANGE GOLD GREEN BLUE PURPLE]','#9333ea'],['Random','PRINT RANDOM 100','#9333ea']],
-        'Input':[['Read list','MAKE "ANSWER READLIST','#0891b2'],['Slider','SLIDER "SIZE 0 100 50','#2563eb']],
-        'Output':[['Print','PRINT [HELLO]','#0891b2'],['Show','SHOW [1 2 3]','#0891b2']],
-        'Variables':[['Make','MAKE "SIZE 80','#b45309'],['Use','FD :SIZE','#b45309']]},
-      robotjr:{'Moves':[['Forward','FD 50','#2563eb'],['Back','BK 50','#2563eb'],['Right turn','RT 90','#7c3aed'],['Left turn','LT 90','#7c3aed'],['Pause','WAIT 1000','#64748b']],
-        'Flow':[['Repeat','REPEAT 4 [ FD 50 RT 90 ]','#d97706'],['Procedure','TO GO\n  FD 50 RT 90\nEND','#0f766e'],['Stop','STOP','#dc2626']],
-        'Input':[['Button','BUTTON "GO [GO] [FD 50]','#0f766e'],['Read key','MAKE "KEY READCHAR','#0891b2']],
-        'Output':[['Print','PRINT [GO]','#0891b2'],['Say','SAY [GO]','#db2777'],['Stamp','STAMP','#db2777']]},
-      robotpro:{'Moves':[['Forward','FD 60','#2563eb'],['Back','BK 60','#2563eb'],['Turn right','RT 45','#7c3aed'],['Turn left','LT 45','#7c3aed']],
-        'Looks':[['Pen color','SETPC "BLUE','#2563eb'],['Shape','SETSHAPE "ROBOT1','#64748b'],['Show turtle','ST','#0f766e'],['Hide turtle','HT','#64748b']],
-        'Draw':[['Pen down','PD','#475569'],['Pen up','PU','#64748b'],['Circle','CIRCLE 40','#7c3aed'],['Fill','SETFC "GOLD FILL','#db2777']],
-        'Sound':[['Say','SAY [BEEP]','#db2777'],['Wait','WAIT 300','#64748b']],
-        'Events':[['Button','BUTTON "GO [GO] [FD 60]','#0f766e'],['Checkbox','CHECKBOX "ON "TRUE','#0f766e']],
-        'Flow':[['Repeat','REPEAT 8 [ FD 40 RT 45 ]','#d97706'],['If','IF MOUSEDOWN? [ FD 20 ]','#b45309']],
-        'Math':[['Random turn','RT RANDOM 360','#9333ea'],['Count','PRINT COUNT [1 2 3]','#9333ea']],
-        'Input':[['Slider','SLIDER "SPEED 0 10 5','#2563eb'],['Textbox','TEXTBOX "NAME [BOT]','#0891b2']],
-        'Output':[['Print','PRINT [BOT READY]','#0891b2'],['Mouse','PRINT MOUSEPOS','#0891b2']],
-        'Variables':[['Make','MAKE "SPEED 5','#b45309'],['Use','FD :SPEED * 10','#b45309']]}
+      beginner:{'Go':[['Forward 50','FD 50','#2563eb'],['Back 50','BK 50','#2563eb'],['Right turn','RT 90','#7c3aed'],['Left turn','LT 90','#7c3aed'],['Home','HOME','#0f766e']],
+        'Drawing':[['Pen up','PU','#64748b'],['Pen down','PD','#64748b'],['Clear','CS','#dc2626']],
+        'Loops & choices':[['Repeat 4','REPEAT 4 [ FD 60 RT 90 ]','#d97706']],
+        'Say & print':[['Print Hello','PRINT "HELLO','#0891b2'],['Say Hello','SAY [HELLO]','#db2777']]},
+      logo:{'Go':[['Forward','FD 80','#2563eb'],['Back','BK 40','#2563eb'],['Right','RT 90','#7c3aed'],['Left','LT 90','#7c3aed'],['Set position','SETPOS [40 80]','#2563eb']],
+        'Colors & shapes':[['Set pen red','SETPC "RED','#dc2626'],['Background sky','SETBG "SKYBLUE','#0284c7'],['Pen width','SETW 5','#475569'],['Shape bear','SETSHAPE "BEAR','#92400e'],['Stamp','STAMP','#db2777']],
+        'Drawing':[['Square','REPEAT 4 [ FD 80 RT 90 ]','#2563eb'],['Circle','CIRCLE 50','#7c3aed'],['Ellipse','ELLIPSE 80 40 "TRUE','#7c3aed'],['Rectangle','STAMPRECT 80 50 "TRUE','#2563eb'],['Fill','FILL','#db2777']],
+        'Sounds':[['Say','SAY [HELLO]','#db2777'],['Wait','WAIT 500','#64748b']],
+        'When…':[['Button','BUTTON "GO [GO] [FD 50]','#0f766e'],['Mouse pos','PRINT MOUSEPOS','#0891b2']],
+        'Loops & choices':[['Repeat','REPEAT 6 [ FD 60 RT 60 ]','#d97706'],['If','IF :SIZE > 50 [ SETPC "RED ]','#b45309'],['Procedure','TO SHAPE :SIZE\n  REPEAT 4 [ FD :SIZE RT 90 ]\nEND','#0f766e']],
+        'Numbers':[['Random color','SETPC PICK [RED ORANGE GOLD GREEN BLUE PURPLE]','#9333ea'],['Random','PRINT RANDOM 100','#9333ea']],
+        'Ask':[['Read list','MAKE "ANSWER READLIST','#0891b2'],['Slider','SLIDER "SIZE 0 100 50','#2563eb']],
+        'Say & print':[['Print','PRINT [HELLO]','#0891b2'],['Show','SHOW [1 2 3]','#0891b2']],
+        'Remember':[['Make','MAKE "SIZE 80','#b45309'],['Use','FD :SIZE','#b45309']]},
+      robotjr:{'Go':[['Forward','FD 50','#2563eb'],['Back','BK 50','#2563eb'],['Right turn','RT 90','#7c3aed'],['Left turn','LT 90','#7c3aed'],['Pause','WAIT 1000','#64748b']],
+        'Loops & choices':[['Repeat','REPEAT 4 [ FD 50 RT 90 ]','#d97706'],['Procedure','TO GO\n  FD 50 RT 90\nEND','#0f766e'],['Stop','STOP','#dc2626']],
+        'Ask':[['Button','BUTTON "GO [GO] [FD 50]','#0f766e'],['Read key','MAKE "KEY READCHAR','#0891b2']],
+        'Say & print':[['Print','PRINT [GO]','#0891b2'],['Say','SAY [GO]','#db2777'],['Stamp','STAMP','#db2777']]},
+      robotpro:{'Go':[['Forward','FD 60','#2563eb'],['Back','BK 60','#2563eb'],['Turn right','RT 45','#7c3aed'],['Turn left','LT 45','#7c3aed']],
+        'Colors & shapes':[['Pen color','SETPC "BLUE','#2563eb'],['Shape','SETSHAPE "ROBOT1','#64748b'],['Show turtle','ST','#0f766e'],['Hide turtle','HT','#64748b']],
+        'Drawing':[['Pen down','PD','#475569'],['Pen up','PU','#64748b'],['Circle','CIRCLE 40','#7c3aed'],['Fill','SETFC "GOLD FILL','#db2777']],
+        'Sounds':[['Say','SAY [BEEP]','#db2777'],['Wait','WAIT 300','#64748b']],
+        'When…':[['Button','BUTTON "GO [GO] [FD 60]','#0f766e'],['Checkbox','CHECKBOX "ON "TRUE','#0f766e']],
+        'Loops & choices':[['Repeat','REPEAT 8 [ FD 40 RT 45 ]','#d97706'],['If','IF MOUSEDOWN? [ FD 20 ]','#b45309']],
+        'Numbers':[['Random turn','RT RANDOM 360','#9333ea'],['Count','PRINT COUNT [1 2 3]','#9333ea']],
+        'Ask':[['Slider','SLIDER "SPEED 0 10 5','#2563eb'],['Textbox','TEXTBOX "NAME [BOT]','#0891b2']],
+        'Say & print':[['Print','PRINT [BOT READY]','#0891b2'],['Mouse','PRINT MOUSEPOS','#0891b2']],
+        'Remember':[['Make','MAKE "SPEED 5','#b45309'],['Use','FD :SPEED * 10','#b45309']]}
     }}
     function renderBlocks(tab){
       if(!window.__studioReady)return;
@@ -2814,12 +3245,12 @@
         case 'LOAD':{const name=String(await arg()).replace(/^"/,'');
           const files=myFiles();const key=Object.keys(files).find(k=>k.toLowerCase()===name.toLowerCase()||
             k.toLowerCase()===name.toLowerCase()+'.lgo');
-          if(!key)throw new Error('No file “'+name+'” in My Files. Save one first with SAVE "'+name+'.');
+          if(!key)throw new Error('No saved program “'+name+'” in this browser. Save one first with SAVE "'+name+'.');
           loadProgramText(key,files[key]);return true}
         case 'SAVE':{const name=String(await arg()).replace(/^"/,'');
           const file=name.endsWith('.lgo')?name:name+'.lgo';
           storeMyFile(file,code.value);P.fileName=file;P.savedCode=code.value;refreshEditorChrome();
-          setStatus('Saved '+file+' to My Files.');return true}
+          setStatus('Saved '+file+' in this browser.');return true}
         case 'SAVEPICT':{download('my-drawing.png',cleanCanvasURL());setStatus('Saved Graphics picture.');return true}
         case 'LOADPICT':{$('imageInput').click();setStatus('Choose a picture to load onto Graphics.');return true}
         case 'PO':{const name=String(await arg()).replace(/^"/,'').toUpperCase();
@@ -2900,7 +3331,7 @@
        Editor program encoded in the URL fragment (#p=...), so it works on any
        static host and from file:// with no server or account. Opening such a
        link loads the program into the Editor WITHOUT running it, and the
-       visitor's own autosave/My Files stay untouched until they edit the
+       visitor's own autosave and saved programs stay untouched until they edit the
        shared program (see the guard in autosave()). */
     (function initShareLinks(){
       const MAX_LINK=8000; /* longer links risk being cut off by chat/email apps */
@@ -3085,6 +3516,18 @@
       window.addEventListener('hashchange',()=>handleShareHash(true));
       if(shareBtn)shareBtn.onclick=shareProgram;
       window.__shareProgram=shareProgram;
+      /* Landing-page examples: an explicit click loads the program through the
+         same guarded path as a share link (no autorun; the visitor's autosave
+         stays untouched until they edit), then scrolls back to the studio. */
+      document.querySelectorAll('[data-example]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const card=btn.closest('.example-card');
+          const pre=card?card.querySelector('pre'):null;
+          if(!pre)return;
+          loadSharedProgram({name:btn.dataset.name||'example.lgo',code:pre.textContent.trim()},true);
+          try{window.scrollTo({top:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}
+        });
+      });
       handleShareHash(false);
     })();
 
