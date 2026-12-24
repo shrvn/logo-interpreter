@@ -277,7 +277,7 @@
     }
 
     /* ===== Studio layout refinements ===== */
-    body[data-view="all"] .workspace,body[data-view="standard"] .workspace{grid-template-columns:minmax(0,20fr) minmax(0,50fr) minmax(0,30fr);grid-template-rows:minmax(0,65fr) minmax(0,35fr)}
+    body[data-view="all"] .workspace,body[data-view="standard"] .workspace{grid-template-columns:minmax(0,50fr) minmax(0,20fr) minmax(0,30fr);grid-template-rows:minmax(0,65fr) minmax(0,35fr)}
     body[data-view="all"] #graphicsPanel,body[data-view="standard"] #graphicsPanel{grid-column:1;grid-row:1}
     body[data-view="all"] #editorPanel,body[data-view="standard"] #editorPanel{grid-column:2/4;grid-row:1}
     body[data-view="all"] #listenerPanel,body[data-view="standard"] #listenerPanel{grid-column:1/3;grid-row:2}
@@ -918,7 +918,7 @@ CIRCLE 18</pre>
       </ul>
 
       <h2 id="privacy">Privacy, in short</h2>
-      <p>TurtleDoodle collects nothing: no accounts, no analytics, no advertising, no cookies, and no uploads. Programs, settings, and layout are stored only in the visitor's own browser, and a share link carries its program inside the link itself rather than on a server. As with any website, the hosting provider logs visitor IP addresses to deliver and secure the site. The full policy is in <a href="https://github.com/shrvn/logo-interpreter/blob/main/PRIVACY.md">PRIVACY.md</a> in the project repository.</p>
+      <p>TurtleDoodle collects nothing: no accounts, no analytics, no advertising, no cookies, and no uploads. Programs, settings, and layout are stored only in the visitor's own browser, and a share link carries its program inside the link itself rather than on a server. As with any website, the hosting provider logs visitor IP addresses to deliver and secure the site.</p>
 
       <h2 id="faq">Frequently asked questions</h2>
       <div class="faq">
@@ -950,7 +950,7 @@ CIRCLE 18</pre>
 
       <footer>
         <p>TurtleDoodle is an independent educational project, not affiliated with, sponsored, or endorsed by any other Logo software provider. Logo is a programming language created in the 1960s.</p>
-        <p>Free and open source under the Apache License 2.0 — code, privacy policy, and issue tracker live in the <a href="https://github.com/shrvn/logo-interpreter">project repository</a>. <a href="#studio">Back to the studio</a></p>
+        <p>Free and open source under the Apache License 2.0. <a href="#studio">Back to the studio</a></p>
       </footer>
     </div>
   </section>
@@ -2457,7 +2457,7 @@ CIRCLE 18</pre>
       ['Window',[['Toggle Full Screen','F11','fullscreen'],['Next Panel','F6','next-panel'],['Previous Panel','Shift+F6','prev-panel'],'-',
         ['Graphics','','toggle-graphics','graphics'],['Listener','','toggle-listener','listener'],['Toolbox','','toggle-toolbox','toolbox'],
         ['Help','F1','toggle-help','help'],['Editor','','toggle-editor','editor'],['Blocks','','toggle-blocks','blocks'],'-',
-        ['Icon Toolbar','','toggle-iconbar','iconbar'],['Save Layout','','save-layout'],['Restore Layout','','restore-layout'],['Select Layout…','','select-layout']]],
+        ['Icon Toolbar','','toggle-iconbar','iconbar'],['Save Layout','','save-layout'],['Restore Layout','','restore-layout'],['Select Layout…','','select-layout'],['Reset Layout','','reset-layout']]],
       ['Help',[['Help','F1','help'],['Panel Help','Shift+⌃F1','panel-help'],['Hot Keys','Shift+F1','hotkeys'],'-',['About TurtleDoodle','','about']]]
     ];
     const P_ACTIONS={
@@ -2481,7 +2481,7 @@ CIRCLE 18</pre>
       'toggle-toolbox':()=>toggleToolbox(),'toggle-help':()=>togglePanel($('helpPanel')),'toggle-editor':()=>togglePanel(codeCard),
       'toggle-blocks':()=>toggleBlocks(),
       'toggle-iconbar':()=>{$('iconToolbar').classList.toggle('hidden-bar');updateMenuChecks();requestAnimationFrame(resizeCanvas)},
-      'save-layout':saveLayout,'restore-layout':restoreLayout,'select-layout':()=>openLayoutDialog(),
+      'save-layout':saveLayout,'restore-layout':restoreLayout,'select-layout':()=>openLayoutDialog(),'reset-layout':resetLayout,
       'help':()=>{showPanel('helpPanel');focusPanel($('helpPanel'))},'panel-help':()=>panelHelp(lastPanel||codeCard),
       'hotkeys':()=>$('hotkeysModal').classList.add('open'),'about':()=>$('aboutModal').classList.add('open')
     };
@@ -2681,7 +2681,7 @@ CIRCLE 18</pre>
       const thumbs={
         basic:'grid-template-columns:1fr;grid-template-rows:65% 35%',
         vertical:'grid-template-columns:1fr;grid-template-rows:55% 45%',
-        standard:'grid-template-columns:20% 50% 30%;grid-template-rows:65% 35%',
+        standard:'grid-template-columns:50% 20% 30%;grid-template-rows:65% 35%',
         blocks:'grid-template-columns:55% 45%;grid-template-rows:65% 35%',
         custom:'grid-template-columns:40% 60%;grid-template-rows:50% 50%'};
       const cells={basic:2,vertical:2,standard:4,blocks:3,custom:4};
@@ -3532,17 +3532,19 @@ CIRCLE 18</pre>
     })();
 
     /* ===== Draggable panel dividers (Graphics|Editor, Listener|Help, top|bottom) =====
-       The standard 2x2 grid is 3 columns (20/50/30): Graphics | Editor spans cols 2-3,
-       Listener spans cols 1-2 | Help. Dragging the top divider trades col1<->col2 so the
-       Listener width is unchanged; dragging the bottom divider trades col2<->col3 so the
-       Graphics width is unchanged. Positions persist across reloads. */
+       The standard 2x2 grid is 3 columns (50/20/30): Graphics | Editor spans cols 2-3,
+       so the top row defaults to an even 50/50; Listener spans cols 1-2 (70) | Help (30).
+       Dragging the top divider trades col1<->col2 so the Listener width is unchanged;
+       dragging the bottom divider trades col2<->col3 so the Graphics width is unchanged.
+       Positions persist across reloads (key bumped to v2 when the even default landed,
+       so existing users pick it up once; dragging after that persists as before). */
     (function initSplitters(){
       const ws=document.querySelector('.workspace');
       const gP=$('graphicsPanel'),eP=$('editorPanel'),lP=$('listenerPanel'),hP=$('helpPanel');
       if(!ws||!gP||!eP||!lP||!hP)return;
-      const DEFAULTS={c:[20,50,30],r:[65,35]};
+      const DEFAULTS={c:[50,20,30],r:[65,35]};
       let splits=JSON.parse(JSON.stringify(DEFAULTS));
-      try{const s=JSON.parse(localStorage.getItem('logo-splits')||'null');
+      try{const s=JSON.parse(localStorage.getItem('logo-splits-v2')||'null');
         if(s&&Array.isArray(s.c)&&s.c.length===3&&Array.isArray(s.r)&&s.r.length===2&&
            s.c.every(n=>isFinite(n)&&n>0)&&s.r.every(n=>isFinite(n)&&n>0))splits=s}catch(e){}
       // A background saved by an older version was cream; the Graphics background is plain white now.
@@ -3572,7 +3574,7 @@ CIRCLE 18</pre>
       const inStandard=()=>['standard','all'].includes(document.body.dataset.view)&&window.innerWidth>820;
       const usable=el=>el&&!el.classList.contains('hidden-panel')&&!el.classList.contains('maxed');
 
-      function saveSplits(){try{localStorage.setItem('logo-splits',JSON.stringify(splits))}catch(e){}}
+      function saveSplits(){try{localStorage.setItem('logo-splits-v2',JSON.stringify(splits))}catch(e){}}
       function applySplits(){
         if(inStandard()){
           ws.style.gridTemplateColumns='minmax(0,'+splits.c[0]+'fr) minmax(0,'+splits.c[1]+'fr) minmax(0,'+splits.c[2]+'fr)';
@@ -3631,7 +3633,7 @@ CIRCLE 18</pre>
       }
       window.__resetSplits=function(){
         splits=JSON.parse(JSON.stringify(DEFAULTS));
-        try{localStorage.removeItem('logo-splits')}catch(e){}
+        try{localStorage.removeItem('logo-splits-v2')}catch(e){}
         window.__splitterDragUntil=Date.now()+300;
         applySplits();
       };
