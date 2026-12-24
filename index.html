@@ -489,7 +489,7 @@
       <input type="file" id="shapeFileInput" accept="image/*" hidden>
     </nav>
     <section class="workspace" aria-label="Turtle drawing workspace">
-      <div class="card stage-card" id="graphicsPanel" data-panel="graphics" data-about="Graphics: the turtle canvas. Drag Toolbox colors here for the background, Ctrl-drag to flood-fill, or use doodle tools from the Toolbox.">
+      <div class="card stage-card" id="graphicsPanel" data-panel="graphics" data-about="Graphics: the turtle canvas. Drag a color into a shape to fill it, onto the turtle for pen color, or onto empty canvas for the background. Or use doodle tools from the Toolbox.">
         <div class="stage-wrap">
           <canvas id="stage" aria-label="Drawing made by the Logo turtle"></canvas>
           <span class="stage-label">Turtle canvas</span><div class="widget-layer" id="widgetLayer"></div>
@@ -512,7 +512,7 @@
         </section>
       </div>
 
-      <section class="card panel floating hidden-panel" id="toolboxPanel" data-panel="toolbox" data-about="Toolbox: choose a category. Drag a color to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill. Drag shapes to stamp or assign to the turtle; drag buttons and sliders to create widgets." aria-label="Toolbox">
+      <section class="card panel floating hidden-panel" id="toolboxPanel" data-panel="toolbox" data-about="Toolbox: choose a category. Drag a color into a shape to fill it, onto the turtle for pen color, or onto empty canvas for the background. Drag shapes to stamp or assign to the turtle; drag buttons and sliders to create widgets." aria-label="Toolbox">
         <div class="panel-head"><h2>Toolbox</h2></div><div class="toolbox-body">
         <div class="toolbox-cat"><label for="catSel">Category</label><select id="catSel" aria-label="Toolbox category"></select></div>
         <p class="tiny" id="catInfo"></p>
@@ -528,7 +528,7 @@
           <span class="selcolor"><i id="selSwatch"></i><span id="selColorName">Teal</span></span>
           <span class="seg" id="colorModeSeg"><button data-mode="pen" class="on">Set pen</button><button data-mode="fill">Fill area</button><button data-mode="bg">Set background</button></span>
           <label>Any color <input type="color" id="customColor" value="#0d9488"></label>
-          <span class="tiny">Lots of colors — drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill.</span>
+          <span class="tiny">Drag a color into a shape to fill it, onto the turtle for pen color, or onto empty canvas for the background.</span>
         </div>
         <div class="swatches" id="swatches" aria-label="Colors"></div></div>
         <div id="bgTools"><div class="toolrow"><label>Scenes</label><span class="tiny">Click to set the scene. Tiled ones repeat a pattern.</span></div>
@@ -1553,7 +1553,7 @@ CIRCLE 18</pre>
     canvas.addEventListener('pointerdown',e=>{
       const p=canvasPos(e);
       if(tool==='brush'||tool==='eraser'){pushUndo();drawing={kind:'path',points:[{x:p.x,y:p.y}],color:tool==='eraser'?(bgSpec?'#ffffff':background):selColor,width:Number($('brushSize').value)*(tool==='eraser'?2:1),alpha:1,doodle:true};scene.push(drawing);canvas.setPointerCapture(e.pointerId);markDirty()}
-      else if(tool==='fill'){floodFill(p.px,p.py,selColor)}
+      else if(tool==='fill'){floodFill(p.px,p.py,selColor,selColorName)}
       else if(tool==='stamp'){if(pendingControl){createWidget(pendingControl,p.px,p.py);pendingControl=null}else{pushUndo();scene.push({kind:'shape',shape:selShapeName,x:p.x,y:p.y,size:26,color:selColor,alpha:1});markDirty();autosave()}}
     });
     canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=canvasPos(e),last=drawing.points[drawing.points.length-1];if(Math.hypot(p.x-last.x,p.y-last.y)>2){drawing.points.push({x:p.x,y:p.y});markDirty()}});
@@ -1564,24 +1564,29 @@ CIRCLE 18</pre>
       if(d.kind==='shape'){if(Math.hypot(p.x-turtle.x,p.y-turtle.y)<38){turtleGlyph=d.shape;turtleShapeImg=null;turtle.visible=true;markDirty();autosave();setStatus('Turtle shape: '+d.shape+'.');return}
         pushUndo();scene.push({kind:'shape',shape:d.shape,x:p.x,y:p.y,size:26,color:d.color||selColor,alpha:1});markDirty();autosave();return}
       if(d.kind==='color'){pickColor(d.hex,d.name,false);
-        if(e.ctrlKey||e.metaKey){floodFill(p.px,p.py,d.hex)}
-        else if(Math.hypot(p.x-turtle.x,p.y-turtle.y)<34){finishStroke();turtle.color=d.hex;markDirty();setStatus('Pen color: '+d.name+'.')}
-        else{pushUndo();background=d.hex;bgSpec=null;markDirty();setStatus('Background: '+d.name+'. Ctrl-drag a color to flood-fill an area instead.');autosave()}
+        /* Drop on the turtle sets pen color; anywhere else flood-fills the
+           enclosed region at the drop point (inside a shape fills just the
+           shape, on open canvas fills the background around the drawing).
+           Use the Set background button / Scenes for a true background change
+           under the drawing. Ctrl-drag fills too, even on the turtle. */
+        if(!e.ctrlKey&&!e.metaKey&&Math.hypot(p.x-turtle.x,p.y-turtle.y)<34){finishStroke();turtle.color=d.hex;markDirty();setStatus('Pen color: '+d.name+'.')}
+        else{floodFill(p.px,p.py,d.hex,d.name)}
       }});
-    function floodFill(px,py,hex){
-      pushUndo();hideTurtleFlag=true;hideGridFlag=true;render();
+    function floodFill(px,py,hex,name){
+      hideTurtleFlag=true;hideGridFlag=true;render();
       const w=canvas.width,h=canvas.height,img=ctx.getImageData(0,0,w,h),data=img.data;
       const sxp=clamp(Math.round(px*dpr),0,w-1),syp=clamp(Math.round(py*dpr),0,h-1),si=(syp*w+sxp)*4;
       const target=[data[si],data[si+1],data[si+2]];
       const n=parseInt(hex.slice(1),16),fill=[n>>16&255,n>>8&255,n&255];
       if(target.every((v,i)=>Math.abs(v-fill[i])<8)){hideTurtleFlag=hideGridFlag=false;markDirty();setStatus('That area is already that color.');return}
+      pushUndo();
       const tol=42,match=i=>Math.abs(data[i]-target[0])<tol&&Math.abs(data[i+1]-target[1])<tol&&Math.abs(data[i+2]-target[2])<tol;
       const stack=[[sxp,syp]],seen=new Uint8Array(w*h);
       while(stack.length){const [x,y]=stack.pop();if(x<0||y<0||x>=w||y>=h)continue;const idx=y*w+x;if(seen[idx])continue;seen[idx]=1;const i=idx*4;if(!match(i))continue;
         data[i]=fill[0];data[i+1]=fill[1];data[i+2]=fill[2];data[i+3]=255;stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
       const off=document.createElement('canvas');off.width=w;off.height=h;off.getContext('2d').putImageData(img,0,0);
       scene.push({kind:'image',src:off.toDataURL(),x:-width/2,y:height/2,w:width,h:height,alpha:1});
-      hideTurtleFlag=hideGridFlag=false;markDirty();autosave();setStatus('Filled! Undo in the Toolbox brings it back.');
+      hideTurtleFlag=hideGridFlag=false;markDirty();autosave();setStatus(name?'Filled with '+name+'. Undo in the Toolbox brings it back.':'Filled! Undo in the Toolbox brings it back.');
     }
     $('doodleCodeBtn').onclick=()=>{
       if(!doodleStrokes.length){setStatus('Draw with the brush first, then I will turn it into Logo code.',true);return}
@@ -1882,7 +1887,7 @@ CIRCLE 18</pre>
       $('shapeTools').style.display=CATALOG[cat]?'':'none';
       $('shapeToolsLabel').textContent=cat;
       $('shapeToolsHint').textContent=cat==='Buttons & sliders'?'Drag one onto Graphics to create a widget — or click one, then click Graphics.':'Click one, then click the canvas to stamp it — or drag it there.';
-      $('catInfo').textContent=cat==='Colors'?'Lots of colors — drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill.':
+      $('catInfo').textContent=cat==='Colors'?'Drag a color into a shape to fill it, onto the turtle for pen color, or onto empty canvas for the background.':
         cat==='Scenes'?'Click to set the scene. Tiled ones repeat a pattern.':
         cat==='Buttons & sliders'?'Drag one onto Graphics to create a widget, or click one and then click Graphics.':
         (CATALOG[cat]?'Drag to Graphics to stamp, or onto the turtle to assign its shape. Click, then click Graphics, also stamps.':'');
@@ -2934,7 +2939,7 @@ CIRCLE 18</pre>
       $('shapeToolsLabel').textContent=cat.toUpperCase();
       $('shapeToolsHint').textContent=cat==='Buttons & sliders'?'Drag one onto Graphics to create a widget — or click one, then click Graphics.':
         'Click one, then click the canvas to stamp it — or drag it there. In code: SETSHAPE "NAME, then STAMP.';
-      $('catInfo').textContent=cat==='Colors'?'Lots of colors — drag to the turtle for pen color, to the canvas for background, Ctrl-drag to flood-fill.':
+      $('catInfo').textContent=cat==='Colors'?'Drag a color into a shape to fill it, onto the turtle for pen color, or onto empty canvas for the background.':
         cat==='Scenes'?'Click to set the scene. Tiled ones repeat a pattern. In code: SETSHAPE "SKY.':
         cat==='Buttons & sliders'?'Drag one onto Graphics to create a widget, or click one and then click Graphics.':
         (CATALOG[cat]?'Drag to Graphics to stamp, or onto the turtle to assign its shape.':'');
